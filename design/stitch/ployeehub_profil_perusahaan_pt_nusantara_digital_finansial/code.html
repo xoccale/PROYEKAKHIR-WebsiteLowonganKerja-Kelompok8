@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-variant': '#d6e4f9', 'secondary-container': '#fc7214', 'on-tertiary-container': '#90bbff', 'on-background': '#0f1c2c', 'secondary-fixed-dim': '#ffb691', 'primary-container': '#0f44a2', 'error': '#ba1a1a', 'on-secondary-fixed': '#341100', 'on-tertiary-fixed': '#001c3b', 'on-error': '#ffffff', 'tertiary': '#003365', 'on-tertiary': '#ffffff', 'secondary-fixed': '#ffdbcb', 'surface-tint': '#2e59b8', 'inverse-surface': '#243141', 'on-secondary-container': '#592200', 'primary': '#002e79', 'inverse-on-surface': '#e9f1ff', 'error-container': '#ffdad6', 'on-surface-variant': '#434652', 'on-tertiary-fixed-variant': '#004788', 'outline-variant': '#c3c6d4', 'on-primary-fixed': '#001848', 'surface-dim': '#cddbf0', 'on-secondary-fixed-variant': '#793100', 'on-primary-container': '#9fb8ff', 'surface-container-low': '#eef4ff', 'background': '#f8f9ff', 'surface-container-high': '#dbe9fe', 'on-secondary': '#ffffff', 'tertiary-fixed-dim': '#a7c8ff', 'surface-container': '#e5efff', 'surface-bright': '#f8f9ff', 'tertiary-container': '#004a8d', 'on-error-container': '#93000a', 'tertiary-fixed': '#d5e3ff', 'on-surface': '#0f1c2c', 'on-primary': '#ffffff', 'outline': '#747784', 'primary-fixed': '#dae2ff', 'secondary': '#9e4200', 'surface-container-lowest': '#ffffff', 'inverse-primary': '#b2c5ff', 'surface-container-highest': '#d6e4f9', 'primary-fixed-dim': '#b2c5ff', 'surface': '#f8f9ff', 'on-primary-fixed-variant': '#06409e' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-md': '1rem', 'gutter': '1rem', 'space-xl': '2.5rem', 'space-lg': '1.5rem', 'space-xs': '0.25rem', 'space-sm': '0.5rem', 'margin': '1rem', 'margin-desktop': '2.5rem', 'gutter-desktop': '1.5rem' }, fontFamily: { 'headline-md': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'], 'display-mobile': ['Plus Jakarta Sans'], 'headline-sm': ['Plus Jakarta Sans'], 'label-lg': ['Plus Jakarta Sans'], 'display': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'headline-lg-mobile': ['Plus Jakarta Sans'] }, fontSize: { 'headline-md': ['22px', { lineHeight: '30px', fontWeight: '700' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }], 'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }], 'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }], 'display-mobile': ['32px', { lineHeight: '40px', fontWeight: '800' }], 'headline-sm': ['18px', { lineHeight: '26px', fontWeight: '600' }], 'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }], 'display': ['44px', { lineHeight: '52px', fontWeight: '800' }], 'label-sm': ['10px', { lineHeight: '14px', fontWeight: '700' }], 'headline-lg': ['32px', { lineHeight: '40px', fontWeight: '700' }], 'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '700' }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(15,28,44,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-margin lg:px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-3"><a class="flex items-center gap-2" data-path="beranda" href="#"><img alt="PloyeeHub Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCrGuGqwLOttMdsu8tlb8HIu-dWD6NAK3lUSoVsM1xhURQQCv4X4vDMf-6N_YK3_XAh9cz67RAenfVfhwW0QmD2_YheQ7w8jxD5rxT0Y8ma9K5vcV3ORyOClgDEsM-KjJvUHcSLxcpN3Lg4TozA9A84UBF0BM8sU8NYSVsRF-UzDiXyHt7Ti1_tAhUoe5-7nZ26qDqHFUxsxWTFbAxNd_FGt3GxIUpyA5aMQGmLcFT3"/><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">PloyeeHub</span></a></div><nav class="hidden md:flex items-center gap-2 p-1.5 rounded-full bg-surface-container-low" data-active-classes="bg-surface-container-high text-primary font-label-lg rounded-full"><a class="px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors rounded-full" data-path="beranda" href="#">Beranda</a><a class="px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors rounded-full" data-path="cari-pekerjaan" href="#">Cari Pekerjaan</a><a class="px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors rounded-full" data-path="perusahaan" href="#">Perusahaan</a><a class="px-4 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors rounded-full" data-path="tentang-kami" href="#">Tentang Kami</a></nav><div class="flex items-center gap-3"><a class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-primary text-primary font-label-lg text-label-lg hover:bg-surface-container transition-all" data-path="masuk" href="#">Masuk</a><a class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-secondary-container text-on-primary font-label-lg text-label-lg hover:opacity-95 shadow-[0_4px_12px_rgba(252,114,20,0.25)] transition-all" data-path="daftar" href="#">Daftar</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Ambient Context -->
+<section class="max-w-[1280px] mx-auto w-full px-margin lg:px-margin-desktop pt-6 pb-4">
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Beranda</span>
+</a>
+<span class="text-outline-variant font-body-sm text-body-sm">/</span>
+<a class="hover:text-primary transition-colors" href="#">Perusahaan</a>
+<span class="text-outline-variant font-body-sm text-body-sm">/</span>
+<span class="text-on-surface font-label-md text-label-md truncate">PT Nusantara Digital Finansial</span>
+</nav>
+</section>
+<!-- Company Header Hero Banner & Dossier Profile -->
+<section class="max-w-[1280px] mx-auto w-full px-margin lg:px-margin-desktop pb-10">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Decorative Deep Blue Ambient Hero Banner -->
+<div class="relative h-48 md:h-64 bg-gradient-to-r from-primary via-primary-container to-tertiary-container overflow-hidden p-6 md:p-8 flex flex-col justify-between">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/4 -bottom-24 w-96 h-96 rounded-full bg-surface-tint/25 blur-2xl pointer-events-none"></div>
+<!-- Subtle Vector Mesh Overlay -->
+<svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="hero-pattern" patternunits="userSpaceOnUse" width="40">
+<path d="M0 40L40 0H20L0 20M40 40V20L20 40" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+</pattern>
+</defs>
+<rect class="text-on-primary" fill="url(#hero-pattern)" height="100%" width="100%"></rect>
+</svg>
+<div class="relative z-10 flex justify-end gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-primary/15 backdrop-blur-md text-on-primary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+            Merekrut Aktif Bulan Ini
+          </span>
+</div>
+</div>
+<!-- Profile Header Details Area -->
+<div class="px-6 md:px-8 pb-8 pt-0 relative">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-14 mb-6">
+<div class="flex flex-col sm:flex-row sm:items-end gap-5">
+<!-- Brand Logo Mark -->
+<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-surface-container-lowest shadow-md p-2 flex items-center justify-center relative z-20">
+<div class="w-full h-full rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-primary group">
+<span class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary">NDF</span>
+<span class="font-label-sm text-label-sm text-primary-container tracking-widest uppercase">FINTECH</span>
+</div>
+</div>
+<div class="pt-2 sm:pt-0">
+<div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">PT Nusantara Digital Finansial</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-primary font-label-md text-label-md" title="Terverifikasi oleh PloyeeHub Compliance">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Terverifikasi</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">domain</span>
+                Inklusi Finansial &amp; Infrastruktur Pembayaran Digital Indonesia
+              </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-low text-primary hover:bg-surface-container font-label-lg text-label-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Bagikan Profil</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg hover:opacity-90 shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">add</span>
+<span>Ikuti Perusahaan</span>
+</button>
+</div>
+</div>
+<!-- Metadata Chips Row -->
+<div class="flex flex-wrap items-center gap-y-3 gap-x-6 pt-2 pb-6 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">account_balance</span>
+<span>Fintech &amp; Layanan Finansial</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">location_on</span>
+<span>SCBD, Jakarta Selatan</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">groups</span>
+<span>250 - 500 Karyawan</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary-container">calendar_month</span>
+<span>Didirikan 2018</span>
+</div>
+<a class="flex items-center gap-1 text-primary hover:underline font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">language</span>
+<span>nusantaradigital.id</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<!-- Metrics Ticker Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-surface-container-low text-on-surface">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary font-bold">12</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lowongan Aktif</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">4.8</span>
+<span class="material-symbols-outlined text-[18px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">140+ Ulasan Karyawan</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-secondary font-bold">98%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tingkat Respons Cepat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary-container font-bold">&lt; 2 Hari</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rata-rata Waktu Tinjauan</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Discovery Sub-Navigation -->
+<section class="max-w-[1280px] mx-auto w-full px-margin lg:px-margin-desktop mb-8">
+<div class="flex items-center gap-2 p-1.5 rounded-full bg-surface-container-low overflow-x-auto">
+<a class="px-5 py-2.5 rounded-full bg-surface-container-high text-primary font-label-lg text-label-lg whitespace-nowrap shadow-sm" href="#tentang">
+        Tentang Perusahaan
+      </a>
+<a class="px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors flex items-center gap-1.5" href="#lowongan">
+<span>Lowongan Kerja</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-sm text-label-sm">12</span>
+</a>
+<a class="px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" href="#budaya">
+        Budaya &amp; Benefit
+      </a>
+<a class="px-5 py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" href="#ulasan">
+        Ulasan Karyawan (140)
+      </a>
+</div>
+</section>
+<!-- Split Grid Workspace -->
+<section class="max-w-[1280px] mx-auto w-full px-margin lg:px-margin-desktop pb-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Primary Main Content Column (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-10">
+<!-- Profile Story Overview -->
+<article class="bg-surface-container-lowest rounded-xl p-6 md:p-8 shadow-sm flex flex-col gap-6" id="tentang">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Tentang PT Nusantara Digital Finansial</h2>
+<span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">Seri B • Didukung Modal Ventura Global</span>
+</div>
+<div class="space-y-4 text-on-surface-variant font-body-lg text-body-lg leading-relaxed">
+<p>
+              Didirikan pada tahun 2018 di Jakarta, <strong class="text-on-surface font-semibold">PT Nusantara Digital Finansial (NDF)</strong> berdedikasi untuk mempercepat transformasi ekonomi digital Indonesia melalui penyediaan infrastruktur pembayaran aman, pembiayaan produktif UMKM, serta ekosistem tabungan pintar yang menjangkau lebih dari 45 kota di seluruh nusantara.
+            </p>
+<p class="font-body-md text-body-md">
+              Kami menggabungkan rekayasa teknologi komputasi awan mutakhir (Go, Kubernetes, Apache Kafka, React, Flutter) dengan tata kelola finansial berstandar institusi perbankan internasional. Pendekatan berbasis data memungkinkan kami memproses jutaan transaksi mikro setiap hari secara mulus dan berkeamanan tinggi di bawah lisensi resmi Bank Indonesia dan pengawasan Otoritas Jasa Keuangan (OJK).
+            </p>
+</div>
+<!-- Tech Stack Pill Group -->
+<div class="pt-2">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-3">Teknologi Utama Yang Digunakan</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">Golang</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">React &amp; Next.js</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">TypeScript</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">Kafka &amp; Redis</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">PostgreSQL</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">AWS Cloud</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md">Figma Design System</span>
+</div>
+</div>
+</article>
+<!-- Highlights & Benefits Grid -->
+<div class="flex flex-col gap-4" id="budaya">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Keunggulan Bekerja di NDF</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Benefit dirancang untuk menunjang kesejahteraan holistik &amp; akselerasi talenta.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Benefit 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">health_and_safety</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Asuransi Komprehensif</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Perlindungan rawat inap, rawat jalan, gigi, &amp; kacamata untuk karyawan dan keluarga inti.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">home_work</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Fleksibilitas Hybrid</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kombinasi kerja di kantor modern SCBD dan kebebasan remote 2 hari per minggu.</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Tunjangan Belajar</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Anggaran tahunan Rp 12.000.000 untuk kursus profesional, sertifikasi, dan buku.</p>
+</div>
+</div>
+<!-- Benefit 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">trending_up</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Bonus &amp; Kepemilikan Saham</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bonus kinerja tahunan yang transparan dan alokasi ESOP untuk level senior &amp; lead.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Office Life & Workplace Culture Gallery -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Suasana Lingkungan Kerja</h2>
+<span class="text-primary font-label-md text-label-md">3 Foto Terverifikasi</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Photo 1 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm h-52 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern collaborative fintech office interior at SCBD Jakarta with ergonomic standing desks, warm ambient lighting, open lounge layout, and Indonesian professionals collaborating over laptop screens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB-CBFeSZkigokfJCasQmHVWixZsa6a1b_sjS6suC9V0bgo62xyhOCSBedFIUIm6jhwEhdW5pkTjGsaRLRPj9FGfyWC8N-yzvb2OKqkFhdKuEV8ZFjuNghPAOG5seR35xafs96snJcfYd6jNgjhLYS207Feo8Gs6LZzXfNfEfkYpsadwO6eAuJKXlFcd6HoUGccl7iMU2srkwhufs_pj7tvBOxbSgWgcUSc4mRhOYP"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-tertiary-container">Fasilitas</span>
+<p class="font-label-md text-label-md font-semibold truncate">Open Space Menara SCBD</p>
+</div>
+</div>
+<!-- Photo 2 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm h-52 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Indonesian product engineering team engaging in a lively agile sprint planning meeting in front of digital dashboard screens in a high-rise office with Jakarta skyline visible through glass windows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAqPanMhqbPQ4GoNK4oTi8agmcN9okUUNxp1pQLBdp3-DTyqIvIBjOyg-gQ9WdxLdnnFdo2iA-lhwerZkkY4ITKK3d55vEUjmY9g1DLkn8bVx8vfCboMoinxpMda7ikTpjGa8Kd1uQM2INOuS9tCL3LSeY7nCp47yADNusJYZDwXSBsL4CQcB7zPFYze0lGVWOiQ8_N6mJUFgOxdwBNvNJRSJJB3u45qtMSW0z5glN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-tertiary-container">Kolaborasi</span>
+<p class="font-label-md text-label-md font-semibold truncate">Quarterly Tech Townhall</p>
+</div>
+</div>
+<!-- Photo 3 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm h-52 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Diverse creative UI UX designers in Jakarta discussing user journey wireframes on glass boards with sticky notes, drinking coffee in a modern startup cafeteria corner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9tjEi2IotOCPA84L2CY1l9CRAvdZxww9Od_PST_s5zDhndtcqzEzkhyNXTBhfUescHXlEJeI6RGgad7g3AT95cumj4POiWuvD5zl17-vpw-u5BO380Mwh5_JA6ec5j5-rV5UCtIi8hcQJkVNUngCLVRbdD0oRe58zhP_XzxQj6IzR9dI71Z5VYYYRCl9Cnm6yzqO-5mEBghDaniWtsk4sgQVKkuiWxAej7ariJXs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-tertiary-container">Inovasi</span>
+<p class="font-label-md text-label-md font-semibold truncate">Design Sprint Session</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Lowongan Pekerjaan Aktif Section -->
+<div class="flex flex-col gap-6 pt-4" id="lowongan">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Lowongan Terbuka</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary font-label-md text-label-md">12 Posisi</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Menampilkan 6 lowongan unggulan prioritas rekrutmen.</p>
+</div>
+<!-- Department Quick Filter Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Semua</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors">Engineering</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors">Design</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors">Marketing</button>
+</div>
+</div>
+<!-- Job Cards Matrix (2 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Job Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Unggulan</span>
+</span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    Senior Product Designer (UI/UX)
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Design &amp; Research • Divisi Aplikasi Konsumen</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Hybrid</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 18 Jt - Rp 28 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 2 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Unggulan</span>
+</span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    Senior Fullstack Engineer (Go &amp; React)
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Core Payment Platform • Engineering</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">WFH Penuh</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 22 Jt - Rp 35 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 1 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+                    Lamar Cepat
+                  </span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    Product Marketing Specialist
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pertumbuhan Pengguna &amp; Komunikasi Brand</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Hybrid</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 12 Jt - Rp 18 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 3 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Job Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+                    Lamar Cepat
+                  </span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    QA Automation Engineer
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quality Engineering &amp; Release Ops</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Hybrid</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 14 Jt - Rp 20 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 4 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Job Card 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+                    Fintech Core
+                  </span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    Data Analyst (Fintech Core)
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Risk &amp; Transaction Surveillance</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">WFO SCBD</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 15 Jt - Rp 22 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 5 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Job Card 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+                    People Ops
+                  </span>
+<button class="text-outline hover:text-secondary-container transition-colors" title="Simpan Lowongan">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors cursor-pointer line-clamp-1">
+                    HR Generalist &amp; Talent Acquisition
+                  </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Human Resources &amp; People Operations</p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Hybrid</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface font-body-sm text-body-sm">Full-time</span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-primary font-label-md text-label-md">Rp 10 Jt - Rp 15 Jt</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-outline">Diposting 6 hari yang lalu</span>
+<a class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" href="#">
+<span>Lihat Detail</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Job List Load Action -->
+<div class="flex justify-center pt-2">
+<button class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface-container text-primary font-label-lg text-label-lg hover:bg-surface-container-high transition-all">
+<span>Muat 6 Lowongan Lainnya</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Secondary Sidebar Column (4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-6 sticky top-24">
+<!-- Location & Contact Dossier Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-primary">pin_drop</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Kantor Pusat</h3>
+</div>
+<!-- Map static visualizer -->
+<div class="w-full h-44 rounded-lg bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Equity Tower SCBD Jakarta Selatan Indonesia" style="">
+<div class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-md bg-surface/90 backdrop-blur text-primary font-label-sm text-label-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">apartment</span>
+<span>SCBD Lot 9, Senayan</span>
+</div>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary mt-0.5 shrink-0">location_city</span>
+<div>
+<strong class="text-on-surface block font-semibold">Equity Tower Lt. 28</strong>
+<span>Jl. Jenderal Sudirman Kav. 52-53, SCBD, Kebayoran Baru, Jakarta Selatan 12190</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">mail</span>
+<a class="text-primary hover:underline font-label-md text-label-md" href="mailto:karir@nusantaradigital.id">
+                karir@nusantaradigital.id
+              </a>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">call</span>
+<span>+62 (021) 5088-2900</span>
+</div>
+</div>
+<!-- Social Proof & Media Channels -->
+<div class="pt-4 border-t border-surface-container flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Kanal Resmi</span>
+<div class="flex items-center gap-2">
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-primary transition-colors" href="#" title="LinkedIn">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-primary transition-colors" href="#" title="Instagram">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-primary transition-colors" href="#" title="Tech Blog">
+<span class="material-symbols-outlined text-[18px]">article</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Executive Leadership Highlight -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Tim Kepemimpinan</h3>
+<span class="material-symbols-outlined text-[20px] text-outline">badge</span>
+</div>
+<div class="space-y-4">
+<!-- Leader 1 -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Headshot photo of an Indonesian male tech executive in his late thirties wearing navy blazer and glasses with warm smile in professional SCBD office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3QX5Bhi9CdCp4ppYtHy11eHMS48LUXZDFKnkKId_WWDG4GBCCyc5UVSm8NYcZdowjdjnAjqKmoJqRckIRK6vUZnlGIVJ0aYqJoBrVILaH4E8nj9whm-vgMUSaYGzg-7beKlKKUeS8CtLVj9E0DJ-O64nXAjSkDWhYnQXIXpfwhYLbXvrGLV3KPt4IyohEHMSbVLCGyyUQ4Tgb9Hf9AoLmUC7GioBqgUnksKzdAQ_S"/>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Aditya Wicaksono</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Chief Executive Officer &amp; Co-Founder</p>
+<span class="font-label-sm text-label-sm text-outline">Ex-VP Tech Gojek &amp; BI Advisor</span>
+</div>
+</div>
+<!-- Leader 2 -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a confident Indonesian female Chief Technology Officer wearing elegant modern formal attire in bright corporate conference room setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcXIdq7buP9JxYWaGnypsCdCFboDeITIz5ZJ3uESP25nffCQtXjb04i13y3hPZzFUcYMjOLqeq_W-fNVvJao1IbnbD8ovft-BIXaWOHOFkYgPCKamKmwj3EthP5pDf8eLJQ141NZ3AWcURG7K1uaigaFVt2k4ZpncaibNtuVy7Vdr34lN8k9uxyY66wEta0RrqTOsUy35OxoMMNEEeOXojlOzD41L5U7y8uKC_013q"/>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Ratna Paramitha</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Chief Technology Officer</p>
+<span class="font-label-sm text-label-sm text-outline">Ex-Principal Architect Traveloka</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Similar Companies in Fintech Ecosystem -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Perusahaan Sejenis</h3>
+<span class="font-label-sm text-label-sm text-primary hover:underline cursor-pointer">Lihat Semua</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Peer 1 -->
+<a class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-bold text-primary font-headline-sm text-headline-sm">
+                  BC
+                </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary transition-colors">BCA Digital (blu)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Perbankan Digital • 24 Lowongan</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<!-- Peer 2 -->
+<a class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-bold text-secondary font-headline-sm text-headline-sm">
+                  PL
+                </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary transition-colors">Pluang Indonesia</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Investasi Digital • 18 Lowongan</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<!-- Peer 3 -->
+<a class="p-3 rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-between group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-bold text-primary-container font-headline-sm text-headline-sm">
+                  BF
+                </div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface font-bold group-hover:text-primary transition-colors">Bibit Finansial</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Wealth Tech • 9 Lowongan</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Career Notification Alert Banner -->
+<div class="bg-gradient-to-br from-primary-container to-primary text-on-primary rounded-xl p-6 shadow-md flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-secondary-fixed">notifications_active</span>
+<h4 class="font-headline-sm text-headline-sm font-bold">Pasang Notifikasi Karir</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+            Dapatkan surel berkala saat posisi baru di PT Nusantara Digital Finansial dibuka sesuai kriteria Anda.
+          </p>
+<div class="pt-2">
+<button class="w-full py-2.5 px-4 rounded-full bg-secondary-container text-on-secondary font-label-md text-label-md hover:opacity-95 transition-all text-center">
+              Nyalakan Notifikasi NDF
+            </button>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</div></main><footer class="w-full bg-primary-container text-on-primary"><div class="max-w-[1280px] mx-auto px-margin lg:px-margin-desktop pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12"><div class="lg:col-span-2 flex flex-col gap-4"><div class="flex items-center gap-2"><span class="font-headline-md text-headline-md text-on-primary font-bold tracking-tight">PloyeeHub</span></div><p class="font-body-md text-body-md text-on-primary-container max-w-sm">Ekosistem penemuan karir digital terpercaya di Indonesia. Menghubungkan talenta berdaya saing dengan peluang kerja terbaik di seluruh nusantara.</p><div class="flex items-center gap-3 pt-2"><a class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary hover:bg-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a><a class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary hover:bg-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">chat</span></a><a class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary hover:bg-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">mail</span></a><a class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary hover:bg-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a></div></div><div class="flex flex-col gap-3"><h4 class="font-label-lg text-label-lg text-on-primary uppercase tracking-wider">Pencari Kerja</h4><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" data-path="cari-pekerjaan" href="#">Jelajahi Lowongan</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Panduan Gaji</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Peluang Remote &amp; Hybrid</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Tips Interview</a></div><div class="flex flex-col gap-3"><h4 class="font-label-lg text-label-lg text-on-primary uppercase tracking-wider">Perusahaan</h4><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Pasang Lowongan</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Pencarian Bakat</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Solusi Rekrutmen</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Mitra Kampus</a></div><div class="flex flex-col gap-3"><h4 class="font-label-lg text-label-lg text-on-primary uppercase tracking-wider">Tentang PloyeeHub</h4><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" data-path="tentang-kami" href="#">Tentang Kami</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Pusat Bantuan</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Kebijakan Privasi</a><a class="font-body-sm text-body-sm text-on-primary-container hover:text-on-primary transition-colors" href="#">Syarat &amp; Ketentuan</a></div></div><div class="pt-8 mt-4 border-t border-primary flex flex-col sm:flex-row items-center justify-between gap-4"><p class="font-body-sm text-body-sm text-on-primary-container">© 2024 PloyeeHub Indonesia. Hak Cipta Dilindungi Undang-Undang.</p><div class="flex items-center gap-6 font-body-sm text-body-sm text-on-primary-container"><span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">verified</span> Terdaftar di Kominfo</span></div></div></div></footer></body></html>

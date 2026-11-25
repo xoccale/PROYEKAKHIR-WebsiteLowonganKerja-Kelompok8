@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#004a8d","surface":"#f8f9ff","tertiary-fixed-dim":"#a7c8ff","surface-container-high":"#dbe9fe","inverse-primary":"#b2c5ff","on-secondary-fixed-variant":"#793100","on-secondary":"#ffffff","secondary-container":"#fc7214","on-error-container":"#93000a","error-container":"#ffdad6","surface-dim":"#cddbf0","on-tertiary-fixed-variant":"#004788","surface-tint":"#2e59b8","surface-container":"#e5efff","primary-fixed-dim":"#b2c5ff","secondary":"#9e4200","on-tertiary":"#ffffff","outline":"#747784","secondary-fixed-dim":"#ffb691","primary-container":"#0f44a2","primary":"#002e79","on-primary-fixed-variant":"#06409e","on-secondary-fixed":"#341100","outline-variant":"#c3c6d4","on-tertiary-container":"#90bbff","inverse-on-surface":"#e9f1ff","surface-bright":"#f8f9ff","primary-fixed":"#dae2ff","on-background":"#0f1c2c","on-surface":"#0f1c2c","surface-container-highest":"#d6e4f9","surface-container-low":"#eef4ff","inverse-surface":"#243141","on-surface-variant":"#434652","on-secondary-container":"#592200","on-primary-fixed":"#001848","tertiary":"#003365","surface-container-lowest":"#ffffff","tertiary-fixed":"#d5e3ff","background":"#f8f9ff","error":"#ba1a1a","on-primary":"#ffffff","secondary-fixed":"#ffdbcb","surface-variant":"#d6e4f9","on-error":"#ffffff","on-tertiary-fixed":"#001c3b","on-primary-container":"#9fb8ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2.5rem","space-md":"1rem","margin-desktop":"2.5rem","space-xs":"0.25rem",margin:"1rem","gutter-desktop":"1.5rem",gutter:"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],display:["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"18px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"30px",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",fontWeight:"700"}],display:["44px",{lineHeight:"52px",fontWeight:"800"}],"headline-sm":["18px",{lineHeight:"26px",fontWeight:"600"}],"display-mobile":["32px",{lineHeight:"40px",fontWeight:"800"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"600"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"700"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"700"}],"label-sm":["10px",{lineHeight:"14px",fontWeight:"700"}],"body-md":["14px",{lineHeight:"22px",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="flex flex-col flex-1"><div class="h-16 px-space-md flex items-center justify-between bg-primary"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary font-headline-sm text-headline-sm">P</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-primary">PloyeeHub</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed">Admin Portal</span></div></div></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim/80 px-space-sm">Menu Utama</span></div><nav class="flex-1 px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-bold"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="pengguna" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Pengguna</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary font-bold" data-path="perusahaan" href="#"><span class="material-symbols-outlined text-[20px]">apartment</span><span>Perusahaan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="kategori" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Kategori</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="lowongan" href="#"><span class="material-symbols-outlined text-[20px]">work</span><span>Lowongan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-primary-fixed hover:bg-primary-container hover:text-on-primary transition-all font-body-md text-body-md" data-path="lamaran" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span>Lamaran</span></a></nav></div><div class="p-space-md bg-tertiary"><div class="flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary font-label-md text-label-md">SA</div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-tertiary truncate max-w-[100px]">Budi Santoso</span><span class="font-label-sm text-label-sm text-secondary-fixed">Super Admin</span></div></div><a class="p-space-xs rounded-lg text-primary-fixed hover:bg-tertiary-container hover:text-on-tertiary transition-colors" data-path="keluar" href="#" title="Keluar"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md w-full max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full pl-10 pr-space-md py-space-xs rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" placeholder="Cari pengguna, perusahaan, atau lowongan..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="relative"><button class="relative p-space-sm rounded-xl hover:bg-surface-container hover:text-on-surface text-on-surface-variant transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container ring-2 ring-surface"></span></button></div><div class="h-6 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Super Admin</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">admin@ployeehub.id</span></div></div></div></header><main class="relative pt-16 w-full bg-surface min-h-screen px-gutter-desktop py-space-lg"><div class="flex flex-col w-full gap-space-lg">
+<!-- Top Banner / Editorial Header Section -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-surface-container-high/60 pointer-events-none blur-2xl"></div>
+<div class="absolute right-32 -bottom-20 w-48 h-48 rounded-full bg-secondary-fixed/40 pointer-events-none blur-2xl"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-space-xs max-w-2xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container text-primary text-label-sm font-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+          Audit Kepatuhan &amp; Legalitas Mitra
+        </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Manajemen Verifikasi Perusahaan</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Tinjau legalitas dan kelengkapan dokumen perusahaan mitra PloyeeHub sebelum lowongan dipublikasikan.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-lg text-label-lg transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh Rekap CSV</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Panduan Validasi NIB</span>
+</button>
+</div>
+</div>
+<!-- Quick Metric Cards / Filter Pills -->
+<div class="mt-space-lg pt-space-md flex flex-wrap items-center gap-space-sm">
+<button class="group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="setActiveTab(this)" type="button">
+<span class="font-label-lg text-label-lg">Semua Perusahaan</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm">142</span>
+</button>
+<button class="group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-primary-container text-on-primary shadow-sm transition-all ring-2 ring-primary-container/20" onclick="setActiveTab(this)" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-lg text-label-lg">Menunggu Verifikasi</span>
+<span class="px-space-xs py-0.5 rounded-full bg-on-primary/20 text-on-primary text-label-sm font-label-sm font-bold">24</span>
+</button>
+<button class="group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="setActiveTab(this)" type="button">
+<span class="font-label-lg text-label-lg">Terverifikasi</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm">112</span>
+</button>
+<button class="group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all" onclick="setActiveTab(this)" type="button">
+<span class="font-label-lg text-label-lg">Ditolak</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm">6</span>
+</button>
+<div class="ml-auto hidden xl:flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span>SLA Verifikasi Dokumen: ≤ 24 Jam Kerja</span>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls Matrix -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container outline-none transition-all" id="tableSearch" placeholder="Cari nama perusahaan, nomor NIB, atau email PIC..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative">
+<select class="appearance-none pl-space-md pr-9 py-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer outline-none transition-colors">
+<option value="">Semua Sektor Industri</option>
+<option value="fintech">Teknologi Finansial (Fintech)</option>
+<option value="logistics">Logistik &amp; Rantai Pasok</option>
+<option value="agency">Kreatif, Desain &amp; Media</option>
+<option value="consulting">Konsultan Manajemen &amp; TI</option>
+<option value="fnb">Kuliner / FMCG</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">keyboard_arrow_down</span>
+</div>
+<div class="relative">
+<select class="appearance-none pl-space-md pr-9 py-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md cursor-pointer outline-none transition-colors">
+<option value="">Kelengkapan Dokumen</option>
+<option value="complete">Lengkap (NIB + NPWP + Izin)</option>
+<option value="partial">NIB Terverifikasi OSS Saja</option>
+<option value="pending_tax">Menunggu Validasi NPWP</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">tune</span>
+</div>
+<button class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Urutkan Tanggal" type="button">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+</button>
+<button class="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" title="Muat Ulang Data" type="button">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Primary Verification Data Table -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-md">Perusahaan</th>
+<th class="py-space-md px-space-md">Dokumen Legalitas</th>
+<th class="py-space-md px-space-md">Status</th>
+<th class="py-space-md px-space-md">PIC / Kontak</th>
+<th class="py-space-md px-space-md text-right">Aksi Verifikasi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1: PT Finansial Maju Bersama (Pending) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-start gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-primary font-bold shrink-0 shadow-inner">
+                  FM
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">PT Finansial Maju Bersama</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm">Fintech</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+<span>Jakarta Selatan, DKI Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm text-outline mt-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>Diajukan: 24 Okt 2024, 09:30 WIB</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm transition-all" onclick="previewDocument('NIB - PT Finansial Maju Bersama (91203049182)')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NIB (91203049182)</span>
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm transition-all" onclick="previewDocument('NPWP Perusahaan - 01.345.678.9-012.000')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NPWP</span>
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+<span>Surat Izin OJK Terlampir</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Menunggu Verifikasi
+              </span>
+<p class="font-body-sm text-body-sm text-outline mt-1">Antrean #1</p>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dewi Lestari</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline truncate max-w-[190px]" href="mailto:dewi.hr@finansialmaju.id">dewi.hr@finansialmaju.id</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">call</span>
+                  +62 812-9901-2241
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container-high hover:bg-primary text-primary hover:text-on-primary font-label-md text-label-md transition-all shadow-sm" onclick="quickApprove('PT Finansial Maju Bersama')" title="Setujui Verifikasi" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden sm:inline">Verifikasi</span>
+</button>
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-md text-label-md transition-all" onclick="openRejectModal('PT Finansial Maju Bersama', '91203049182', 'dewi.hr@finansialmaju.id')" title="Tolak Berkas" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span class="hidden sm:inline">Tolak</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" onclick="previewDocument('Detail Dossier Lengkap PT Finansial Maju Bersama')" title="Rincian Berkas" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: CV Kreasi Digital Nusantara (Pending) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-start gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container-highest flex items-center justify-center font-headline-sm text-tertiary font-bold shrink-0 shadow-inner">
+                  KD
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">CV Kreasi Digital Nusantara</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm">Agensi</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+<span>Bandung, Jawa Barat</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm text-outline mt-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>Diajukan: 24 Okt 2024, 08:15 WIB</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm transition-all" onclick="previewDocument('NIB - CV Kreasi Digital Nusantara (02298711400)')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NIB (02298711400)</span>
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-label-sm text-label-sm transition-all" onclick="previewDocument('NPWP - CV Kreasi Digital (31.789.123.4-421.000)')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NPWP</span>
+<span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">description</span>
+<span>Akta Pendirian CV Notaris</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+                Menunggu Verifikasi
+              </span>
+<p class="font-body-sm text-body-sm text-outline mt-1">Antrean #2</p>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Rian Pradana</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline truncate max-w-[190px]" href="mailto:ops@kreasidigital.co.id">ops@kreasidigital.co.id</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">call</span>
+                  +62 857-2210-9081
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container-high hover:bg-primary text-primary hover:text-on-primary font-label-md text-label-md transition-all shadow-sm" onclick="quickApprove('CV Kreasi Digital Nusantara')" title="Setujui Verifikasi" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="hidden sm:inline">Verifikasi</span>
+</button>
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-md text-label-md transition-all" onclick="openRejectModal('CV Kreasi Digital Nusantara', '02298711400', 'ops@kreasidigital.co.id')" title="Tolak Berkas" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span class="hidden sm:inline">Tolak</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" onclick="previewDocument('Detail Dossier Lengkap CV Kreasi Digital Nusantara')" title="Rincian Berkas" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: PT Nusantara Digital Finansial (Verified) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-start gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container-low flex items-center justify-center font-headline-sm text-primary font-bold shrink-0 shadow-inner">
+                  ND
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">PT Nusantara Digital Finansial</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary-container" title="Perusahaan Terverifikasi Resmi">verified</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+<span>Jakarta Pusat, DKI Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm text-outline mt-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Diverifikasi: 22 Okt 2024 (Admin #2)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="previewDocument('NIB Terverifikasi - 91200088910')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NIB (91200088910)</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="previewDocument('NPWP Terverifikasi - PT Nusantara Digital Finansial')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NPWP</span>
+</button>
+</div>
+<span class="text-primary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">domain_verification</span>
+                  Sinkron Sistem OSS Kemeninves
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Terverifikasi
+              </span>
+<p class="font-body-sm text-body-sm text-outline mt-1">Aktif Pasang Loker</p>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Agung Wicaksono</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline truncate max-w-[190px]" href="mailto:talent@nusantarafin.id">talent@nusantarafin.id</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">call</span>
+                  +62 811-3409-122
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" onclick="previewDocument('Profil Lengkap &amp; Izin Usaha PT Nusantara Digital Finansial')" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>Detail Berkas</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: PT Logistik Sukses Mandiri (Verified) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-start gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center font-headline-sm text-secondary font-bold shrink-0 shadow-inner">
+                  LS
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">PT Logistik Sukses Mandiri</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary-container" title="Perusahaan Terverifikasi Resmi">verified</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+<span>Surabaya, Jawa Timur</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm text-outline mt-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Diverifikasi: 21 Okt 2024 (Admin #1)</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="previewDocument('NIB PT Logistik Sukses Mandiri')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>NIB (8102390192)</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="previewDocument('SIUJPT Kemenhub')" type="button">
+<span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+<span>Izin SIUJPT</span>
+</button>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm">NPWP &amp; Rekening Bank Valid</span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Terverifikasi
+              </span>
+<p class="font-body-sm text-body-sm text-outline mt-1">Aktif Pasang Loker</p>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Hendra Kusuma</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline truncate max-w-[190px]" href="mailto:h.kusuma@sukseslogistik.co.id">h.kusuma@sukseslogistik.co.id</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">call</span>
+                  +62 813-8820-0012
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" onclick="previewDocument('Dossier Lengkap PT Logistik Sukses Mandiri')" type="button">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>Detail Berkas</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: PT Abadi Global Solusi (Rejected) -->
+<tr class="hover:bg-surface-container-low/40 transition-colors bg-error-container/10">
+<td class="py-space-md px-space-md align-top">
+<div class="flex items-start gap-space-sm">
+<div class="w-11 h-11 rounded-lg bg-error-container/50 flex items-center justify-center font-headline-sm text-error font-bold shrink-0">
+                  AG
+                </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface truncate">PT Abadi Global Solusi</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Konsultan</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">location_on</span>
+<span>Jakarta Barat, DKI Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 text-error font-label-sm text-label-sm mt-1">
+<span class="material-symbols-outlined text-[14px]">block</span>
+<span>Ditolak: 23 Okt 2024</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-error-container/60 text-on-error-container font-label-sm text-label-sm hover:bg-error-container transition-colors" onclick="previewDocument('NIB Buram - PT Abadi Global Solusi')" type="button">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>NIB (Scan Buram)</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-error-container/60 text-on-error-container font-label-sm text-label-sm hover:bg-error-container transition-colors" onclick="previewDocument('NPWP Berbeda Nama')" type="button">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>NPWP Mismatch</span>
+</button>
+</div>
+<div class="p-space-xs rounded bg-error-container/30 text-error font-body-sm text-body-sm">
+                  Alasan: Dokumen NIB buram &amp; NPWP tidak sesuai nama entitas legal PT.
+                </div>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Ditolak
+              </span>
+<p class="font-body-sm text-body-sm text-outline mt-1">Menunggu Perbaikan Dokumen</p>
+</td>
+<td class="py-space-md px-space-md align-top">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Surya Pratama</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline truncate max-w-[190px]" href="mailto:surya@abadiglobalsolusi.com">surya@abadiglobalsolusi.com</a>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-outline">call</span>
+                  +62 819-0112-9988
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md align-top text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" onclick="openRejectModal('PT Abadi Global Solusi', '91204099182', 'surya@abadiglobalsolusi.com', true)" type="button">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Riwayat Penolakan</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="px-space-md py-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-surface-container">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span>Menampilkan</span>
+<span class="font-bold text-on-surface">1 - 5</span>
+<span>dari</span>
+<span class="font-bold text-on-surface">24</span>
+<span>antrean verifikasi aktif</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-outline hover:text-on-surface transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[20px]">first_page</span>
+</button>
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-outline hover:text-on-surface transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors" type="button">5</button>
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">last_page</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Operational Audit Tip Card -->
+<div class="rounded-xl bg-surface-container-high/60 p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Integritas Data Ketenagakerjaan PloyeeHub</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Setiap berkas NIB diverifikasi silang melalui API OSS RBA Kementerian Investasi/BKPM guna mencegah entitas fiktif.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<a class="font-label-md text-label-md text-primary hover:underline whitespace-nowrap" href="#">Buka Panduan SOP Verifikasi →</a>
+</div>
+</div>
+<!-- REJECTION REASON MODAL DIALOG (Interactive Overlay) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-inverse-surface/60 backdrop-blur-sm transition-opacity duration-200 hidden opacity-0" id="rejectModal">
+<div class="relative w-full max-w-xl rounded-xl bg-surface-container-lowest shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tolak Verifikasi Perusahaan</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tindakan ini akan menahan penerbitan lowongan kerja.</p>
+</div>
+</div>
+<button class="p-space-xs rounded-lg hover:bg-surface-container text-outline hover:text-on-surface transition-colors" onclick="closeRejectModal()" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Modal Body Context -->
+<div class="p-space-lg flex flex-col gap-space-md overflow-y-auto max-h-[768px]">
+<!-- Target Context Pill -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Perusahaan Yang Ditinjau</span>
+<span class="font-label-lg text-label-lg text-primary" id="modalCompanyName">PT Finansial Maju Bersama</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm" id="modalCompanyNIB">NIB: 91203049182</span>
+</div>
+<!-- Form: Standard Reason Options -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Pilih Kategori Alasan Penolakan <span class="text-error">*</span></label>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container cursor-pointer transition-colors">
+<input checked="" class="mt-1 accent-error" name="reject_reason" type="radio" value="nib_invalid"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dokumen NIB tidak sah / kedaluwarsa</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Format tidak terbaca, masa berlaku lampau, atau nomor NIB tidak ditemukan di database BKPM.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-error" name="reject_reason" type="radio" value="npwp_mismatch"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Data NPWP tidak sesuai dengan entitas legal</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Nama pemilik NPWP berbeda dengan badan usaha yang didaftarkan.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-error" name="reject_reason" type="radio" value="fraud_suspicion"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Informasi perusahaan terindikasi penipuan / spam</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Alamat fiktif, kontak tidak dapat dihubungi, atau laporan pungutan biaya ilegal kepada pelamar.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low/60 hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 accent-error" name="reject_reason" type="radio" value="other"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Lainnya / Masalah Kelengkapan Khusus</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rincian spesifik dijabarkan pada kolom catatan di bawah ini.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Form: Detailed Textarea -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="rejectDetails">
+<span>Catatan / Alasan Rinci Penolakan (Wajib Diisi)</span>
+<span class="text-error text-label-sm font-label-sm">Minimal 20 Karakter</span>
+</label>
+<textarea class="w-full p-space-sm rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-error outline-none transition-all resize-none" id="rejectDetails" placeholder="Tuliskan alasan spesifik dan perbaikan dokumen yang harus diunggah ulang oleh pihak perusahaan..." rows="4"></textarea>
+<span class="font-label-sm text-label-sm text-outline">Catatan ini akan langsung tampil di Dashboard Mitra Perusahaan terkait.</span>
+</div>
+<!-- Notification Dispatch Alert -->
+<div class="p-space-sm rounded-xl bg-surface-container-high/60 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5">mark_email_read</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary">Pengiriman Surel Otomatis</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Notifikasi email beserta rincian alasan penolakan ini akan dikirimkan otomatis ke alamat email PIC perusahaan (<span class="font-semibold text-on-surface" id="modalPicEmail">hr@finansialmaju.id</span>).
+            </p>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-space-sm rounded-xl hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors" onclick="closeRejectModal()" type="button">
+          Batal
+        </button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-error text-on-error hover:bg-on-error-container font-label-lg text-label-lg transition-all shadow-sm" onclick="submitRejection()" type="button">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Konfirmasi Tolak Verifikasi</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Simulator (Dynamic feedback) -->
+<div class="fixed bottom-6 right-6 z-50 hidden transform translate-y-4 transition-all duration-300" id="toastNotification">
+<div class="px-space-md py-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-container" id="toastIcon">check_circle</span>
+<span class="font-label-md text-label-md" id="toastMessage">Aksi berhasil dilakukan.</span>
+</div>
+</div>
+</div>
+<script>
+  // UI Interactive Handlers
+  function setActiveTab(button) {
+    const parent = button.parentElement;
+    parent.querySelectorAll('button').forEach(btn => {
+      btn.className = 'group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all';
+      const badge = btn.querySelector('span:last-child');
+      if (badge) badge.className = 'px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm';
+      const pulse = btn.querySelector('.animate-pulse');
+      if (pulse) pulse.remove();
+    });
+    
+    button.className = 'group flex items-center gap-space-sm px-space-md py-space-xs rounded-xl bg-primary-container text-on-primary shadow-sm transition-all ring-2 ring-primary-container/20';
+    const badge = button.querySelector('span:last-child');
+    if (badge) badge.className = 'px-space-xs py-0.5 rounded-full bg-on-primary/20 text-on-primary text-label-sm font-label-sm font-bold';
+  }
+
+  function openRejectModal(companyName, nib, picEmail, isReviewMode = false) {
+    const modal = document.getElementById('rejectModal');
+    document.getElementById('modalCompanyName').textContent = companyName;
+    document.getElementById('modalCompanyNIB').textContent = 'NIB: ' + (nib || 'N/A');
+    document.getElementById('modalPicEmail').textContent = picEmail || 'pic@perusahaan.co.id';
+    
+    const textarea = document.getElementById('rejectDetails');
+    if (isReviewMode) {
+      textarea.value = 'Dokumen NIB buram & NPWP tidak sesuai nama PT. Harap unggah ulang file legalitas berkas resmi melalui halaman profil mitra.';
+    } else {
+      textarea.value = '';
+    }
+
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+      modal.classList.remove('opacity-0');
+    }, 10);
+  }
+
+  function closeRejectModal() {
+    const modal = document.getElementById('rejectModal');
+    modal.classList.add('opacity-0');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 200);
+  }
+
+  function submitRejection() {
+    const reasonText = document.getElementById('rejectDetails').value.trim();
+    const company = document.getElementById('modalCompanyName').textContent;
+
+    if (reasonText.length < 10) {
+      alert('Mohon masukkan rincian alasan penolakan yang jelas (minimal 10 karakter).');
+      return;
+    }
+
+    closeRejectModal();
+    showToast(`Penolakan untuk ${company} berhasil dikirimkan via email.`, 'gavel');
+  }
+
+  function quickApprove(companyName) {
+    if (confirm(`Apakah Anda yakin ingin memverifikasi legalitas perusahaan "${companyName}"? Lowongan yang mereka unggah akan otomatis terbit.`)) {
+      showToast(`${companyName} berhasil diverifikasi sebagai Mitra Resmi!`, 'check_circle');
+    }
+  }
+
+  function previewDocument(docTitle) {
+    showToast(`Membuka berkas pratinjau: ${docTitle}`, 'picture_as_pdf');
+  }
+
+  function showToast(message, iconName = 'info') {
+    const toast = document.getElementById('toastNotification');
+    const msg = document.getElementById('toastMessage');
+    const icon = document.getElementById('toastIcon');
+    
+    msg.textContent = message;
+    icon.textContent = iconName;
+    
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-4');
+    }, 10);
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-4');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 300);
+    }, 3500);
+  }
+
+  // Client-side quick filter simulation
+  document.getElementById('tableSearch')?.addEventListener('keyup', function(e) {
+    const query = e.target.value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+</script></main></div></body></html>

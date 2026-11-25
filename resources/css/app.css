@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: light;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #fff7ea;
+        color: #0d1b2a;
+    }
+
+    body {
+        min-height: 100vh;
+        background: #fff7ea;
+        color: #0d1b2a;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 3px solid #5e9ef6;
+        outline-offset: 2px;
+    }
+}

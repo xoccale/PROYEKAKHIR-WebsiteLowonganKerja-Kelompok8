@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error":"#ffffff","on-tertiary-container":"#90bbff","on-secondary-container":"#592200","on-primary":"#ffffff","surface":"#f8f9ff","on-surface":"#0f1c2c","inverse-surface":"#243141","on-secondary-fixed":"#341100","outline":"#747784","background":"#f8f9ff","error-container":"#ffdad6","tertiary-fixed":"#d5e3ff","on-tertiary-fixed-variant":"#004788","surface-container":"#e5efff","secondary":"#9e4200","surface-container-low":"#eef4ff","on-secondary":"#ffffff","error":"#ba1a1a","on-tertiary-fixed":"#001c3b","primary-container":"#0f44a2","primary-fixed-dim":"#b2c5ff","surface-container-lowest":"#ffffff","inverse-on-surface":"#e9f1ff","on-tertiary":"#ffffff","on-primary-fixed":"#001848","surface-dim":"#cddbf0","on-secondary-fixed-variant":"#793100","on-error-container":"#93000a","tertiary-container":"#004a8d","on-primary-fixed-variant":"#06409e","primary":"#002e79","surface-bright":"#f8f9ff","on-surface-variant":"#434652","tertiary-fixed-dim":"#a7c8ff","on-background":"#0f1c2c","surface-tint":"#2e59b8","secondary-container":"#fc7214","surface-container-high":"#dbe9fe","primary-fixed":"#dae2ff","secondary-fixed":"#ffdbcb","surface-container-highest":"#d6e4f9","surface-variant":"#d6e4f9","outline-variant":"#c3c6d4","inverse-primary":"#b2c5ff","secondary-fixed-dim":"#ffb691","on-primary-container":"#9fb8ff","tertiary":"#003365"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","margin-desktop":"2.5rem","space-md":"1rem","gutter":"1rem","space-lg":"1.5rem","gutter-desktop":"1.5rem","space-xs":"0.25rem","space-xl":"2.5rem","margin":"1rem"},"fontFamily":{"label-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"display-mobile":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"]},"fontSize":{"label-sm":["10px",{"lineHeight":"14px","fontWeight":"700"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"display-mobile":["32px",{"lineHeight":"40px","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"display":["44px",{"lineHeight":"52px","fontWeight":"800"}],"headline-md":["22px",{"lineHeight":"30px","fontWeight":"700"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-primary-container z-50 flex flex-col justify-between pt-space-lg pb-space-lg"><div class="px-space-lg"><div class="flex items-center gap-space-sm mb-space-xl"><div class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-surface text-[20px]">work</span></div><span class="font-headline-md text-headline-md text-on-primary tracking-tight">PloyeeHub</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-bold rounded-xl"><a aria-current="page" class="flex items-center px-space-md py-3 transition-all bg-primary text-on-primary font-bold rounded-xl" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Dashboard</a><a class="flex items-center px-space-md py-3 rounded-xl font-label-lg text-label-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all" data-path="profil-perusahaan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">apartment</span>Profil Perusahaan</a><a class="flex items-center px-space-md py-3 rounded-xl font-label-lg text-label-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all" data-path="lowongan-saya" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">work_outline</span>Lowongan Saya</a><a class="flex items-center px-space-md py-3 rounded-xl font-label-lg text-label-lg text-on-primary-container hover:bg-primary hover:text-on-primary transition-all" data-path="pelamar" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">group</span>Pelamar</a></nav></div><div class="px-space-md"><div class="bg-primary rounded-xl p-space-md flex items-center gap-space-sm"><div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary-container text-[22px]">domain</span></div><div class="min-w-0"><p class="font-label-md text-label-md text-on-primary truncate">PT Nusantara Digital Finansial</p><p class="font-body-sm text-body-sm text-on-primary-container truncate">Aditya Wicaksono - HR Manager</p></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between gap-space-md"><div class="flex-1 max-w-md"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-surface-tint" placeholder="Cari pelamar atau lowongan..." type="text"/></div></div><div class="flex items-center gap-space-md"><button aria-label="Notifikasi" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><a class="h-10 px-space-md rounded-xl bg-secondary-container text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-secondary hover:text-on-secondary transition-colors" data-path="pasang-lowongan" href="#"><span class="material-symbols-outlined text-[18px]">add</span>Pasang Lowongan</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-lg"><div class="flex flex-col w-full gap-space-lg pb-space-xl pt-space-lg">
+<section class="relative overflow-hidden rounded-xl bg-secondary-fixed p-space-md md:p-space-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+<div class="flex items-start gap-space-md pl-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm mb-1">
+<span class="font-label-lg text-label-lg text-on-secondary-fixed">Status Akun: Menunggu Verifikasi</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider">Dalam Tinjauan</span>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+          Akun perusahaan Anda sedang dalam proses verifikasi oleh tim PloyeeHub. Lengkapi dokumen legalitas (NIB/NPWP) agar lowongan Anda mendapatkan lencana terverifikasi.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 pl-space-sm md:pl-0">
+<a class="h-10 px-space-md rounded-xl bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-secondary hover:text-on-secondary transition-colors shadow-sm" data-path="profil-perusahaan" href="#">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+        Lengkapi Dokumen
+      </a>
+</div>
+</section>
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<p class="font-label-md text-label-md text-primary uppercase tracking-wider mb-1">Ringkasan Rekrutmen</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Dashboard Perusahaan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
+        Selamat datang kembali, <span class="font-label-lg text-label-lg text-on-surface">PT Nusantara Digital Finansial</span>. Pantau performa lowongan dan kandidat Anda hari ini.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-sm font-label-md text-label-md text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+        Periode: Mei 2025
+      </span>
+</div>
+</section>
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Lowongan Aktif</span>
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">work_outline</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display text-display text-on-surface leading-none">12</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +2 bulan ini
+        </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pelamar</span>
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display text-display text-on-surface leading-none">248</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +18%
+        </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Lamaran Baru</span>
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display text-display text-on-surface leading-none">34</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+          Perlu ditinjau
+        </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Lamaran Diproses</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<span class="font-display text-display text-on-surface leading-none">18</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+          6 wawancara
+        </span>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Statistik Pelamar per Lowongan</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Perbandingan total pelamar masuk dan kandidat tahap wawancara</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-tertiary-fixed-dim inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pelamar</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-secondary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Diproses / Wawancara</span>
+</div>
+</div>
+</div>
+<div class="relative flex flex-col justify-end h-64 pt-space-md">
+<div class="absolute inset-x-0 top-4 bottom-10 flex flex-col justify-between pointer-events-none">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 text-right font-label-sm text-label-sm text-outline">80</span>
+<div class="flex-1 h-px bg-surface-container"></div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 text-right font-label-sm text-label-sm text-outline">60</span>
+<div class="flex-1 h-px bg-surface-container"></div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 text-right font-label-sm text-label-sm text-outline">40</span>
+<div class="flex-1 h-px bg-surface-container"></div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 text-right font-label-sm text-label-sm text-outline">20</span>
+<div class="flex-1 h-px bg-surface-container"></div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-6 text-right font-label-sm text-label-sm text-outline">0</span>
+<div class="flex-1 h-px bg-surface-container-high"></div>
+</div>
+</div>
+<div class="relative z-10 grid grid-cols-5 gap-space-sm pl-8 h-full items-end pb-10">
+<div class="group flex flex-col items-center h-full justify-end relative">
+<div class="flex items-end gap-1.5 h-full pt-4">
+<div class="w-5 sm:w-7 rounded-t-lg bg-tertiary-fixed-dim hover:bg-surface-tint transition-all relative" style="height: 85%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">68</span>
+</div>
+<div class="w-5 sm:w-7 rounded-t-lg bg-secondary-container hover:bg-secondary transition-all relative" style="height: 22%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">14</span>
+</div>
+</div>
+<span class="absolute -bottom-9 text-center font-label-sm text-label-sm text-on-surface-variant line-clamp-2 w-full">Senior Product Designer</span>
+</div>
+<div class="group flex flex-col items-center h-full justify-end relative">
+<div class="flex items-end gap-1.5 h-full pt-4">
+<div class="w-5 sm:w-7 rounded-t-lg bg-tertiary-fixed-dim hover:bg-surface-tint transition-all relative" style="height: 95%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">76</span>
+</div>
+<div class="w-5 sm:w-7 rounded-t-lg bg-secondary-container hover:bg-secondary transition-all relative" style="height: 28%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">18</span>
+</div>
+</div>
+<span class="absolute -bottom-9 text-center font-label-sm text-label-sm text-on-surface-variant line-clamp-2 w-full">Frontend Engineer</span>
+</div>
+<div class="group flex flex-col items-center h-full justify-end relative">
+<div class="flex items-end gap-1.5 h-full pt-4">
+<div class="w-5 sm:w-7 rounded-t-lg bg-tertiary-fixed-dim hover:bg-surface-tint transition-all relative" style="height: 52%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">42</span>
+</div>
+<div class="w-5 sm:w-7 rounded-t-lg bg-secondary-container hover:bg-secondary transition-all relative" style="height: 15%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">9</span>
+</div>
+</div>
+<span class="absolute -bottom-9 text-center font-label-sm text-label-sm text-on-surface-variant line-clamp-2 w-full">QA Automation</span>
+</div>
+<div class="group flex flex-col items-center h-full justify-end relative">
+<div class="flex items-end gap-1.5 h-full pt-4">
+<div class="w-5 sm:w-7 rounded-t-lg bg-tertiary-fixed-dim hover:bg-surface-tint transition-all relative" style="height: 45%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">36</span>
+</div>
+<div class="w-5 sm:w-7 rounded-t-lg bg-secondary-container hover:bg-secondary transition-all relative" style="height: 18%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">11</span>
+</div>
+</div>
+<span class="absolute -bottom-9 text-center font-label-sm text-label-sm text-on-surface-variant line-clamp-2 w-full">Data Analyst</span>
+</div>
+<div class="group flex flex-col items-center h-full justify-end relative">
+<div class="flex items-end gap-1.5 h-full pt-4">
+<div class="w-5 sm:w-7 rounded-t-lg bg-tertiary-fixed-dim hover:bg-surface-tint transition-all relative" style="height: 33%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">26</span>
+</div>
+<div class="w-5 sm:w-7 rounded-t-lg bg-secondary-container hover:bg-secondary transition-all relative" style="height: 10%;">
+<span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm whitespace-nowrap">6</span>
+</div>
+</div>
+<span class="absolute -bottom-9 text-center font-label-sm text-label-sm text-on-surface-variant line-clamp-2 w-full">Product Marketing</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pelamar Terbaru</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kandidat yang baru saja mengirimkan lamaran</p>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-0.5" data-path="pelamar" href="#">
+          Lihat Semua
+          <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Professional headshot portrait of a young Indonesian female product designer in smart casual attire, warm studio lighting, clean soft blue-grey background, friendly confident smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMcjijrVL-9qtlXKmoAXaRgrNdt52pXn8jPSozkBDulXQHbysHwZnbPJLpviH1OrRBunnk8gyKRfqFibhbri5r1qA_84LWPpyJbzv8n3AvXDPaWh7IMvRdMy0pAImCVPRtbEEAhZjOyyFpMtwwsPRO8ifW72fgu8jYp2r_V7SkTKjrATSP2bmne6VmvrLJGn3Zvhm8AxHfONkWQVyHZ2ZvGAqIMCOo1VA7R06_wI3W"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Nadia Kusuma Putri</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Senior Product Designer • 12 mnt lalu</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Menunggu</span>
+<a class="font-label-sm text-label-sm text-primary hover:underline" data-path="pelamar" href="#">Lihat Detail</a>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Professional headshot portrait of an Indonesian male software engineer wearing glasses and a navy polo shirt, modern office background with soft daylight, approachable expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXWhmUXF5FkIjXDTkv72q0WSECPWn0JH3Nh8eLDGf8iA39ZnjdFX1sbJL2SNdqeBXnEmyMSvYzjX0xuGEbHaG7bwdtImNO3PEnW9KLkxdMP1yh77Najt-4v89fNxbuBJQ9IVxI41yGYRO8fOZvid03Kjisj_i_MdrLTGxJcwRenE3aEDCgiK-aLmrB0RykSqN6w8rEUNSMHq4bWjAdRvyzWoWCgnvCrZ4qpRerjz13"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Rizky Pratama Wijaya</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Frontend Engineer • 45 mnt lalu</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Diproses</span>
+<a class="font-label-sm text-label-sm text-primary hover:underline" data-path="pelamar" href="#">Lihat Detail</a>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Professional headshot portrait of an Indonesian female data analyst in a crisp white blazer, bright modern corporate setting, warm natural lighting, poised smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFwqVkx0l_yY6ti_uViNYBEG_aWeuOyRG9VFGxC18vZZ0-BFAjgDI4JX5jDVpDK5toyyXu8J3AyTEXuPGZAnUxPK9khzEfX71rSyXc8adqfTaiKeHaIAbxGLS4UNh6JGWfti-VcEHuNOrdfSIitovzZSlxGarZ8ObXbNqadQF4oZNfQw3xlc2aFsHxVoTrQNPmax8TynoX7pW_9pamQpAKGQQm6nlPGrMnAxIoLKJk"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Clarissa Tanuwijaya</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Data Analyst • 2 jam lalu</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Diterima</span>
+<a class="font-label-sm text-label-sm text-primary hover:underline" data-path="pelamar" href="#">Lihat Detail</a>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Professional headshot portrait of an Indonesian male QA engineer in a neat casual button-down shirt, neutral light studio backdrop, calm professional look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVtPakJc-E6GShp4jLm9iEnvXTgul57Ik8A_n34X8oFzPYo99glFAWnl_TJNupq7SkdpHYJJJoTvpoLTJ8sbPiRrJzAXHIwvNtzYQqQfJ_7EEf-ZEznZK6o-vmbN21WhmcUtsGXbMVvezYX2gHKRk4p1GL6VTp3dwYsYAd1WvAPMNHQuLiuz8xtIemIit7722VQKNLqk9gDEgAq9f-lY7leF5oGKsgD3GjKfHyc1xj"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Bagas Setiawan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">QA Automation • 3 jam lalu</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Menunggu</span>
+<a class="font-label-sm text-label-sm text-primary hover:underline" data-path="pelamar" href="#">Lihat Detail</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Lowongan Saya</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kelola daftar posisi yang sedang dibuka atau tersimpan sebagai draf</p>
+</div>
+<a class="h-9 px-space-md rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center gap-space-xs hover:bg-primary-container transition-colors self-start sm:self-auto" data-path="pasang-lowongan" href="#">
+<span class="material-symbols-outlined text-[18px]">add</span>
+        Buat Lowongan Baru
+      </a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant">
+<th class="py-3 px-space-md rounded-l-xl font-label-md text-label-md">Posisi Lowongan</th>
+<th class="py-3 px-space-md font-label-md text-label-md">Kategori / Lokasi</th>
+<th class="py-3 px-space-md font-label-md text-label-md">Jumlah Pelamar</th>
+<th class="py-3 px-space-md font-label-md text-label-md">Tanggal Posting</th>
+<th class="py-3 px-space-md font-label-md text-label-md">Status</th>
+<th class="py-3 px-space-md rounded-r-xl font-label-md text-label-md text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<p class="font-label-lg text-label-lg text-on-surface">Senior Product Designer</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-time • Hybrid</span>
+</td>
+<td class="py-4 px-space-md">
+<p class="text-on-surface">Desain &amp; Kreatif</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jakarta Selatan</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-primary">68</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">pelamar</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-on-surface-variant">12 Mei 2025</td>
+<td class="py-4 px-space-md">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Aktif</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-2 rounded-lg text-primary hover:bg-primary-fixed transition-colors" title="Edit Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-error hover:bg-error-container transition-colors" onclick="hapusBaris(this)" title="Hapus Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<p class="font-label-lg text-label-lg text-on-surface">Frontend Engineer (React/Next.js)</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-time • Remote</span>
+</td>
+<td class="py-4 px-space-md">
+<p class="text-on-surface">Teknologi &amp; IT</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seluruh Indonesia</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-primary">76</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">pelamar</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-on-surface-variant">10 Mei 2025</td>
+<td class="py-4 px-space-md">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Aktif</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-2 rounded-lg text-primary hover:bg-primary-fixed transition-colors" title="Edit Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-error hover:bg-error-container transition-colors" onclick="hapusBaris(this)" title="Hapus Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<p class="font-label-lg text-label-lg text-on-surface">QA Automation Engineer</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-time • WFO</span>
+</td>
+<td class="py-4 px-space-md">
+<p class="text-on-surface">Teknologi &amp; IT</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jakarta Pusat</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-primary">42</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">pelamar</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-on-surface-variant">05 Mei 2025</td>
+<td class="py-4 px-space-md">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Aktif</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-2 rounded-lg text-primary hover:bg-primary-fixed transition-colors" title="Edit Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-error hover:bg-error-container transition-colors" onclick="hapusBaris(this)" title="Hapus Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<p class="font-label-lg text-label-lg text-on-surface">Product Marketing Specialist</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-time • Hybrid</span>
+</td>
+<td class="py-4 px-space-md">
+<p class="text-on-surface">Pemasaran</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jakarta Selatan</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface-variant">0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">pelamar</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-on-surface-variant">Belum diposting</td>
+<td class="py-4 px-space-md">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Draft</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-2 rounded-lg text-primary hover:bg-primary-fixed transition-colors" title="Edit Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-error hover:bg-error-container transition-colors" onclick="hapusBaris(this)" title="Hapus Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-space-md">
+<p class="font-label-lg text-label-lg text-on-surface">Data Analyst (Fintech)</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full-time • WFO</span>
+</td>
+<td class="py-4 px-space-md">
+<p class="text-on-surface">Data &amp; Analitik</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jakarta Selatan</span>
+</td>
+<td class="py-4 px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-primary">36</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">pelamar</span>
+</div>
+</td>
+<td class="py-4 px-space-md text-on-surface-variant">18 Apr 2025</td>
+<td class="py-4 px-space-md">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ditutup</span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="p-2 rounded-lg text-primary hover:bg-primary-fixed transition-colors" title="Edit Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-error hover:bg-error-container transition-colors" onclick="hapusBaris(this)" title="Hapus Lowongan" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<script>
+  function hapusBaris(btn) {
+    const row = btn.closest('tr');
+    if (row) {
+      row.style.opacity = '0.4';
+      setTimeout(() => {
+        row.remove();
+      }, 200);
+    }
+  }
+</script></main></div></body></html>
