@@ -16,7 +16,12 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.index', [
+            'activeTab' => 'login',
+            'selectedRole' => in_array(request('role'), ['job_seeker', 'recruiter'], true)
+                ? request('role')
+                : 'job_seeker',
+        ]);
     }
 
     /**
@@ -28,7 +33,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+        $destination = match (true) {
+            $user->hasRole('admin') => 'admin.dashboard',
+            $user->hasRole('recruiter') => 'recruiter.dashboard',
+            $user->hasRole('job_seeker') => 'app.dashboard',
+            default => 'dashboard',
+        };
+
+        return redirect()->route($destination);
     }
 
     /**

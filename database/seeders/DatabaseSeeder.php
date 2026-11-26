@@ -7,9 +7,9 @@ use App\Enums\CompanyVerificationStatus;
 use App\Enums\EmploymentType;
 use App\Enums\JobListingStatus;
 use App\Enums\WorkSystem;
+use App\Models\ApplicantProfile;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
-use App\Models\ApplicantProfile;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(RolePermissionSeeder::class);
+
         Model::unguarded(function (): void {
             $this->seedPloyeeHub();
         });
@@ -34,10 +36,11 @@ class DatabaseSeeder extends Seeder
             $demoPassword = Str::random(40);
         }
 
-        User::firstOrCreate(
+        $admin = User::firstOrCreate(
             ['email' => 'admin@ployeehub.test'],
             ['name' => 'Administrator PloyeeHub', 'password' => $demoPassword, 'phone' => '081200000001', 'is_active' => true],
         );
+        $admin->syncRoles('admin');
 
         $companyData = [
             ['PT Nusantara Digital Finansial', 'Teknologi Finansial', 'Jakarta', CompanyVerificationStatus::Verified],
@@ -69,6 +72,7 @@ class DatabaseSeeder extends Seeder
                     'is_active' => true,
                 ],
             );
+            $recruiter->syncRoles('recruiter');
 
             $slug = Str::slug($name);
             $companies[] = Company::firstOrCreate(
@@ -121,6 +125,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => $email],
                 ['name' => $name, 'password' => $demoPassword, 'phone' => '08130000000'.(count($seekers) + 1), 'is_active' => true],
             );
+            $seeker->syncRoles('job_seeker');
             ApplicantProfile::firstOrCreate(
                 ['user_id' => $seeker->id],
                 [

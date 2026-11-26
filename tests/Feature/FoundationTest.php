@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
+use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
@@ -17,8 +18,15 @@ class FoundationTest extends TestCase
 
     public function test_breeze_pages_and_dashboard_layout_render(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Email');
-        $this->get('/register')->assertOk()->assertSee('Register');
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Alamat Email')
+            ->assertDontSee('Google')
+            ->assertDontSee('LinkedIn');
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('Daftar Akun Baru')
+            ->assertSee('Pilih Peran Akun Anda');
 
         $this->actingAs(User::factory()->create())
             ->get('/dashboard')
@@ -63,7 +71,7 @@ class FoundationTest extends TestCase
         $this->assertDatabaseCount('job_categories', 8);
         $this->assertDatabaseCount('job_listings', 20);
         $this->assertDatabaseCount('applications', 15);
-        $this->assertGreaterThanOrEqual(15, \App\Models\ApplicationStatusHistory::query()->count());
+        $this->assertGreaterThanOrEqual(15, ApplicationStatusHistory::query()->count());
 
         $verifiedRecruiter = User::query()
             ->where('email', 'demo.recruiter.verified@ployeehub.test')
