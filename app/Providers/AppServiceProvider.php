@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
-use App\Enums\JobListingStatus;
+use App\Models\Application;
+use App\Models\Company;
 use App\Models\JobListing;
-use App\Models\User;
+use App\Policies\ApplicationPolicy;
+use App\Policies\CompanyPolicy;
+use App\Policies\JobListingPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -25,18 +28,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('apply-job', function (User $user, JobListing $listing): bool {
-            return $user->is_active
-                && $user->hasRole('job_seeker')
-                && $listing->status === JobListingStatus::Active
-                && $listing->deadline !== null
-                && $listing->deadline->greaterThanOrEqualTo(today())
-                && ! $listing->applications()->where('user_id', $user->id)->exists();
-        });
-        Gate::define('manage-categories', fn (User $user): bool => $user->hasRole('admin'));
-
         Model::preventLazyLoading(! $this->app->isProduction());
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
+
+        Gate::policy(Company::class, CompanyPolicy::class);
+        Gate::policy(JobListing::class, JobListingPolicy::class);
+        Gate::policy(Application::class, ApplicationPolicy::class);
 
         if ($this->app->environment('production')) {
             URL::forceScheme('https');

@@ -23,4 +23,19 @@ class ActivityLog extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public static function record(string $action, string $description, ?Model $subject = null, ?int $userId = null): self
+    {
+        $log = new self();
+        $log->fill([
+            'action' => $action,
+            'description' => $description,
+            'subject_type' => $subject ? $subject::class : null,
+            'subject_id' => $subject?->getKey(),
+        ]);
+        $log->user_id = $userId ?? auth()->id();
+        $log->save();
+
+        return $log;
+    }
 }

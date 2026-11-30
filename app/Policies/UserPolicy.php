@@ -6,33 +6,18 @@ use App\Models\User;
 
 class UserPolicy
 {
-    public function viewAny(User $user): bool
+    public function update(User $admin, User $target): bool
     {
-        return $user->hasRole('admin');
+        return $admin->isAdmin() && $admin->id !== $target->id;
     }
 
-    public function view(User $user, User $model): bool
+    public function delete(User $admin, User $target): bool
     {
-        return $user->hasRole('admin');
+        return $admin->isAdmin() && $admin->id !== $target->id;
     }
 
-    public function create(User $user): bool
+    public function toggleActive(User $admin, User $target): bool
     {
-        return $user->hasRole('admin');
-    }
-
-    public function update(User $user, User $model): bool
-    {
-        return $user->hasRole('admin');
-    }
-
-    public function delete(User $user, User $model): bool
-    {
-        return $user->hasRole('admin') && $user->isNot($model);
-    }
-
-    public function deactivate(User $user, User $model): bool
-    {
-        return $user->hasRole('admin') && $user->isNot($model);
+        return $admin->isAdmin() && $admin->id !== $target->id;
     }
 }

@@ -21,7 +21,7 @@ Fondasi aplikasi lowongan kerja berbasis Laravel 13. Fase 1 menyiapkan Laravel, 
 
 1. Pasang PHP 8.3+, Composer, Node.js 20+, dan MySQL/MariaDB.
 2. Buat database MySQL bernama `ployeehub`.
-3. Salin `.env.example` menjadi `.env`, lalu isi kredensial database dan `DEMO_PASSWORD` lokal.
+3. Salin `.env.example` menjadi `.env`, lalu isi kredensial database dan `DEMO_PASSWORD` lokal untuk akun recruiter/seeker demo.
 4. Jalankan:
 
    ```powershell
@@ -34,7 +34,7 @@ Fondasi aplikasi lowongan kerja berbasis Laravel 13. Fase 1 menyiapkan Laravel, 
 
 5. Buka `http://localhost:8000` setelah menjalankan `php artisan serve`.
 
-Seeder membuat akun demo `admin@ployeehub.test`, `demo.recruiter.verified@ployeehub.test`, `demo.recruiter.pending@ployeehub.test`, dan tiga akun `demo.seeker.*@ployeehub.test`. Password diambil dari `DEMO_PASSWORD` lokal; jangan masukkan nilai tersebut ke Git atau dokumentasi publik.
+Seeder membuat akun demo `admin@ployeehub.test`, `demo.recruiter.verified@ployeehub.test`, `demo.recruiter.pending@ployeehub.test`, dan tiga akun `demo.seeker.*@ployeehub.test`. Password admin diambil dari `ADMIN_PASSWORD` di `.env` (jika kosong, memakai `DEMO_PASSWORD`; jika keduanya kosong, seeder membuat password acak yang tidak ditampilkan, sehingga atur salah satunya sebelum `php artisan db:seed`). Password akun recruiter/seeker diambil dari `DEMO_PASSWORD`. Password tidak pernah ditulis di kode atau repository. Kredensial seeder hanya untuk demo lokal dan jangan gunakan seeder ini untuk membuat akun admin produksi.
 
 Untuk tes otomatis, `php artisan test` menggunakan SQLite in-memory agar tidak mengubah database MySQL lokal.
 

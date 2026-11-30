@@ -13,6 +13,7 @@ class ApplicantProfile extends Model
     use HasFactory;
 
     protected $fillable = [
+        'phone',
         'headline',
         'bio',
         'location',

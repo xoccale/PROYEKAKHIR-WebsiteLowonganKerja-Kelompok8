@@ -48,4 +48,19 @@ class Company extends Model
     {
         return $this->hasMany(JobListing::class);
     }
+
+    public function isVerified(): bool
+    {
+        return $this->verification_status === CompanyVerificationStatus::Verified;
+    }
+
+    public function isPending(): bool
+    {
+        return $this->verification_status === CompanyVerificationStatus::Pending;
+    }
+
+    public function isRejected(): bool
+    {
+        return $this->verification_status === CompanyVerificationStatus::Rejected;
+    }
 }

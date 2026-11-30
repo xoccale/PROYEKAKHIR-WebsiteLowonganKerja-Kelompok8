@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
-use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class FoundationTest extends TestCase
@@ -18,21 +18,16 @@ class FoundationTest extends TestCase
 
     public function test_breeze_pages_and_dashboard_layout_render(): void
     {
-        $this->get('/login')
-            ->assertOk()
-            ->assertSee('Alamat Email')
-            ->assertDontSee('Google')
-            ->assertDontSee('LinkedIn');
-        $this->get('/register')
-            ->assertOk()
-            ->assertSee('Daftar Akun Baru')
-            ->assertSee('Pilih Peran Akun Anda');
+        $this->get('/login')->assertOk()->assertSee('Email');
+        $this->get('/register')->assertOk()->assertSee('Register');
 
         $this->actingAs(User::factory()->create())
             ->get('/dashboard')
-            ->assertOk()
-            ->assertSee('Workspace')
-            ->assertSee('Selamat datang di PloyeeHub');
+            ->assertRedirect(route('seeker.dashboard'));
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('seeker.dashboard'))
+            ->assertOk();
     }
 
     public function test_core_blade_components_render_named_slots_and_escape_content(): void
@@ -64,14 +59,25 @@ class FoundationTest extends TestCase
 
     public function test_seed_data_has_expected_relations_and_can_be_seeded_more_than_once(): void
     {
+        $_ENV['ADMIN_PASSWORD'] = $_SERVER['ADMIN_PASSWORD'] = 'AdminPasswordUji123';
+        $this->beforeApplicationDestroyed(function (): void {
+            unset($_ENV['ADMIN_PASSWORD'], $_SERVER['ADMIN_PASSWORD']);
+        });
+
         $this->seed(DatabaseSeeder::class);
+        $admin = User::query()->where('email', 'admin@ployeehub.test')->firstOrFail();
+        $admin->password = 'PreviousAdminPassword';
+        $admin->save();
         $this->seed(DatabaseSeeder::class);
 
         $this->assertDatabaseCount('companies', 10);
         $this->assertDatabaseCount('job_categories', 8);
         $this->assertDatabaseCount('job_listings', 20);
         $this->assertDatabaseCount('applications', 15);
-        $this->assertGreaterThanOrEqual(15, ApplicationStatusHistory::query()->count());
+        $this->assertGreaterThanOrEqual(15, \App\Models\ApplicationStatusHistory::query()->count());
+        $admin->refresh();
+        $this->assertTrue(Hash::check('AdminPasswordUji123', $admin->password));
+        $this->assertFalse(Hash::check('PasswordAdmin123', $admin->password));
 
         $verifiedRecruiter = User::query()
             ->where('email', 'demo.recruiter.verified@ployeehub.test')

@@ -6,24 +6,24 @@ use App\Enums\ApplicationStatus;
 use App\Enums\CompanyVerificationStatus;
 use App\Enums\EmploymentType;
 use App\Enums\JobListingStatus;
+use App\Enums\UserRole;
 use App\Enums\WorkSystem;
-use App\Models\ApplicantProfile;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
+use App\Models\ApplicantProfile;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(RolePermissionSeeder::class);
-
         Model::unguarded(function (): void {
             $this->seedPloyeeHub();
         });
@@ -36,11 +36,20 @@ class DatabaseSeeder extends Seeder
             $demoPassword = Str::random(40);
         }
 
+        $adminPassword = (string) env('ADMIN_PASSWORD', '');
         $admin = User::firstOrCreate(
             ['email' => 'admin@ployeehub.test'],
-            ['name' => 'Administrator PloyeeHub', 'password' => $demoPassword, 'phone' => '081200000001', 'is_active' => true],
+            ['name' => 'Administrator PloyeeHub', 'password' => $adminPassword !== '' ? $adminPassword : $demoPassword, 'phone' => '081200000001', 'role' => UserRole::Admin, 'is_active' => true],
         );
-        $admin->syncRoles('admin');
+        if ($admin->role !== UserRole::Admin) {
+            $admin->role = UserRole::Admin;
+            $admin->save();
+        }
+        // Password admin hanya diganti bila ADMIN_PASSWORD diisi secara eksplisit di .env.
+        if ($adminPassword !== '' && ! Hash::check($adminPassword, $admin->password)) {
+            $admin->password = $adminPassword;
+            $admin->save();
+        }
 
         $companyData = [
             ['PT Nusantara Digital Finansial', 'Teknologi Finansial', 'Jakarta', CompanyVerificationStatus::Verified],
@@ -69,10 +78,14 @@ class DatabaseSeeder extends Seeder
                     'name' => 'Recruiter '.$name,
                     'password' => $demoPassword,
                     'phone' => sprintf('0812%08d', $index + 10),
+                    'role' => UserRole::Recruiter,
                     'is_active' => true,
                 ],
             );
-            $recruiter->syncRoles('recruiter');
+            if ($recruiter->role !== UserRole::Recruiter) {
+                $recruiter->role = UserRole::Recruiter;
+                $recruiter->save();
+            }
 
             $slug = Str::slug($name);
             $companies[] = Company::firstOrCreate(
@@ -123,9 +136,8 @@ class DatabaseSeeder extends Seeder
         ] as [$name, $email, $headline, $skills]) {
             $seeker = User::firstOrCreate(
                 ['email' => $email],
-                ['name' => $name, 'password' => $demoPassword, 'phone' => '08130000000'.(count($seekers) + 1), 'is_active' => true],
+                ['name' => $name, 'password' => $demoPassword, 'phone' => '08130000000'.(count($seekers) + 1), 'role' => UserRole::Seeker, 'is_active' => true],
             );
-            $seeker->syncRoles('job_seeker');
             ApplicantProfile::firstOrCreate(
                 ['user_id' => $seeker->id],
                 [
@@ -190,8 +202,10 @@ class DatabaseSeeder extends Seeder
                     'location' => $location,
                     'work_system' => $workSystem,
                     'employment_type' => $employmentType,
+                    'quota' => ($index % 4) + 1,
                     'salary_min' => $salaryMin,
                     'salary_max' => $salaryMax,
+                    'show_salary' => $index % 5 !== 4,
                     'description' => 'Bergabunglah bersama '.$company->name.' untuk mengembangkan layanan yang bermanfaat bagi pelanggan.',
                     'responsibilities' => 'Berkolaborasi dengan tim dan menyelesaikan pekerjaan sesuai prioritas.',
                     'qualifications' => 'Memiliki komunikasi yang baik dan pengalaman relevan.',

@@ -15,6 +15,8 @@ class Application extends Model
     use HasFactory;
 
     protected $fillable = [
+        'job_listing_id',
+        'status',
         'cv_path',
         'document_path',
         'portfolio_url',

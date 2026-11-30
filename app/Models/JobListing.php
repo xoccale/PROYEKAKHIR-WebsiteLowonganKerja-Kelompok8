@@ -19,13 +19,16 @@ class JobListing extends Model
     use HasFactory;
 
     protected $fillable = [
+        'job_category_id',
         'title',
         'slug',
         'location',
         'work_system',
         'employment_type',
+        'quota',
         'salary_min',
         'salary_max',
+        'show_salary',
         'description',
         'responsibilities',
         'qualifications',
@@ -39,12 +42,35 @@ class JobListing extends Model
             'work_system' => WorkSystem::class,
             'employment_type' => EmploymentType::class,
             'status' => JobListingStatus::class,
+            'quota' => 'integer',
             'salary_min' => 'integer',
             'salary_max' => 'integer',
+            'show_salary' => 'boolean',
             'is_featured' => 'boolean',
             'deadline' => 'date',
             'published_at' => 'datetime',
         ];
+    }
+
+    public function formattedSalary(): ?string
+    {
+        if (! $this->show_salary) {
+            return null;
+        }
+
+        if ($this->salary_min && $this->salary_max) {
+            return 'Rp '.number_format($this->salary_min, 0, ',', '.').' – Rp '.number_format($this->salary_max, 0, ',', '.');
+        }
+
+        if ($this->salary_min) {
+            return 'Mulai Rp '.number_format($this->salary_min, 0, ',', '.');
+        }
+
+        if ($this->salary_max) {
+            return 'Hingga Rp '.number_format($this->salary_max, 0, ',', '.');
+        }
+
+        return null;
     }
 
     public function company(): BelongsTo
