@@ -1,7 +1,7 @@
 # Rencana Perbaikan PloyeeHub
 
-Status: Batch A–C selesai dan tervalidasi lokal; Batch D–E masih direncanakan.
-Branch kerja Batch C: `feat/batch-c-public-pages`.
+Status: Batch A–D selesai dan tervalidasi lokal; Batch E masih direncanakan.
+Branch kerja Batch D: `feat/batch-d-inertia-workspace`.
 
 ## Prinsip pelaksanaan
 
@@ -120,24 +120,25 @@ Branch kerja Batch C: `feat/batch-c-public-pages`.
 
 ### Batch D — Workspace seeker Inertia/Vue dan responsivitas
 
-**Gerbang:** Batch C hijau.
+**Gerbang:** Batch C hijau; terpenuhi sebelum implementasi.
 
-**Perubahan yang direncanakan**
+**Perubahan yang dilaksanakan**
 
-- Tambah `inertiajs/inertia-laravel`, Vue 3, adapter Vue, serta entrypoint Vite terpisah/terintegrasi. Buat `HandleInertiaRequests`, root `resources/views/inertia.blade.php`, dan `resources/js/Pages/*`.
-- Terapkan middleware Inertia hanya pada grup `/app/*`; pertahankan Breeze/Blade untuk halaman lain.
-- Sediakan `/app`, `/app/lamaran`, `/app/tersimpan`, `/app/profil` sesuai data dan relasi yang ada. Pakai `<Link>` untuk navigasi, riwayat status dari `application_status_histories`, dan endpoint yang telah diuji.
-- Pertahankan URL `/seeker/*` lama sebagai alias/redirect kompatibel setelah pengguna dapat berpindah tanpa kehilangan perilaku.
-- Perbaiki layout seeker dan responsivitas semua halaman; sticky sidebar desktop dan navigasi mobile sesuai Stitch. Tambah Chart.js hanya untuk grafik yang benar-benar berasal dari query.
-- Pastikan profil CV tetap privat dan foto/logo tidak memakai direct URL file privat.
+- Menambahkan Laravel Inertia 3, Vue 3, adapter Vue, plugin Vite, dan entrypoint terpisah untuk layout Blade publik serta workspace Inertia.
+- Membuat middleware `HandleInertiaRequests`, root view `resources/views/inertia.blade.php`, dan halaman Vue untuk dashboard, Lamaran Saya, Tersimpan, dan Profil.
+- Middleware Inertia diterapkan hanya pada route `/app/*`; route publik dan panel Blade lainnya tetap memakai layout sebelumnya. Login Job Seeker diarahkan ke `/app`; route Blade `/seeker/*` lama tetap tersedia.
+- Data dashboard, aplikasi, riwayat status, simpanan, dan kelengkapan profil berasal dari query database. Props hanya mengirim status keberadaan CV, tidak pernah path privatnya.
+- Halaman Lamaran Saya menampilkan tracker empat tahap dari `application_status_histories`. Navigasi memakai Inertia `<Link>`; toggle simpan memakai API yang sudah ada.
+- Update profil multipart menggunakan POST dengan `_method=put` agar upload CV/foto diproses dengan benar oleh PHP. Redirect update profil tetap kembali ke workspace saat masuk dari Inertia.
+- Feature tests mencakup pembatasan role, data/statistik per pemilik, privasi lamaran, simpan/hapus simpanan, properti profil, dan redirect dashboard. Vitest menjalankan test escaping HTML.
+- Browser lokal memverifikasi login dan dashboard seeker, tracker, edit profil beserta upload CV, toggle simpan/hapus simpanan. Uji viewport 375/768/1280 mendeteksi navigasi mobile dan sidebar desktop tanpa horizontal overflow pada pengukuran browser; lebar CSS persis terpengaruh skala harness.
+- **Bukti validasi final:** `php artisan test`: 85 tes lulus, 561 assertions; `npm test`: 1 test lulus; `npm run build`: sukses; Laravel Pint `--test` pada berkas PHP Batch D: lulus; `git diff --check`: lulus.
+- Catatan aset: Material Symbols masih sekitar 4 MB dan optimasinya tetap di Batch E. MySQL/PostgreSQL, Supabase, serta Vercel belum diuji.
 
-**Tes**
+**Risiko dan mitigasi**
 
-- Feature tests Inertia props, policy data per user, status history, saved toggle, profile updates/uploads.
-- Vitest/browser test minimal untuk navigasi, filter, modal, dan field error bila tooling sesuai; jangan menambah tes yang hanya memeriksa markup statis.
-- Verifikasi tampilan pada 375, 768, dan 1280 px.
-
-**Risiko:** Breeze Blade dan Inertia berbagi session/CSRF/Vite; root view dan middleware tidak boleh mengubah rendering halaman publik/admin.
+- Breeze Blade dan Inertia berbagi session/CSRF/Vite. Isolasi middleware dan root view diuji lewat suite penuh, termasuk tes publik/Blade existing.
+- Form multipart langsung menggunakan PUT tidak terbaca penuh oleh PHP; alur memakai method spoofing pada POST dan telah diverifikasi dengan tes/browser upload nyata.
 
 ### Batch E — CI/CD, performa, dokumentasi, dan kesiapan rilis
 

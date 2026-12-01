@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
+use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
@@ -23,7 +24,7 @@ class FoundationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->get('/dashboard')
-            ->assertRedirect(route('seeker.dashboard'));
+            ->assertRedirect(route('app.dashboard'));
 
         $this->actingAs(User::factory()->create())
             ->get(route('seeker.dashboard'))
@@ -74,7 +75,7 @@ class FoundationTest extends TestCase
         $this->assertDatabaseCount('job_categories', 8);
         $this->assertDatabaseCount('job_listings', 20);
         $this->assertDatabaseCount('applications', 15);
-        $this->assertGreaterThanOrEqual(15, \App\Models\ApplicationStatusHistory::query()->count());
+        $this->assertGreaterThanOrEqual(15, ApplicationStatusHistory::query()->count());
         $admin->refresh();
         $this->assertTrue(Hash::check('AdminPasswordUji123', $admin->password));
         $this->assertFalse(Hash::check('PasswordAdmin123', $admin->password));

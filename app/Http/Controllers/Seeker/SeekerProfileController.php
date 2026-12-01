@@ -109,7 +109,9 @@ class SeekerProfileController extends Controller
 
         $user->setRelation('applicantProfile', $profile);
 
-        return back()->with('success', 'Profil berhasil diperbarui!');
+        return redirect()
+            ->route($request->routeIs('app.profile.update') ? 'app.profile' : 'seeker.profile.edit')
+            ->with('success', 'Profil berhasil diperbarui!');
     }
 
     public function destroyPhoto(Request $request, FileStorageService $fileStorage)
@@ -123,7 +125,9 @@ class SeekerProfileController extends Controller
             $fileStorage->deletePublic($photoPath);
         }
 
-        return back()->with('success', 'Foto profil dihapus.');
+        return redirect()
+            ->route($request->routeIs('app.profile.photo.destroy') ? 'app.profile' : 'seeker.profile.edit')
+            ->with('success', 'Foto profil dihapus.');
     }
 
     public function downloadCv(Request $request, FileStorageService $fileStorage)
