@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminActivityLogController;
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminCategoryController;
@@ -9,6 +10,8 @@ use App\Http\Controllers\Admin\AdminJobListingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicCompanyController;
+use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\Recruiter\RecruiterApplicantController;
 use App\Http\Controllers\Recruiter\RecruiterCompanyController;
 use App\Http\Controllers\Recruiter\RecruiterDashboardController;
@@ -22,6 +25,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/lowongan', [PublicJobController::class, 'index'])->name('jobs.index');
+Route::get('/lowongan/{slug}', [PublicJobController::class, 'show'])->name('jobs.show');
+Route::get('/perusahaan', [PublicCompanyController::class, 'index'])->name('companies.index');
+Route::get('/perusahaan/{slug}', [PublicCompanyController::class, 'show'])->name('companies.show');
+Route::get('/tentang-kami', AboutController::class)->name('about');
 
 Route::get('/dashboard', function (Request $request) {
     $user = $request->user();

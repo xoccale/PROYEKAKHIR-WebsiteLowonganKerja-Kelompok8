@@ -1,5 +1,5 @@
 <img
-    src="{{ asset('images/logo.jpg') }}"
+    src="{{ asset('images/ployeehub-logo.svg') }}"
     alt="PloyeeHub"
     {{ $attributes->merge(['class' => 'h-9 w-auto object-contain']) }}
 >

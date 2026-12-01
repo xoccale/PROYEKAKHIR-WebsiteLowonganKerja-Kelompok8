@@ -1,7 +1,7 @@
 # Rencana Perbaikan PloyeeHub
 
-Status: Batch A dan B selesai dan tervalidasi lokal; Batch C–E masih direncanakan.
-Branch kerja saat ini: `feat/batch-b-api-v1`.
+Status: Batch A–C selesai dan tervalidasi lokal; Batch D–E masih direncanakan.
+Branch kerja Batch C: `feat/batch-c-public-pages`.
 
 ## Prinsip pelaksanaan
 
@@ -99,23 +99,22 @@ Branch kerja saat ini: `feat/batch-b-api-v1`.
 
 **Gerbang:** API v1 dan batch A hijau.
 
-**Perubahan yang direncanakan**
+**Perubahan yang dilaksanakan**
 
-- Ganti placeholder `HomeController`/home view dengan landing berbasis query, logo lokal, CTA, kategori dan lowongan aktif. Angka/list berasal dari database; tidak menyalin klaim/brand yang tidak terbukti dari screenshot.
-- Tambah halaman `/lowongan`, detail `/lowongan/{slug}`, modal lamar multipart, daftar/profil perusahaan terverifikasi, dan Tentang Kami berdasarkan `design/stitch/` + `DESIGN.md`.
-- Tambah `resources/js/spa.js`; search/filter/debounce/pagination/saved/apply memakai API terpusat, `history.pushState`/`popstate`; render awal dari server tetap bekerja tanpa JavaScript.
-- Semua teks remote di DOM menggunakan `textContent`/helper escape; jangan menyisipkan HTML dari response.
-- Kartu perusahaan memakai upload logo atau avatar inisial; buang aksi dari Stitch yang tidak punya fitur/route. Tautan `href="#"` diganti fitur sungguhan atau teks.
-- Atur `errors/403`, `404`, `419`, `500` yang ramah dan tidak membocorkan stack/secret.
-- Gunakan Vite dan Material Symbols/font lokal; tidak menambah CDN. Optimalkan subset ikon yang benar-benar dipakai bila aman.
-- Redirect/alias lama tetap berfungsi untuk `/seeker/jobs` agar fitur existing tidak diputus saat rute publik baru hadir.
+- Landing database-driven mengganti placeholder; aset logo memakai SVG lokal. Ditambahkan `/lowongan`, detail lowongan, modal lamar multipart, direktori/profil perusahaan terverifikasi, Tentang Kami, dan halaman error 403/404/419/500.
+- Pencarian memakai service bersama API/web, dengan fallback hasil server, filter, pagination, simpan lowongan, `history.pushState`/`popstate`, dan helper `apiRequest()`. Hasil Fetch dirender dengan helper escape, sedangkan pesan status memakai `textContent`.
+- Route lama `/seeker/jobs` tetap tersedia; tautan formulir lamaran lama tetap berfungsi.
+- Menambahkan tes visibilitas halaman publik, modal/apply, XSS server-rendered, serta kombinasi filter, sort, paginasi, dan batas publikasi. Root-page test sekarang menjalankan migration melalui `RefreshDatabase`.
+- **Bukti validasi:** `php artisan test`: 80 tes lulus, 497 assertions; targeted `PublicPagesTest|FilterTest|ApiTest`: 16 tes lulus, 130 assertions; `npm run build`: sukses; Laravel Pint `--test` pada berkas PHP Batch C: lulus; `git diff --check`: bersih.
+- Browser lokal memverifikasi pencarian Fetch dan update URL, filter tipe (hasil kosong untuk kontrak dan satu hasil untuk kata kunci Backend), Back/history memulihkan kontrol, pembukaan filter mobile, detail lowongan, toggle simpan, serta pengiriman lamaran multipart dengan CV uji. Pengiriman menghasilkan pesan sukses dan lamaran hanya berada di database preview lokal.
+- Browser menerima viewport 375/768/1280 px, tetapi lebar layout dokumen terukur 540/1129/1897 px karena skala harness; verifikasi visual responsif pada lebar CSS persis tersebut belum dapat dipastikan.
+- Build Material Symbols masih menghasilkan font sekitar 4 MB; optimasi bundle tetap dijadwalkan pada Batch E. MySQL/PostgreSQL, Supabase Storage, Vercel, dan deploy production belum diuji.
 
 **Tes**
 
-- `FilterTest` untuk kombinasi keyword/lokasi/kategori/tipe/sistem/gaji/tanggal/sort/pagination dan state query URL.
-- `XssTest` judul/perusahaan/deskripsi sebagai teks; server render dan hasil fetch.
-- Feature tests halaman publik: hanya active/unexpired dan verified; detail draft tidak bocor; modal apply hanya untuk user yang memenuhi syarat.
-- Tes history/back, error API 0/401/403/404/422/5xx, dan graceful fallback tanpa JS. Ukuran kartu/tombol diuji pada browser pada fase 5.
+- Lengkap dan lulus: `PublicPagesTest`, `FilterTest`, `ApiTest`, seluruh suite, serta flow browser pencarian/simpan/lamar multipart.
+- Validasi error API dan kontrak HTTP utama berada pada tes API Batch B; fallback server-side tercakup melalui render awal route `/lowongan`.
+- Uji viewport presisi 375/768/1280 px dan tes tampilan menyeluruh tetap menjadi validasi manual lanjutan.
 
 **Risiko:** perubahan route public bisa berbenturan dengan slug/numeric binding atau route lama; tetapkan route order eksplisit dan tes route binding. Data seed harus tetap fiktif.
 

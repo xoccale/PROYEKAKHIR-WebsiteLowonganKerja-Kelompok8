@@ -6,6 +6,7 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import 'material-symbols/outlined.css';
 import Alpine from 'alpinejs';
+import './spa';
 
 window.Alpine = Alpine;
 

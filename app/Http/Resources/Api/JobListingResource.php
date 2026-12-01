@@ -18,7 +18,9 @@ class JobListingResource extends JsonResource
             'title' => $this->title,
             'location' => $this->location,
             'work_system' => $this->work_system?->value,
+            'work_system_label' => $this->work_system?->label(),
             'employment_type' => $this->employment_type?->value,
+            'employment_type_label' => $this->employment_type?->label(),
             'quota' => $this->quota,
             'salary_min' => $this->when($this->show_salary, $this->salary_min),
             'salary_max' => $this->when($this->show_salary, $this->salary_max),
@@ -35,6 +37,7 @@ class JobListingResource extends JsonResource
             'company' => CompanyResource::make($this->whenLoaded('company')),
             'category' => JobCategoryResource::make($this->whenLoaded('category')),
             'applications_count' => $this->whenCounted('applications'),
+            'is_saved' => $this->when(isset($this->is_saved), (bool) $this->is_saved),
         ];
     }
 }

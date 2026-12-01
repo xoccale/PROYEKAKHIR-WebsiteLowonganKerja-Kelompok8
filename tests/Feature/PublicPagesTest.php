@@ -1,0 +1,147 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\CompanyVerificationStatus;
+use App\Enums\EmploymentType;
+use App\Enums\WorkSystem;
+use App\Models\Company;
+use App\Models\JobCategory;
+use App\Models\JobListing;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_homepage_and_company_directory_use_only_verified_database_records(): void
+    {
+        $category = JobCategory::factory()->create(['name' => 'Teknologi Informasi']);
+        $verifiedCompany = $this->company(CompanyVerificationStatus::Verified);
+        $pendingCompany = $this->company(CompanyVerificationStatus::Pending);
+        $this->job($verifiedCompany, $category, [
+            'title' => 'Backend Engineer',
+            'is_featured' => true,
+        ]);
+        $this->job($pendingCompany, $category, ['title' => 'Private Engineer']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Backend Engineer')
+            ->assertDontSee('Private Engineer')
+            ->assertSee('1', false);
+
+        $this->get(route('companies.index'))
+            ->assertOk()
+            ->assertSee($verifiedCompany->name)
+            ->assertDontSee($pendingCompany->name);
+
+        $this->get(route('companies.show', $verifiedCompany->slug))
+            ->assertOk()
+            ->assertSee($verifiedCompany->name)
+            ->assertSee('Backend Engineer');
+
+        $this->get(route('companies.show', $pendingCompany->slug))->assertNotFound();
+    }
+
+    public function test_public_job_search_combines_filters_and_hides_unverified_companies(): void
+    {
+        $category = JobCategory::factory()->create(['slug' => 'teknologi']);
+        $verifiedCompany = $this->company(CompanyVerificationStatus::Verified);
+        $pendingCompany = $this->company(CompanyVerificationStatus::Pending);
+        $matching = $this->job($verifiedCompany, $category, [
+            'title' => 'Backend Engineer',
+            'location' => 'Jakarta',
+            'employment_type' => EmploymentType::FullTime,
+            'work_system' => WorkSystem::Hybrid,
+            'salary_min' => 12_000_000,
+            'salary_max' => 18_000_000,
+        ]);
+        $this->job($verifiedCompany, $category, [
+            'title' => 'Frontend Engineer',
+            'location' => 'Bandung',
+        ]);
+        $this->job($pendingCompany, $category, ['title' => 'Backend Engineer Private']);
+
+        $this->get(route('jobs.index', [
+            'q' => 'Backend',
+            'lokasi' => 'Jakarta',
+            'kategori' => 'teknologi',
+            'tipe' => EmploymentType::FullTime->value,
+            'sistem' => WorkSystem::Hybrid->value,
+            'gaji_min' => 10_000_000,
+            'gaji_max' => 20_000_000,
+        ]))
+            ->assertOk()
+            ->assertSee($matching->title)
+            ->assertDontSee('Frontend Engineer')
+            ->assertDontSee('Backend Engineer Private')
+            ->assertSee('name="lokasi"', false);
+    }
+
+    public function test_job_detail_hides_unpublished_jobs_and_escapes_user_content(): void
+    {
+        $category = JobCategory::factory()->create();
+        $verifiedCompany = $this->company(CompanyVerificationStatus::Verified);
+        $pendingCompany = $this->company(CompanyVerificationStatus::Pending);
+        $visible = $this->job($verifiedCompany, $category, [
+            'title' => '<script>alert(1)</script> Engineer',
+        ]);
+        $hidden = $this->job($pendingCompany, $category, ['title' => 'Hidden Role']);
+
+        $this->get(route('jobs.show', $visible->slug))
+            ->assertOk()
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt; Engineer', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+
+        $this->get(route('jobs.show', $hidden->slug))->assertNotFound();
+        $this->get(route('about'))->assertOk()->assertSee('PloyeeHub');
+    }
+
+    public function test_application_modal_is_available_only_to_an_eligible_seeker(): void
+    {
+        $category = JobCategory::factory()->create();
+        $company = $this->company(CompanyVerificationStatus::Verified);
+        $job = $this->job($company, $category);
+
+        $this->get(route('jobs.show', $job->slug))
+            ->assertOk()
+            ->assertSee('Masuk untuk melamar')
+            ->assertDontSee('data-application-modal', false);
+
+        $seeker = User::factory()->create();
+        $this->actingAs($seeker)
+            ->get(route('jobs.show', $job->slug))
+            ->assertOk()
+            ->assertSee('data-application-modal', false)
+            ->assertSee('name="cv_file"', false)
+            ->assertSee('data-open-application', false);
+    }
+
+    public function test_unknown_page_uses_the_branded_not_found_view(): void
+    {
+        $this->get('/page-yang-tidak-ada')
+            ->assertNotFound()
+            ->assertSee('Halaman yang dicari tidak ditemukan.');
+    }
+
+    private function company(CompanyVerificationStatus $status): Company
+    {
+        $user = User::factory()->recruiter()->create();
+
+        return Company::factory()->for($user)->create([
+            'verification_status' => $status,
+        ]);
+    }
+
+    private function job(Company $company, JobCategory $category, array $attributes = []): JobListing
+    {
+        return JobListing::factory()
+            ->for($company)
+            ->for($category, 'category')
+            ->active()
+            ->create($attributes);
+    }
+}

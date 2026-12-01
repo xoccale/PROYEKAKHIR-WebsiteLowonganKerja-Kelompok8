@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Enums\CompanyVerificationStatus;
 use App\Enums\JobListingStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\JobIndexRequest;
@@ -11,7 +10,7 @@ use App\Http\Requests\Api\UpdateJobListingRequest;
 use App\Http\Resources\Api\JobListingResource;
 use App\Models\Company;
 use App\Models\JobListing;
-use Illuminate\Database\Eloquent\Builder;
+use App\Services\PublicJobSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -20,70 +19,9 @@ use Illuminate\Support\Str;
 
 class JobListingController extends Controller
 {
-    public function index(JobIndexRequest $request)
+    public function index(JobIndexRequest $request, PublicJobSearch $search)
     {
-        $filters = $request->validated();
-        $query = JobListing::query()
-            ->active()
-            ->whereHas('company', fn (Builder $companyQuery) => $companyQuery
-                ->where('verification_status', CompanyVerificationStatus::Verified->value))
-            ->with(['company', 'category'])
-            ->withCount('applications');
-
-        $query
-            ->when($filters['q'] ?? null, fn (Builder $builder, string $search) => $builder->search($search))
-            ->when($filters['lokasi'] ?? null, function (Builder $builder, string $location): void {
-                $builder->whereRaw('LOWER(location) LIKE ?', ['%'.mb_strtolower($location).'%']);
-            })
-            ->when($filters['kategori'] ?? null, function (Builder $builder, string $category): void {
-                $builder->whereHas('category', fn (Builder $categoryQuery) => $categoryQuery
-                    ->where('slug', $category));
-            })
-            ->when($filters['tipe'] ?? null, fn (Builder $builder, string $type) => $builder
-                ->where('employment_type', $type))
-            ->when($filters['sistem'] ?? null, fn (Builder $builder, string $system) => $builder
-                ->where('work_system', $system))
-            ->when(isset($filters['gaji_min']), function (Builder $builder) use ($filters): void {
-                $minimum = (int) $filters['gaji_min'];
-                $builder->where(function (Builder $salaryQuery) use ($minimum): void {
-                    $salaryQuery->where('salary_max', '>=', $minimum)
-                        ->orWhere(fn (Builder $singleSalaryQuery) => $singleSalaryQuery
-                            ->whereNull('salary_max')
-                            ->where('salary_min', '>=', $minimum));
-                });
-            })
-            ->when(isset($filters['gaji_max']), function (Builder $builder) use ($filters): void {
-                $maximum = (int) $filters['gaji_max'];
-                $builder->where(function (Builder $salaryQuery) use ($maximum): void {
-                    $salaryQuery->where('salary_min', '<=', $maximum)
-                        ->orWhere(fn (Builder $singleSalaryQuery) => $singleSalaryQuery
-                            ->whereNull('salary_min')
-                            ->where('salary_max', '<=', $maximum));
-                });
-            })
-            ->when($filters['posting'] ?? null, function (Builder $builder, string $posting): void {
-                $publishedSince = match ($posting) {
-                    '24h' => now()->subDay(),
-                    '7d' => now()->subDays(7),
-                    '30d' => now()->subDays(30),
-                };
-                $builder->where('published_at', '>=', $publishedSince);
-            });
-
-        if (($filters['sort'] ?? 'terbaru') === 'relevan' && ($filters['q'] ?? '') !== '') {
-            $query->orderByRaw(
-                'CASE WHEN LOWER(job_listings.title) LIKE ? THEN 0 ELSE 1 END',
-                ['%'.mb_strtolower($filters['q']).'%'],
-            );
-        }
-
-        $jobs = $query
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->paginate(12)
-            ->withQueryString();
-
-        return JobListingResource::collection($jobs);
+        return JobListingResource::collection($search->paginate($request->validated(), $request->user()));
     }
 
     public function show(Request $request, string $slug): JobListingResource
@@ -115,7 +53,7 @@ class JobListingController extends Controller
             Gate::authorize('publish', JobListing::class);
         }
 
-        $listing = new JobListing();
+        $listing = new JobListing;
         $listing->fill([
             'job_category_id' => $validated['job_category_id'],
             'title' => trim($validated['title']),
