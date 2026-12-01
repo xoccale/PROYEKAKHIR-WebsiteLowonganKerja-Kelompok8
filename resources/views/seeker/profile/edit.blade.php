@@ -19,7 +19,7 @@
             <section class="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-card">
                 <div class="flex items-center gap-4 border-b border-slate-100 pb-5">
                     @if($profile->photo_path)
-                        <img src="{{ asset('storage/'.$profile->photo_path) }}" alt="Foto profil {{ $user->name }}"
+                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) }}" alt="Foto profil {{ $user->name }}"
                              class="h-16 w-16 rounded-full object-cover">
                     @else
                         <div class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-xl font-bold text-brand-blue">
@@ -147,7 +147,7 @@
                         <label for="photo" class="mb-1.5 block text-xs font-semibold text-slate-700">Foto Profil</label>
                         <div class="mb-3 flex items-center gap-3">
                             @if($profile->photo_path)
-                                <img id="profile-photo-preview" src="{{ asset('storage/'.$profile->photo_path) }}"
+                                <img id="profile-photo-preview" src="{{ Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) }}"
                                      alt="Foto profil saat ini" class="h-14 w-14 rounded-full object-cover">
                             @else
                                 <div id="profile-photo-placeholder" class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 font-bold text-brand-blue">
@@ -159,14 +159,14 @@
                         </div>
                         <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,.webp"
                                class="block w-full text-sm text-slate-600">
-                        <p class="mt-1 text-xs text-slate-400">Opsional. JPG, PNG, atau WEBP; maks. 2 MB.</p>
+                        <p class="mt-1 text-xs text-slate-400">Opsional. JPG, PNG, atau WEBP; maks. 1 MB.</p>
                         @error('photo') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="cv" class="mb-1.5 block text-xs font-semibold text-slate-700">CV / Resume</label>
                         <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx"
                                class="block w-full text-sm text-slate-600">
-                        <p class="mt-1 text-xs text-slate-400">PDF, DOC, atau DOCX; maks. 5 MB.</p>
+                        <p class="mt-1 text-xs text-slate-400">PDF, DOC, atau DOCX; maks. 2 MB.</p>
                         @if($profile->cv_path)
                             <a href="{{ route('seeker.profile.cv.download') }}" class="mt-2 inline-block text-xs font-semibold text-brand-blue hover:underline">Unduh CV saat ini</a>
                         @endif

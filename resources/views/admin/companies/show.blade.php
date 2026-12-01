@@ -37,7 +37,7 @@
                 <div class="flex items-start gap-4">
                     <x-avatar
                         :name="$company->name"
-                        :src="$company->logo_path ? asset('storage/'.$company->logo_path) : null"
+                        :src="$company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path) : null"
                         size="lg"
                         class="rounded-xl"
                     />
@@ -46,7 +46,7 @@
                         <p class="text-xs text-brand-slate">
                             {{ $company->industry ?: 'Industri belum diisi' }} · {{ $company->location ?: 'Lokasi belum diisi' }}
                         </p>
-                        @if ($company->website)
+                        @if (\App\Support\UrlSafety::isHttpUrl($company->website))
                             <a href="{{ $company->website }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
                                 <span class="material-symbols-outlined text-[14px]">open_in_new</span>
                                 {{ $company->website }}

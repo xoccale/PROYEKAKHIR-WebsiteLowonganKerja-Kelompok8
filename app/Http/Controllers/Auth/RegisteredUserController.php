@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ApplicantProfile;
 use App\Models\Company;
 use App\Models\User;
+use App\Services\UserRoleSynchronizer;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,7 +74,7 @@ class RegisteredUserController extends Controller
         $role = UserRole::from($validated['role'] ?? UserRole::Seeker->value);
 
         $user = DB::transaction(function () use ($validated, $role): User {
-            $user = new User();
+            $user = new User;
             $user->fill([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
@@ -83,10 +84,11 @@ class RegisteredUserController extends Controller
             $user->role = $role;
             $user->is_active = true;
             $user->save();
+            app(UserRoleSynchronizer::class)->sync($user, $role);
 
             if ($role === UserRole::Recruiter) {
                 $companyName = trim((string) $validated['company_name']);
-                $company = new Company();
+                $company = new Company;
                 $company->fill([
                     'name' => $companyName,
                     'slug' => $this->generateUniqueCompanySlug($companyName),
@@ -97,7 +99,7 @@ class RegisteredUserController extends Controller
                 $company->verification_status = CompanyVerificationStatus::Pending;
                 $company->save();
             } else {
-                $profile = new ApplicantProfile();
+                $profile = new ApplicantProfile;
                 $profile->user_id = $user->id;
                 $profile->save();
             }

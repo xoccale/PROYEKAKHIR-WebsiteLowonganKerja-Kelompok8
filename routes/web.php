@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminActivityLogController;
 use App\Http\Controllers\Admin\AdminApplicationController;
 use App\Http\Controllers\Admin\AdminCategoryController;
@@ -9,6 +10,8 @@ use App\Http\Controllers\Admin\AdminJobListingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicCompanyController;
+use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\Recruiter\RecruiterApplicantController;
 use App\Http\Controllers\Recruiter\RecruiterCompanyController;
 use App\Http\Controllers\Recruiter\RecruiterDashboardController;
@@ -18,10 +21,32 @@ use App\Http\Controllers\Seeker\SeekerApplicationController;
 use App\Http\Controllers\Seeker\SeekerDashboardController;
 use App\Http\Controllers\Seeker\SeekerJobController;
 use App\Http\Controllers\Seeker\SeekerProfileController;
+use App\Http\Controllers\Seeker\SeekerWorkspaceController;
+use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/lowongan', [PublicJobController::class, 'index'])->name('jobs.index');
+Route::get('/lowongan/{slug}', [PublicJobController::class, 'show'])->name('jobs.show');
+Route::get('/perusahaan', [PublicCompanyController::class, 'index'])->name('companies.index');
+Route::get('/perusahaan/{slug}', [PublicCompanyController::class, 'show'])->name('companies.show');
+Route::get('/tentang-kami', AboutController::class)->name('about');
+
+Route::middleware(['auth', 'role:job_seeker', HandleInertiaRequests::class])
+    ->prefix('app')
+    ->name('app.')
+    ->group(function () {
+        Route::get('/', [SeekerWorkspaceController::class, 'dashboard'])->name('dashboard');
+        Route::get('/lamaran', [SeekerWorkspaceController::class, 'applications'])->name('applications.index');
+        Route::get('/tersimpan', [SeekerWorkspaceController::class, 'saved'])->name('saved.index');
+        Route::delete('/tersimpan/{jobListing}', [SeekerWorkspaceController::class, 'removeSaved'])
+            ->name('saved.destroy');
+        Route::get('/profil', [SeekerWorkspaceController::class, 'profile'])->name('profile');
+        Route::put('/profil', [SeekerProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/profil/foto', [SeekerProfileController::class, 'destroyPhoto'])
+            ->name('profile.photo.destroy');
+    });
 
 Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
@@ -35,7 +60,7 @@ Route::get('/dashboard', function (Request $request) {
     }
 
     if ($user?->isSeeker()) {
-        return redirect()->route('seeker.dashboard');
+        return redirect()->route('app.dashboard');
     }
 
     return view('dashboard');
@@ -116,7 +141,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/logs', AdminActivityLogController::class)->name('logs.index');
     });
 
-Route::middleware(['auth', 'role:seeker'])
+Route::middleware(['auth', 'role:job_seeker'])
     ->prefix('seeker')
     ->name('seeker.')
     ->group(function () {

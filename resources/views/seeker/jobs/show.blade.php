@@ -23,7 +23,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <div class="w-20 h-20 rounded-2xl bg-slate-100 flex items-center justify-center font-bold text-brand-blue text-xl shrink-0 shadow-inner overflow-hidden">
                     @if($jobListing->company?->logo_path)
-                        <img src="{{ Storage::url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
+                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
                     @else
                         {{ substr($jobListing->company?->name ?? 'P', 0, 3) }}
                     @endif
@@ -38,12 +38,12 @@
                         @endif
                     </div>
                     <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500">
-                        <a href="#" class="font-semibold text-brand-blue hover:underline flex items-center gap-1">
+                        <span class="font-semibold text-brand-blue flex items-center gap-1">
                             {{ $jobListing->company?->name }}
                             @if($jobListing->company?->verification_status?->value === 'verified')
                             <span class="material-symbols-outlined text-[16px] text-brand-blue" style="font-variation-settings: 'FILL' 1">check_circle</span>
                             @endif
-                        </a>
+                        </span>
                         <span class="text-slate-200">•</span>
                         <span class="flex items-center gap-1">
                             <span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
@@ -202,7 +202,7 @@
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center font-bold text-brand-blue text-xs shrink-0 overflow-hidden">
                                 @if($related->company?->logo_path)
-                                    <img src="{{ Storage::url($related->company->logo_path) }}" alt="{{ $related->company->name }}" class="w-full h-full object-cover">
+                                    <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($related->company->logo_path) }}" alt="{{ $related->company->name }}" class="w-full h-full object-cover">
                                 @else
                                     {{ substr($related->company?->name ?? 'P', 0, 2) }}
                                 @endif
@@ -235,7 +235,7 @@
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center font-bold text-brand-blue text-sm overflow-hidden shrink-0">
                         @if($jobListing->company?->logo_path)
-                            <img src="{{ Storage::url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
+                            <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
                         @else
                             {{ substr($jobListing->company?->name ?? 'P', 0, 2) }}
                         @endif
@@ -251,11 +251,13 @@
                 <p class="text-xs text-slate-600 leading-relaxed line-clamp-4">{{ $jobListing->company->description }}</p>
                 @endif
                 @if($jobListing->company?->website)
+                @if (\App\Support\UrlSafety::isHttpUrl($jobListing->company->website))
                 <a href="{{ $jobListing->company->website }}" target="_blank" rel="noopener noreferrer"
                    class="mt-3 inline-flex items-center gap-1.5 text-xs text-brand-blue font-semibold hover:underline">
                     <span class="material-symbols-outlined text-[14px]">language</span>
                     Kunjungi Website
                 </a>
+                @endif
                 @endif
             </div>
 

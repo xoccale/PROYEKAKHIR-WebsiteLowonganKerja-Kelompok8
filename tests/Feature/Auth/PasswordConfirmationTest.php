@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class PasswordConfirmationTest extends TestCase
@@ -21,11 +22,10 @@ class PasswordConfirmationTest extends TestCase
 
     public function test_password_can_be_confirmed(): void
     {
-        $user = User::factory()->create();
+        $password = Str::random(48);
+        $user = User::factory()->create(['password' => $password]);
 
-        $response = $this->actingAs($user)->post('/confirm-password', [
-            'password' => 'password',
-        ]);
+        $response = $this->actingAs($user)->post('/confirm-password', ['password' => $password]);
 
         $response->assertRedirect();
         $response->assertSessionHasNoErrors();
@@ -33,11 +33,9 @@ class PasswordConfirmationTest extends TestCase
 
     public function test_password_is_not_confirmed_with_invalid_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['password' => Str::random(48)]);
 
-        $response = $this->actingAs($user)->post('/confirm-password', [
-            'password' => 'wrong-password',
-        ]);
+        $response = $this->actingAs($user)->post('/confirm-password', ['password' => Str::random(48)]);
 
         $response->assertSessionHasErrors();
     }

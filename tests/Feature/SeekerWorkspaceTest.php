@@ -1,0 +1,158 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\ApplicationStatus;
+use App\Enums\CompanyVerificationStatus;
+use App\Models\Application;
+use App\Models\Company;
+use App\Models\JobCategory;
+use App\Models\JobListing;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
+
+class SeekerWorkspaceTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_workspace_routes_are_restricted_to_authenticated_seekers(): void
+    {
+        $this->get(route('app.dashboard'))->assertRedirect(route('login'));
+
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin)->get(route('app.dashboard'))->assertForbidden();
+    }
+
+    public function test_dashboard_uses_database_stats_and_does_not_expose_private_cv_paths(): void
+    {
+        $seeker = User::factory()->create();
+        $job = $this->jobListing();
+        $application = Application::factory()->for($job)->for($seeker)->create([
+            'status' => ApplicationStatus::Reviewed,
+            'cv_path' => 'private/secret-resume.pdf',
+        ]);
+        $application->statusHistories()->create(['status' => ApplicationStatus::Pending]);
+        $application->statusHistories()->create(['status' => ApplicationStatus::Reviewed]);
+
+        $this->actingAs($seeker)
+            ->get(route('app.dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard')
+                ->where('stats.total', 1)
+                ->where('stats.processing', 1)
+                ->where('recentApplications.0.job.title', $job->title)
+                ->where('recentApplications.0.history.1.status', 'reviewed')
+                ->missing('recentApplications.0.cv_path')
+                ->etc());
+    }
+
+    public function test_applications_are_scoped_to_the_current_seeker_and_filterable(): void
+    {
+        $seeker = User::factory()->create();
+        $otherSeeker = User::factory()->create();
+        $matchingJob = $this->jobListing(['title' => 'Backend Engineer']);
+        $otherJob = $this->jobListing(['title' => 'Product Designer']);
+        Application::factory()->for($matchingJob)->for($seeker)->create([
+            'status' => ApplicationStatus::Reviewed,
+            'cv_path' => 'private/secret-resume.pdf',
+        ]);
+        Application::factory()->for($otherJob)->for($otherSeeker)->create([
+            'status' => ApplicationStatus::Reviewed,
+        ]);
+
+        $this->actingAs($seeker)
+            ->get(route('app.applications.index', ['q' => 'backend', 'status' => 'reviewed']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Applications/Index')
+                ->where('applications.total', 1)
+                ->where('applications.data.0.job.title', 'Backend Engineer')
+                ->missing('applications.data.0.cv_path')
+                ->etc());
+    }
+
+    public function test_saved_jobs_can_be_removed_even_after_the_job_is_closed(): void
+    {
+        $seeker = User::factory()->create();
+        $savedJob = $this->jobListing();
+        $otherJob = $this->jobListing();
+        $seeker->savedJobListings()->attach($savedJob);
+
+        $this->actingAs($seeker)
+            ->get(route('app.saved.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Saved/Index')
+                ->where('jobs.total', 1)
+                ->where('jobs.data.0.title', $savedJob->title)
+                ->etc());
+
+        $this->actingAs($seeker)
+            ->delete(route('app.saved.destroy', $savedJob))
+            ->assertRedirect(route('app.saved.index'));
+
+        $this->assertDatabaseMissing('saved_jobs', [
+            'user_id' => $seeker->id,
+            'job_listing_id' => $savedJob->id,
+        ]);
+
+        $this->actingAs($seeker)
+            ->delete(route('app.saved.destroy', $otherJob))
+            ->assertNotFound();
+    }
+
+    public function test_profile_props_exclude_private_paths_and_updates_return_to_inertia_page(): void
+    {
+        $seeker = User::factory()->create();
+
+        $this->actingAs($seeker)
+            ->get(route('app.profile'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Profile/Index')
+                ->where('profile.has_cv', false)
+                ->missing('profile.cv_path')
+                ->etc());
+
+        $this->actingAs($seeker)
+            ->put(route('app.profile.update'), [
+                'name' => 'Nadia Pratama',
+                'phone' => '081234567890',
+                'location' => 'Jakarta',
+                'headline' => 'Product Designer',
+                'bio' => 'Membangun pengalaman digital.',
+                'skills' => 'Figma, Research',
+                'education' => 'S1 Desain',
+                'experience' => 'Pengalaman produk digital.',
+                'portfolio_url' => 'https://portfolio.example.test',
+            ])
+            ->assertRedirect(route('app.profile'));
+
+        $this->assertDatabaseHas('users', ['id' => $seeker->id, 'name' => 'Nadia Pratama']);
+        $this->assertDatabaseHas('applicant_profiles', [
+            'user_id' => $seeker->id,
+            'headline' => 'Product Designer',
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    private function jobListing(array $attributes = []): JobListing
+    {
+        $recruiter = User::factory()->recruiter()->create();
+        $company = Company::factory()->for($recruiter)->create([
+            'verification_status' => CompanyVerificationStatus::Verified,
+            'verified_at' => now(),
+        ]);
+
+        return JobListing::factory()
+            ->for($company)
+            ->for(JobCategory::factory()->create(), 'category')
+            ->active()
+            ->create($attributes);
+    }
+}

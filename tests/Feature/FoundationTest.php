@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
+use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\JobListing;
 use App\Models\User;
@@ -10,6 +11,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class FoundationTest extends TestCase
@@ -23,7 +25,7 @@ class FoundationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->get('/dashboard')
-            ->assertRedirect(route('seeker.dashboard'));
+            ->assertRedirect(route('app.dashboard'));
 
         $this->actingAs(User::factory()->create())
             ->get(route('seeker.dashboard'))
@@ -59,14 +61,16 @@ class FoundationTest extends TestCase
 
     public function test_seed_data_has_expected_relations_and_can_be_seeded_more_than_once(): void
     {
-        $_ENV['ADMIN_PASSWORD'] = $_SERVER['ADMIN_PASSWORD'] = 'AdminPasswordUji123';
+        $seedPassword = Str::random(48);
+        $previousPassword = Str::random(48);
+        $_ENV['ADMIN_PASSWORD'] = $_SERVER['ADMIN_PASSWORD'] = $seedPassword;
         $this->beforeApplicationDestroyed(function (): void {
             unset($_ENV['ADMIN_PASSWORD'], $_SERVER['ADMIN_PASSWORD']);
         });
 
         $this->seed(DatabaseSeeder::class);
         $admin = User::query()->where('email', 'admin@ployeehub.test')->firstOrFail();
-        $admin->password = 'PreviousAdminPassword';
+        $admin->password = $previousPassword;
         $admin->save();
         $this->seed(DatabaseSeeder::class);
 
@@ -74,10 +78,10 @@ class FoundationTest extends TestCase
         $this->assertDatabaseCount('job_categories', 8);
         $this->assertDatabaseCount('job_listings', 20);
         $this->assertDatabaseCount('applications', 15);
-        $this->assertGreaterThanOrEqual(15, \App\Models\ApplicationStatusHistory::query()->count());
+        $this->assertGreaterThanOrEqual(15, ApplicationStatusHistory::query()->count());
         $admin->refresh();
-        $this->assertTrue(Hash::check('AdminPasswordUji123', $admin->password));
-        $this->assertFalse(Hash::check('PasswordAdmin123', $admin->password));
+        $this->assertTrue(Hash::check($seedPassword, $admin->password));
+        $this->assertFalse(Hash::check($previousPassword, $admin->password));
 
         $verifiedRecruiter = User::query()
             ->where('email', 'demo.recruiter.verified@ployeehub.test')

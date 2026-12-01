@@ -10,7 +10,7 @@
             ->map(fn (string $item): string => trim($item))
             ->filter();
         $rawPortfolio = $application->portfolio_url ?: $profile?->portfolio_url;
-        $safePortfolioUrl = ($rawPortfolio && preg_match('/^https?:\/\//i', $rawPortfolio)) ? $rawPortfolio : null;
+        $safePortfolioUrl = \App\Support\UrlSafety::isHttpUrl($rawPortfolio) ? $rawPortfolio : null;
     @endphp
 
     <section>
@@ -32,7 +32,7 @@
                     <div class="flex items-start gap-4">
                         <x-avatar
                             :name="$applicant->name"
-                            :src="$profile?->photo_path ? asset('storage/'.$profile->photo_path) : null"
+                            :src="$profile?->photo_path ? Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) : null"
                             size="lg"
                             class="rounded-2xl"
                         />

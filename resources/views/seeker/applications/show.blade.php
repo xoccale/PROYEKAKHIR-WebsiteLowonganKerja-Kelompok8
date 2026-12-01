@@ -30,7 +30,7 @@
             <div class="flex items-start gap-4">
                 <div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center font-bold text-brand-blue text-sm shrink-0 shadow-inner overflow-hidden">
                     @if($application->jobListing?->company?->logo_path)
-                        <img src="{{ Storage::url($application->jobListing->company->logo_path) }}" alt="{{ $application->jobListing->company->name }}" class="w-full h-full object-cover">
+                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($application->jobListing->company->logo_path) }}" alt="{{ $application->jobListing->company->name }}" class="w-full h-full object-cover">
                     @else
                         {{ substr($application->jobListing?->company?->name ?? 'P', 0, 2) }}
                     @endif
@@ -152,7 +152,7 @@
                 </div>
             </div>
             @endif
-            @if($application->portfolio_url)
+            @if($application->portfolio_url && \App\Support\UrlSafety::isHttpUrl($application->portfolio_url))
             <a href="{{ $application->portfolio_url }}" target="_blank" rel="noopener noreferrer"
                class="flex items-center gap-2 px-4 py-2.5 bg-green-50 border border-green-200 rounded-xl hover:bg-green-100 transition-colors">
                 <span class="material-symbols-outlined text-green-600 text-[18px]">language</span>
@@ -161,6 +161,10 @@
                     <p class="text-[10px] text-slate-500 truncate max-w-[180px]">{{ $application->portfolio_url }}</p>
                 </div>
             </a>
+            @elseif($application->portfolio_url)
+            <p class="px-4 py-2.5 text-xs text-slate-500">
+                Portofolio: {{ $application->portfolio_url }}
+            </p>
             @endif
         </div>
     </div>

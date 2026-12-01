@@ -47,8 +47,8 @@ class UpdateCompanyProfileRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:3000'],
             'nib_number' => ['nullable', 'digits:13'],
             'npwp_number' => ['nullable', 'digits:16'],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'nib_document' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
+            'nib_document' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
             'resubmit_verification' => ['nullable', 'boolean'],
         ];
     }
@@ -65,9 +65,9 @@ class UpdateCompanyProfileRequest extends FormRequest
             'website.url' => 'Website harus berupa URL valid (http:// atau https://).',
             'logo.image' => 'Logo perusahaan harus berupa file gambar.',
             'logo.mimes' => 'Format logo harus JPG, JPEG, PNG, atau WEBP.',
-            'logo.max' => 'Ukuran logo maksimal 2 MB.',
+            'logo.max' => 'Ukuran logo maksimal 1 MB.',
             'nib_document.mimes' => 'Dokumen NIB harus berformat PDF, JPG, JPEG, atau PNG.',
-            'nib_document.max' => 'Ukuran dokumen NIB maksimal 4 MB.',
+            'nib_document.max' => 'Ukuran dokumen NIB maksimal 2 MB.',
         ];
     }
 }

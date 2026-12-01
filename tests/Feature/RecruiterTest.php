@@ -17,6 +17,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class RecruiterTest extends TestCase
@@ -39,12 +40,13 @@ class RecruiterTest extends TestCase
 
     public function test_recruiter_can_register_with_company_and_cannot_register_as_admin(): void
     {
+        $password = Str::random(48);
         $adminAttempt = $this->post('/register', [
             'name' => 'Fake Admin',
             'email' => 'fakeadmin@example.test',
             'role' => 'admin',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
         $adminAttempt->assertSessionHasErrors('role');
         $this->assertDatabaseMissing('users', ['email' => 'fakeadmin@example.test']);
@@ -53,8 +55,8 @@ class RecruiterTest extends TestCase
             'name' => 'Budi HR',
             'email' => 'budihr@example.test',
             'role' => 'recruiter',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
         $missingCompany->assertSessionHasErrors('company_name');
 
@@ -66,8 +68,8 @@ class RecruiterTest extends TestCase
             'company_name' => 'PT Nusantara Digital',
             'company_industry' => 'Teknologi Informasi',
             'company_location' => 'Jakarta Selatan',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
 
         $response->assertRedirect(route('recruiter.dashboard', absolute: false));
@@ -75,6 +77,7 @@ class RecruiterTest extends TestCase
 
         $user = User::query()->where('email', 'aditya@nusantara.test')->with('company')->firstOrFail();
         $this->assertSame(UserRole::Recruiter, $user->role);
+        $this->assertTrue($user->hasRole('recruiter'));
         $this->assertNotNull($user->company);
         $this->assertSame('PT Nusantara Digital', $user->company->name);
         $this->assertSame(CompanyVerificationStatus::Pending, $user->company->verification_status);
@@ -83,10 +86,13 @@ class RecruiterTest extends TestCase
     public function test_recruiter_login_redirects_to_recruiter_dashboard_and_seeker_is_forbidden(): void
     {
         [$recruiter] = $this->createRecruiterWithCompany();
+        $password = Str::random(48);
+        $recruiter->password = $password;
+        $recruiter->save();
 
         $loginResponse = $this->post('/login', [
             'email' => $recruiter->email,
-            'password' => 'password',
+            'password' => $password,
         ]);
         $loginResponse->assertRedirect(route('recruiter.dashboard', absolute: false));
 
@@ -146,6 +152,44 @@ class RecruiterTest extends TestCase
         $company->refresh();
         $this->assertNull($company->logo_path);
         Storage::disk('public')->assertMissing($oldLogo);
+    }
+
+    public function test_company_uploads_accept_exact_configured_size_limits(): void
+    {
+        Storage::fake('public');
+        Storage::fake('local');
+
+        [$recruiter, $company] = $this->createRecruiterWithCompany();
+
+        $this->actingAs($recruiter)
+            ->put(route('recruiter.company.update'), [
+                'name' => $company->name,
+                'logo' => UploadedFile::fake()->image('logo.png')->size(1024),
+                'nib_document' => UploadedFile::fake()->create('nib.pdf', 2048, 'application/pdf'),
+            ])
+            ->assertRedirect(route('recruiter.company.edit'));
+
+        $company->refresh();
+        Storage::disk('public')->assertExists($company->logo_path);
+        Storage::disk('local')->assertExists($company->nib_path);
+    }
+
+    public function test_company_logo_and_nib_uploads_reject_files_over_their_limits(): void
+    {
+        Storage::fake('public');
+        Storage::fake('local');
+        [$recruiter, $company] = $this->createRecruiterWithCompany();
+
+        $this->actingAs($recruiter)
+            ->put(route('recruiter.company.update'), [
+                'name' => $company->name,
+                'logo' => UploadedFile::fake()->image('logo.png')->size(1025),
+                'nib_document' => UploadedFile::fake()->create('nib.pdf', 2049, 'application/pdf'),
+            ])
+            ->assertSessionHasErrors(['logo', 'nib_document']);
+
+        $this->assertNull($company->fresh()->logo_path);
+        $this->assertNull($company->fresh()->nib_path);
     }
 
     public function test_job_deadline_cannot_be_before_today(): void

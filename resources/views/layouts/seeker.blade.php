@@ -69,7 +69,7 @@
             <div class="flex items-center gap-3">
                 <div class="flex items-center gap-2 bg-slate-100 rounded-full py-1.5 pl-1.5 pr-4">
                     @if(auth()->user()->applicantProfile?->photo_path)
-                        <img src="{{ asset('storage/'.auth()->user()->applicantProfile->photo_path) }}"
+                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url(auth()->user()->applicantProfile->photo_path) }}"
                              alt="Foto profil {{ auth()->user()->name }}" class="h-7 w-7 rounded-full object-cover">
                     @else
                         <div class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white">
@@ -112,7 +112,3 @@
         </main>
     </div>
 @endsection
-
-@push('styles')
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-@endpush
