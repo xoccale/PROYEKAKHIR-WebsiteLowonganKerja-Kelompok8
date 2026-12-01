@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "ba20b2b7-f729-42c6-9db4-75e6595b3897",
+    "name": "PloyeeHub API v1",
+    "description": "API v1 requests. Set environment variables before using authenticated endpoints. The login request stores a returned Bearer token in the current Postman environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "jobListingId", "value": "" },
+    { "key": "jobSlug", "value": "" },
+    { "key": "companySlug", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/kategori"
+          }
+        },
+        {
+          "name": "Search jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/lowongan?q=laravel&lokasi=Jakarta&kategori=teknologi-informasi&tipe=full_time&sistem=hybrid&gaji_min=5000000&gaji_max=20000000&posting=7d&sort=relevan&page=1"
+          }
+        },
+        {
+          "name": "Job details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/lowongan/{{jobSlug}}"
+          }
+        },
+        {
+          "name": "List verified companies",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/perusahaan"
+          }
+        },
+        {
+          "name": "Verified company details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/perusahaan/{{companySlug}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Bearer token for Postman)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.token) pm.environment.set('token', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/me"
+          }
+        },
+        {
+          "name": "Logout and revoke current token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/logout"
+          }
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      }
+    },
+    {
+      "name": "Recruiter",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Create job listing (verified recruiter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Backend Engineer\",\n  \"job_category_id\": \"{{categoryId}}\",\n  \"location\": \"Jakarta\",\n  \"work_system\": \"hybrid\",\n  \"employment_type\": \"full_time\",\n  \"salary_min\": 8000000,\n  \"salary_max\": 15000000,\n  \"description\": \"Mengembangkan layanan backend.\",\n  \"deadline\": \"2030-12-31\",\n  \"status\": \"draft\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/lowongan"
+          }
+        },
+        {
+          "name": "Update owned listing",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Senior Backend Engineer\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/lowongan/{{jobListingId}}"
+          }
+        },
+        {
+          "name": "Delete owned listing",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/lowongan/{{jobListingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Job seeker",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Apply to job (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "cv", "type": "file", "src": "" },
+                { "key": "document", "type": "file", "src": "", "disabled": true },
+                { "key": "portfolio_url", "value": "https://portfolio.example.test", "type": "text" },
+                { "key": "cover_letter", "value": "Saya tertarik dengan posisi ini.", "type": "text" },
+                { "key": "contact_email", "value": "{{email}}", "type": "text" },
+                { "key": "contact_phone", "value": "081234567890", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/lowongan/{{jobSlug}}/lamar"
+          }
+        },
+        {
+          "name": "Toggle saved job",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/lowongan/{{jobSlug}}/simpan"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Enums\JobListingStatus;
 use App\Enums\UserRole;
+use App\Enums\CompanyVerificationStatus;
 use App\Models\Application;
 use App\Models\Company;
 use App\Models\JobListing;
@@ -41,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
             return $user->is_active
                 && $user->role === UserRole::Seeker
                 && $jobListing->status === JobListingStatus::Active
+                && $jobListing->company()->where(
+                    'verification_status',
+                    CompanyVerificationStatus::Verified->value,
+                )->exists()
                 && ($jobListing->deadline === null || $jobListing->deadline->greaterThanOrEqualTo(today()))
                 && ! $user->applications()->where('job_listing_id', $jobListing->id)->exists();
         });

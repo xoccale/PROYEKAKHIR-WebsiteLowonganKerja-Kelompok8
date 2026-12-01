@@ -1,7 +1,7 @@
 # Rencana Perbaikan PloyeeHub
 
-Status: Batch A selesai dan tervalidasi lokal; Batch B–E masih direncanakan.
-Branch kerja saat ini: `feat/batch-a-storage-rbac`.
+Status: Batch A dan B selesai dan tervalidasi lokal; Batch C–E masih direncanakan.
+Branch kerja saat ini: `feat/batch-b-api-v1`.
 
 ## Prinsip pelaksanaan
 
@@ -27,6 +27,15 @@ Branch kerja saat ini: `feat/batch-a-storage-rbac`.
 - `php artisan test`: 64 tes lulus, 367 assertions. `npm run build`: sukses. Fresh migration SQLite + seed, lalu seed ulang: sukses.
 - Laravel Pint `--test` pada berkas PHP Batch A: lulus. Pemeriksaan Pint seluruh repo masih menemukan format lama pada berkas di luar batch.
 - Belum diuji: MySQL/MariaDB, PostgreSQL/Supabase sebenarnya, bucket/credential S3, Vercel, dan perpindahan data production. Font Material Symbols di build masih sekitar 4 MB; optimasi dijadwalkan pada Batch E.
+
+## Bukti penyelesaian Batch B
+
+- Sanctum 4.5.0 ditambahkan; API v1 menyediakan 13 route untuk login/logout/me, kategori, pencarian/detail lowongan, CRUD lowongan, perusahaan terverifikasi, lamar, dan simpan.
+- Bearer token dan login first-party stateful tersedia; API memakai `ForceJsonResponse`, Form Request, API Resource, whitelist filter/sort, policy/Gate, serta respons pagination `data/links/meta`.
+- Koleksi Postman v2.1 berisi placeholder environment saja dan lolos parsing JSON; tidak ada token/credential nyata.
+- `ApiTest`: 9 tes / 76 assertions lulus, termasuk status/auth, token, filter/pagination, apply/duplikat, simpan, perusahaan terverifikasi, dan detail draft yang dibatasi owner/admin.
+- Suite penuh: 73 tes / 443 assertions lulus. `npm run build` sukses. Laravel Pint `--test` pada berkas PHP Batch B lulus; `git diff --check` bersih.
+- Migration token berjalan dalam lingkungan tes SQLite. Uji MySQL/MariaDB, PostgreSQL/Supabase, browser stateful di production, dan Vercel belum dilakukan. Klien JS `apiRequest()` akan dibuat pada Batch C bersama SPA Fetch.
 
 ## Urutan batch dan pekerjaan
 
@@ -72,7 +81,7 @@ Branch kerja saat ini: `feat/batch-a-storage-rbac`.
 
 - Tambah `routes/api.php` dan daftarkan di `bootstrap/app.php`; semua route bernama `v1.*` dengan prefix `/api/v1`.
 - Tambah Sanctum + migration token baru yang diperlukan; konfigurasi autentikasi stateful untuk frontend first-party dan Bearer untuk Postman. Jangan simpan token di `localStorage`.
-- Buat middleware `ForceJsonResponse`, API controllers, Form Requests, API Resources, serta `apiRequest()` di `resources/js/lib/api.js`. Patuhi status response 200/201/204/401/403/404/409/422 dan bentuk pagination `data/links/meta`.
+- Buat middleware `ForceJsonResponse`, API controllers, Form Requests, dan API Resources. Patuhi status response 200/201/204/401/403/404/409/422 dan bentuk pagination `data/links/meta`; klien terpusat `apiRequest()` dibuat pada Batch C.
 - Terapkan policy/Gate server-side pada create/update/delete/apply/save/download; throttle login API; binding query dan whitelist sort/filter. API publik hanya menampilkan active + belum deadline dan perusahaan verified.
 - Tambah `docs/postman/PloyeeHub-API-v1.postman_collection.json` tanpa credential atau token nyata.
 - API lamaran menggunakan service storage batch A dan memetakan duplicate ke 409.
