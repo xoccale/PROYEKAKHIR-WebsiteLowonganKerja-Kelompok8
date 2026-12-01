@@ -65,11 +65,12 @@ Kata sandi Recruiter/Job Seeker berasal dari `DEMO_PASSWORD`. Admin menggunakan 
 | `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_KEY` | Runtime Laravel; production wajib `APP_ENV=production` dan `APP_DEBUG=false`. |
 | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Koneksi MySQL/MariaDB lokal atau PostgreSQL. |
 | `DB_SSLMODE`, `DB_EMULATE_PREPARES` | SSL PostgreSQL dan opsi prepared statements untuk pooler bila diperlukan. |
-| `CACHE_STORE`, `SESSION_DRIVER`, `SESSION_SECURE_COOKIE` | Cache dan sesi persisten untuk production/serverless. |
+| `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_ENCRYPT`, `SESSION_PATH`, `SESSION_DOMAIN`, `SESSION_SECURE_COOKIE`, `SESSION_SAME_SITE` | Penyimpanan dan kebijakan cookie sesi; gunakan driver persisten dan secure cookie di production HTTPS. |
+| `CACHE_STORE` | Cache persisten untuk limiter dan serverless (production memakai `database`). |
 | `LOG_CHANNEL` | Gunakan `stderr` di Vercel; konfigurasi lokal memakai channel Laravel standar. |
 | `SANCTUM_STATEFUL_DOMAINS` | Domain frontend first-party yang diizinkan Sanctum; tambahkan domain production bila memakai login berbasis cookie. |
 | `FILESYSTEM_PRIVATE_DISK`, `FILESYSTEM_PUBLIC_DISK` | Memilih disk berkas privat dan publik secara terpisah. |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_ENDPOINT`, `AWS_PRIVATE_BUCKET`, `AWS_PUBLIC_BUCKET`, `AWS_PUBLIC_URL`, `AWS_USE_PATH_STYLE_ENDPOINT` | Konfigurasi adapter S3-compatible untuk storage production. |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_PRIVATE_BUCKET`, `AWS_PUBLIC_BUCKET`, `AWS_URL`, `AWS_PUBLIC_URL`, `AWS_ENDPOINT`, `AWS_USE_PATH_STYLE_ENDPOINT` | Konfigurasi adapter S3-compatible; bucket privat dan publik dipisahkan. |
 | `DEMO_PASSWORD`, `ADMIN_PASSWORD` | Seeder akun demo lokal saja. |
 
 Nilai contoh non-rahasia berada di [.env.example](./.env.example). Jangan mengirim atau menyimpan credential production di repository/chat.
@@ -98,11 +99,11 @@ Tes Laravel memakai SQLite in-memory dan tidak mengubah database development. Wo
 
 **Belum ada deployment production yang berhasil diverifikasi.** Tidak ada URL hosting yang dicantumkan.
 
-1. Buat project Supabase dan storage buckets terpisah (private/public). Gunakan S3 credentials/endpoint yang disediakan Supabase; simpan semuanya hanya sebagai Environment Variables.
+1. Buat project Supabase dan dua bucket Storage terpisah: private untuk CV/NIB/dokumen dan public untuk foto/logo. Gunakan S3 credentials, endpoint, region dan nama bucket dari dashboard Supabase. Konfigurasikan bucket privat tanpa akses publik; simpan seluruh credential hanya sebagai Environment Variables.
 2. Untuk migrasi dari mesin lokal, gunakan Supabase **Session pooler** port `5432`. Set `DB_CONNECTION=pgsql`, host/database/user/password dari dashboard, dan `DB_SSLMODE=require`.
 3. Hubungkan repository ke Vercel dan gunakan Supabase **Transaction pooler** port `6543` untuk function Vercel. Jika pooler menolak prepared statement, set `DB_EMULATE_PREPARES=true`.
 4. Atur Environment Variables Vercel: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` ke domain yang benar, `APP_KEY` yang dibuat sendiri, `LOG_CHANNEL=stderr`, `CACHE_STORE=database`, `SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, seluruh variable koneksi PostgreSQL dan S3, serta `FILESYSTEM_PRIVATE_DISK=s3_private` dan `FILESYSTEM_PUBLIC_DISK=s3_public`. Tambahkan domain Vercel ke `SANCTUM_STATEFUL_DOMAINS` jika menggunakan autentikasi cookie.
-5. Jalankan `php artisan migrate --force` terhadap database Supabase menggunakan koneksi migrasi yang sesuai. Konfigurasikan build command pada project Vercel agar menjalankan `npm ci` dan `npm run build`, lalu periksa log deploy sebelum membuka aplikasi.
+5. Setelah mengatur koneksi migration pada environment terkontrol, jalankan `php artisan migrate --force` sekali terhadap database Supabase sebelum melayani traffic. Jangan jalankan demo seeder pada production. Konfigurasikan build command project Vercel agar menjalankan `npm ci` dan `npm run build`, lalu periksa log deploy sebelum membuka aplikasi.
 6. Setelah deployment, uji login/session, rate limit, upload dan unduh berkas privat, alur lowongan, serta akses setiap role. Jangan mengklaim siap production sebelum pemeriksaan itu lulus.
 
 Entry point Vercel disiapkan di [`api/index.php`](./api/index.php) dan konfigurasinya di [`vercel.json`](./vercel.json). Rencana, bukti audit awal, dan hasil akhir tersedia di [`docs/PLAN.md`](./docs/PLAN.md), [`docs/AUDIT.md`](./docs/AUDIT.md), dan [`docs/REPORT.md`](./docs/REPORT.md).

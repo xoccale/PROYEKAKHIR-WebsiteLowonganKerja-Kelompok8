@@ -53,6 +53,7 @@ Keputusan pengguna yang diterapkan:
 - **Batch C:** landing database-driven, `/lowongan` Fetch SPA, detail/modal lamaran, direktori/profil perusahaan, Tentang Kami, halaman error dan browser flow pencarian/simpan/lamar.
 - **Batch D:** middleware/root view Inertia terpisah, Vue workspace `/app`, tracker riwayat, simpanan, profil, upload CV/foto, tes props/otorisasi, dan redirect Job Seeker.
 - **Batch E:** workflow GitHub Actions, README/environment docs, penambahan `AWS_URL` kosong pada `.env.example`, serta penggantian password literal tes/factory dengan nilai acak runtime.
+- **CI follow-up:** langkah Vitest diberi `LARAVEL_BYPASS_ENV_CHECK=1` hanya pada step tes. Test harness PHP memanggil `withoutVite()` agar Feature tests tidak membaca manifest Vite yang dapat sedang ditulis saat build; build tetap divalidasi terpisah sebagai step wajib. README melengkapi variabel AWS/session dan detail bucket/migrasi Supabase.
 - **Database:** migration baru untuk permission tables dan backfill role Spatie, serta personal access tokens Sanctum. Batch C–E tidak mengubah skema; migration lama tidak diedit pada batch implementasi ini.
 - **Artefak/dokumentasi:** [README.md](../README.md), [AUDIT.md](./AUDIT.md), [PLAN.md](./PLAN.md), dan koleksi [Postman API v1](./postman/PloyeeHub-API-v1.postman_collection.json).
 
@@ -70,17 +71,20 @@ Keputusan pengguna yang diterapkan:
 | `php artisan route:list --except-vendor` | **105 route**, termasuk **13 route API v1**. |
 | Tes/browser lokal | Pencarian publik Fetch/history, toggle simpan, lamaran multipart, workspace Inertia, tracker, edit profil dan upload CV diverifikasi. Pengukuran viewport harness terpengaruh skala browser, sehingga ukuran CSS tepat 375/768/1280 px belum dapat dipastikan. |
 | Secrets/tracked-path review | `.env`, `vendor`, `node_modules`, dan berkas runtime `storage/app` tidak terlacak. Tes/factory memakai password acak, bukan credential tetap. |
+| CI simulation lokal, PHP 8.4 / Node 24, `CI=true` | `composer validate --strict --no-check-publish`: lulus; `composer install --prefer-dist --no-interaction --no-progress`: lulus; key Laravel ditulis hanya ke `.env.ci` sementara; `npm ci`: lulus (158 packages, 0 vulnerabilities); `npm test` dengan bypass scoped: lulus (1/1); `npm run build` tanpa bypass: lulus; `php artisan test`: lulus (85/85, 561 assertions). Versi lokal: PHP 8.4.27, Node 24.21.0, npm 12.2.2, Composer 2.10.3. |
 
 Sebelum implementasi, hasil baseline adalah 49 tes/297 assertions; hitungan batch bertambah seiring fitur dan tes baru. Migration dan seeding telah dijalankan pada SQLite. Tidak ada uji migration pada MySQL/MariaDB atau PostgreSQL.
 
-Satu eksekusi `php artisan test` yang dijalankan paralel dengan `npm run build` gagal sementara pada AdminTest karena Vite manifest sedang ditulis ulang. Suite dijalankan ulang setelah build selesai dan lulus 85/85; validasi final berikutnya menggunakan urutan tersebut.
+Pemeriksaan determinisme: `php artisan test` juga lulus saat direktori `public/build` dipindahkan sementara, sehingga tes PHP tidak lagi bergantung pada manifest hasil build. Suite lulus lagi dengan `--order-by=random` (85/85); pencarian test/source tidak menemukan request HTTP keluar atau lookup DNS. Satu run lama yang menjalankan build dan tes paralel memang gagal dengan manifest Vite hilang; kini runner menonaktifkan Vite injection pada Feature tests dan workflow tetap menjalankan npm build secara terpisah serta berurutan.
+
+Catatan lingkungan: PHP 8.4 lokal tersedia, tetapi distribusi Laragon-nya tidak mengaktifkan `pdo_sqlite`; tes pertama gagal dengan `could not find driver`. DLL SQLite yang sudah terpasang diaktifkan melalui scan directory INI sementara (tidak mengubah konfigurasi PHP permanen). Simulasi pertama juga mengekspor `APP_ENV=ci`, yang membuat middleware CSRF aktif dan menghasilkan 419; simulasi diulang dengan `APP_ENV=testing` seperti konfigurasi PHPUnit CI dan lulus. `.env` asli tidak diubah; file `.env.ci`/`.env.testing` dan konfigurasi extension tersebut hanya sementara dan dibersihkan sesudah tes.
 
 ## 6. Masalah tersisa dan hal yang belum dapat diuji
 
 - **Belum production-ready:** belum ada deployment atau verifikasi end-to-end pada Vercel/Supabase.
 - Migrasi, query, koneksi SSL, sesi, cache rate limit, serta prepared statements belum diuji pada MySQL/MariaDB maupun PostgreSQL/Supabase sesungguhnya.
 - Supabase Storage (bucket/credential S3), upload saat runtime serverless, unduhan privat, dan pemulihan file belum diuji pada production.
-- Workflow CI baru diparse dan langkah setaranya berjalan lokal; run GitHub Actions belum tersedia.
+- Workflow CI lokal lulus disimulasikan; run GitHub Actions sebenarnya tetap belum tersedia.
 - Font Material Symbols berukuran sekitar 3.84 MiB masih menjadi bottleneck aset. Mengurangi glyph perlu keputusan katalog ikon agar tidak merusak ikon kategori dinamis.
 - PDF pada `modul/` tidak terbaca, jadi kesesuaian praktikum hanya dinilai dari checklist `CLAUDE.md`.
 - Pengujian browser bukan pengganti tes visual manual pada perangkat/viewport CSS tepat; tidak semua tautan/aksi dapat diklaim telah diuji manual satu per satu.
