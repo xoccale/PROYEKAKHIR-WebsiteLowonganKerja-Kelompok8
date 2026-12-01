@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\ApplicationStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
+use App\Services\FileStorageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -48,10 +48,10 @@ class AdminApplicationController extends Controller
         return view('admin.applications.show', compact('application'));
     }
 
-    public function downloadCv(Application $application): StreamedResponse
+    public function downloadCv(Application $application, FileStorageService $fileStorage): StreamedResponse
     {
         abort_if(
-            ! $application->cv_path || ! Storage::disk('local')->exists($application->cv_path),
+            ! $fileStorage->privateExists($application->cv_path),
             404,
             'Berkas CV tidak ditemukan di penyimpanan.'
         );
@@ -59,6 +59,6 @@ class AdminApplicationController extends Controller
         $extension = pathinfo($application->cv_path, PATHINFO_EXTENSION) ?: 'pdf';
         $filename = 'CV-'.Str::slug($application->user->name).'.'.$extension;
 
-        return Storage::disk('local')->download($application->cv_path, $filename);
+        return $fileStorage->downloadPrivate($application->cv_path, $filename);
     }
 }

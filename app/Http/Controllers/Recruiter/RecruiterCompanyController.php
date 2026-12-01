@@ -7,13 +7,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Recruiter\UpdateCompanyProfileRequest;
 use App\Models\ActivityLog;
 use App\Models\Company;
+use App\Services\FileStorageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class RecruiterCompanyController extends Controller
 {
@@ -27,13 +28,17 @@ class RecruiterCompanyController extends Controller
         ]);
     }
 
-    public function update(UpdateCompanyProfileRequest $request): RedirectResponse
+    public function update(UpdateCompanyProfileRequest $request, FileStorageService $fileStorage): RedirectResponse
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('update', $company);
 
         $validated = $request->validated();
         $oldName = $company->name;
+        $oldLogoPath = $company->logo_path;
+        $oldNibPath = $company->nib_path;
+        $newLogoPath = null;
+        $newNibPath = null;
 
         $company->fill([
             'name' => trim((string) $validated['name']),
@@ -52,30 +57,45 @@ class RecruiterCompanyController extends Controller
             $company->slug = $this->generateUniqueSlug($company->name, $company->id);
         }
 
-        if ($request->hasFile('logo')) {
-            if ($company->logo_path && Storage::disk('public')->exists($company->logo_path)) {
-                Storage::disk('public')->delete($company->logo_path);
+        try {
+            if ($request->hasFile('logo')) {
+                $newLogoPath = $fileStorage->storePublic(
+                    $request->file('logo'),
+                    'companies/logos',
+                    FileStorageService::IMAGE_MIME_TYPES,
+                );
+                $company->logo_path = $newLogoPath;
             }
 
-            $company->logo_path = $request->file('logo')->store('companies/logos', 'public');
-        }
-
-        if ($request->hasFile('nib_document')) {
-            if ($company->nib_path && Storage::disk('local')->exists($company->nib_path)) {
-                Storage::disk('local')->delete($company->nib_path);
+            if ($request->hasFile('nib_document')) {
+                $newNibPath = $fileStorage->storePrivate(
+                    $request->file('nib_document'),
+                    'private/companies/nib',
+                    FileStorageService::IMAGE_DOCUMENT_MIME_TYPES,
+                );
+                $company->nib_path = $newNibPath;
             }
 
-            $company->nib_path = $request->file('nib_document')->store('private/companies/nib', 'local');
+            if ($company->isRejected() && $request->boolean('resubmit_verification')) {
+                $company->verification_status = CompanyVerificationStatus::Pending;
+                $company->verification_note = null;
+            }
+
+            $company->save();
+        } catch (Throwable $exception) {
+            $fileStorage->deletePublic($newLogoPath);
+            $fileStorage->deletePrivate($newNibPath);
+            throw $exception;
         }
 
-        if ($company->isRejected() && $request->boolean('resubmit_verification')) {
-            $company->verification_status = CompanyVerificationStatus::Pending;
-            $company->verification_note = null;
+        if ($oldLogoPath !== $company->logo_path) {
+            $fileStorage->deletePublic($oldLogoPath);
+        }
+        if ($oldNibPath !== $company->nib_path) {
+            $fileStorage->deletePrivate($oldNibPath);
         }
 
-        $company->save();
-
-        $log = new ActivityLog();
+        $log = new ActivityLog;
         $log->fill([
             'action' => 'company.updated',
             'description' => 'Memperbarui profil perusahaan '.$company->name,
@@ -90,34 +110,31 @@ class RecruiterCompanyController extends Controller
             ->with('status', 'Profil perusahaan berhasil diperbarui.');
     }
 
-    public function destroyLogo(Request $request): RedirectResponse
+    public function destroyLogo(Request $request, FileStorageService $fileStorage): RedirectResponse
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('update', $company);
 
-        if ($company->logo_path && Storage::disk('public')->exists($company->logo_path)) {
-            Storage::disk('public')->delete($company->logo_path);
-        }
-
+        $logoPath = $company->logo_path;
         $company->logo_path = null;
         $company->save();
+        $fileStorage->deletePublic($logoPath);
 
         return redirect()
             ->route('recruiter.company.edit')
             ->with('status', 'Logo perusahaan berhasil dihapus.');
     }
 
-    public function downloadNib(Request $request): StreamedResponse
+    public function downloadNib(Request $request, FileStorageService $fileStorage): StreamedResponse
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('view', $company);
-
-        abort_if(! $company->nib_path || ! Storage::disk('local')->exists($company->nib_path), 404, 'Dokumen NIB tidak ditemukan.');
+        abort_if(! $fileStorage->privateExists($company->nib_path), 404, 'Dokumen NIB tidak ditemukan.');
 
         $extension = pathinfo($company->nib_path, PATHINFO_EXTENSION) ?: 'pdf';
         $filename = 'NIB-'.Str::slug($company->name).'.'.$extension;
 
-        return Storage::disk('local')->download($company->nib_path, $filename);
+        return $fileStorage->downloadPrivate($company->nib_path, $filename);
     }
 
     private function resolveCompany(Request $request): Company

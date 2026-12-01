@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
+use App\Enums\JobListingStatus;
 use App\Enums\UserRole;
 use App\Models\ApplicantProfile;
 use App\Models\Application;
@@ -50,6 +51,7 @@ class SeekerApplicationTest extends TestCase
         ]);
         Storage::disk('local')->assertExists($application->cv_path);
         Storage::disk('local')->assertExists($application->document_path);
+        $this->assertStringNotContainsString('resume.pdf', basename($application->cv_path));
         Storage::disk('public')->assertMissing($application->cv_path);
         Storage::disk('public')->assertMissing($application->document_path);
 
@@ -110,6 +112,24 @@ class SeekerApplicationTest extends TestCase
         $this->assertDatabaseCount('applications', 0);
     }
 
+    public function test_seeker_cannot_submit_a_second_application_for_the_same_job(): void
+    {
+        [, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        Application::factory()->for($jobListing)->for($seeker)->create();
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), [
+                'cover_letter' => 'Saya tertarik dengan posisi ini.',
+                'contact_email' => $seeker->email,
+                'contact_phone' => '081234567890',
+            ])
+            ->assertRedirect(route('seeker.jobs.show', $jobListing))
+            ->assertSessionHas('error', 'Anda sudah melamar pada lowongan ini.');
+
+        $this->assertDatabaseCount('applications', 1);
+    }
+
     public function test_seeker_can_view_only_their_own_application_details(): void
     {
         [, $jobListing] = $this->createJobListing();
@@ -124,6 +144,21 @@ class SeekerApplicationTest extends TestCase
         $this->actingAs($otherSeeker)
             ->get(route('seeker.applications.show', $application))
             ->assertForbidden();
+    }
+
+    public function test_legacy_javascript_portfolio_is_rendered_as_text_not_a_link(): void
+    {
+        [, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        $application = Application::factory()->for($jobListing)->for($seeker)->create([
+            'portfolio_url' => 'javascript:alert(1)',
+        ]);
+
+        $this->actingAs($seeker)
+            ->get(route('seeker.applications.show', $application))
+            ->assertOk()
+            ->assertSee('javascript:alert(1)')
+            ->assertDontSee('href="javascript:alert(1)"', false);
     }
 
     public function test_application_phone_must_contain_between_ten_and_thirteen_digits(): void
@@ -143,6 +178,100 @@ class SeekerApplicationTest extends TestCase
         }
 
         $this->assertDatabaseCount('applications', 0);
+    }
+
+    public function test_only_active_unexpired_jobs_accept_applications(): void
+    {
+        [$recruiter, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        $jobListing->status = JobListingStatus::Closed;
+        $jobListing->save();
+
+        $this->actingAs($seeker)
+            ->get(route('seeker.jobs.show', $jobListing))
+            ->assertNotFound();
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), [])
+            ->assertForbidden();
+
+        $jobListing->status = JobListingStatus::Active;
+        $jobListing->deadline = now()->subDay()->toDateString();
+        $jobListing->save();
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), [])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('applications', 0);
+    }
+
+    public function test_application_enforces_cv_size_mime_cover_letter_and_portfolio_scheme(): void
+    {
+        [, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        $basePayload = [
+            'contact_email' => $seeker->email,
+            'contact_phone' => '081234567890',
+            'cover_letter' => str_repeat('a', 501),
+            'cv_file' => UploadedFile::fake()->create('resume.pdf', 100, 'application/pdf'),
+        ];
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), $basePayload)
+            ->assertSessionHasErrors('cover_letter');
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), array_replace($basePayload, [
+                'cover_letter' => 'Saya tertarik dengan posisi ini.',
+                'cv_file' => UploadedFile::fake()->create('resume.pdf', 2049, 'application/pdf'),
+            ]))
+            ->assertSessionHasErrors('cv_file');
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), array_replace($basePayload, [
+                'cover_letter' => 'Saya tertarik dengan posisi ini.',
+                'cv_file' => UploadedFile::fake()->create('resume.pdf', 100, 'text/plain'),
+            ]))
+            ->assertSessionHasErrors('cv_file');
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), array_replace($basePayload, [
+                'cover_letter' => 'Saya tertarik dengan posisi ini.',
+                'document_file' => UploadedFile::fake()->create('document.pdf', 2049, 'application/pdf'),
+            ]))
+            ->assertSessionHasErrors('document_file');
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), array_replace($basePayload, [
+                'cover_letter' => 'Saya tertarik dengan posisi ini.',
+                'portfolio_url' => 'ftp://portfolio.example.test',
+            ]))
+            ->assertSessionHasErrors('portfolio_url');
+
+        $this->assertDatabaseCount('applications', 0);
+    }
+
+    public function test_application_accepts_exact_cv_and_cover_letter_limits(): void
+    {
+        Storage::fake('local');
+        Storage::fake('public');
+
+        [, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+
+        $this->actingAs($seeker)
+            ->post(route('seeker.applications.store', $jobListing), [
+                'cover_letter' => str_repeat('a', 500),
+                'contact_email' => $seeker->email,
+                'contact_phone' => '081234567890',
+                'cv_file' => UploadedFile::fake()->create('resume.pdf', 2048, 'application/pdf'),
+            ])
+            ->assertRedirect(route('seeker.applications.index'));
+
+        $application = Application::query()->where('user_id', $seeker->id)->firstOrFail();
+        $this->assertSame(500, mb_strlen($application->cover_letter));
+        Storage::disk('local')->assertExists($application->cv_path);
     }
 
     private function createJobListing(): array

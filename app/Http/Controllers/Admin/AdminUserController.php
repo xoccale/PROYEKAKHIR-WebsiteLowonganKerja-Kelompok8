@@ -7,9 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\ActivityLog;
 use App\Models\User;
+use App\Services\UserRoleSynchronizer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class AdminUserController extends Controller
@@ -53,14 +55,18 @@ class AdminUserController extends Controller
 
         $data = $request->validated();
 
-        $user->fill([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'phone' => $data['phone'] ?? $user->phone,
-        ]);
-        $user->role = UserRole::from($data['role']);
-        $user->is_active = $request->boolean('is_active');
-        $user->save();
+        DB::transaction(function () use ($user, $data, $request): void {
+            $user->fill([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'phone' => $data['phone'] ?? $user->phone,
+            ]);
+            $user->role = UserRole::from($data['role']);
+            $user->is_active = $request->boolean('is_active');
+            $user->save();
+
+            app(UserRoleSynchronizer::class)->sync($user, $user->role);
+        });
 
         ActivityLog::record(
             'update_user',

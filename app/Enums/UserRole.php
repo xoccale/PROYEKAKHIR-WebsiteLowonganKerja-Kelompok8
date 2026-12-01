@@ -8,6 +8,11 @@ enum UserRole: string
     case Recruiter = 'recruiter';
     case Admin = 'admin';
 
+    public function permissionRoleName(): string
+    {
+        return $this === self::Seeker ? 'job_seeker' : $this->value;
+    }
+
     public function label(): string
     {
         return match ($this) {

@@ -90,6 +90,8 @@ class AdminTest extends TestCase
         $seeker->refresh();
         $this->assertSame('Budi Diubah', $seeker->name);
         $this->assertSame(UserRole::Recruiter, $seeker->role);
+        $this->assertTrue($seeker->hasRole('recruiter'));
+        $this->assertFalse($seeker->hasRole('job_seeker'));
 
         $this->actingAs($admin)
             ->patch(route('admin.users.toggle-active', $seeker))
@@ -168,6 +170,7 @@ class AdminTest extends TestCase
         $admin = $this->createAdmin();
         $company = Company::factory()->create([
             'name' => 'PT Sinar Harapan',
+            'website' => 'javascript:alert(1)',
             'verification_status' => CompanyVerificationStatus::Pending,
             'nib_path' => 'private/companies/nib/sample.pdf',
         ]);
@@ -179,7 +182,9 @@ class AdminTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('admin.companies.show', $company))
-            ->assertOk();
+            ->assertOk()
+            ->assertSee('PT Sinar Harapan')
+            ->assertDontSee('href="javascript:alert(1)"', false);
 
         $this->actingAs($admin)
             ->get(route('admin.companies.nib', $company))

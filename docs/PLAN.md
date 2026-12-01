@@ -1,8 +1,7 @@
 # Rencana Perbaikan PloyeeHub
 
-Status: rencana awal setelah Tahap 1 (audit) dan Tahap 2 (laporan audit).  
-Branch kerja saat ini: `docs/audit-plan`.  
-Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhir dokumen.
+Status: Batch A selesai dan tervalidasi lokal; Batch B–E masih direncanakan.
+Branch kerja saat ini: `feat/batch-a-storage-rbac`.
 
 ## Prinsip pelaksanaan
 
@@ -12,13 +11,22 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 4. Buat tes regresi yang menegaskan perilaku existing dan tes fitur baru sebelum mengklaim selesai.
 5. Catat hal yang memerlukan akses eksternal (MySQL/PostgreSQL/Supabase/Vercel/Jooble) sebagai belum diverifikasi sampai benar-benar dijalankan.
 
-## Keputusan pengguna yang menjadi gerbang
+## Keputusan pengguna yang telah dikonfirmasi
 
-| Topik | Pilihan yang perlu diputuskan | Rekomendasi awal | Risiko/konsekuensi |
+| Topik | Keputusan | Risiko/konsekuensi |
 |---|---|---|---|
-| RBAC Modul 5 | (1) Tambahkan Spatie Permission di atas `UserRole`/kolom `role` yang ada dan sinkronkan keduanya; (2) Pertahankan enum saja dan dokumentasikan penyimpangan. | **(1)** agar checklist praktikum `role`/`permission` terpenuhi tanpa membongkar behavior enum/tanggap tes yang sudah berjalan. | Pilihan (1) menambah tabel/migration dan risiko role drift; semua registrasi, update admin, seeder, dan backfill harus sinkron/transaksional. Pilihan (2) lebih sederhana dan minim risiko regresi, tetapi Modul 5 tidak terpenuhi. Nilai role `seeker` vs `job_seeker` juga perlu pemetaan yang konsisten. |
-| File production | Supabase Storage S3-compatible vs object storage lain S3-compatible. | **Supabase Storage via S3**, sesuai spesifikasi dan satu provider dengan database. | Butuh bucket privat untuk CV/NIB/dokumen, bucket/akses publik terpisah untuk logo/foto (atau proxy public yang memang dirancang), endpoint S3, access key/secret, region, konfigurasi disk dan adapter `league/flysystem-aws-s3-v3`. Jangan kirim secret di chat. |
-| Jooble | Integrasikan atau tidak; bila ya, hasil ditampilkan menyatu dengan lowongan PloyeeHub atau pada bagian terpisah. API key hanya melalui `.env` `JOOBLE_API_KEY`. | **Tunda integrasi sampai akses dan kebutuhan produk dipastikan**; jangan meminta key dalam chat. | Integrasi menambah dependensi layanan luar, latensi, kegagalan/quotas, deduplikasi, pelabelan sumber, serta aturan cache dan pengujian. Hasil Jooble perlu dipisahkan jelas dari data lowongan database agar angka internal tidak menyesatkan. |
+| RBAC Modul 5 | Tambahkan Spatie Permission sebagai lapisan RBAC di atas enum/kolom `role` yang dipertahankan, dengan sinkronisasi teruji. `seeker` dipetakan ke role Spatie `job_seeker`. | Sinkronkan registrasi, perubahan role admin, factory, dan seeder; roles/permissions dibuat lewat seeder dan tabel Spatie ditambah melalui migration baru. |
+| File production | Supabase Storage melalui adapter S3-compatible. | Gunakan disk/bucket privat terpisah dari disk/bucket publik; credential hanya melalui environment. Pengguna mengatur bucket, endpoint, access key, secret, dan URL publik di dashboard/env tanpa mengirim secret melalui chat. |
+| Jooble | Integrasi direncanakan kemudian sebagai bagian/tab terpisah dari lowongan PloyeeHub. API key hanya dibaca dari `.env` `JOOBLE_API_KEY`; jangan meminta key dalam chat. | Bukan bagian Batch A–E saat ini. Integrasi perlu client/service terisolasi, timeout, cache, source label, error handling, dan pengujian; hasil eksternal tidak dicampur ke statistik database. |
+
+## Bukti penyelesaian Batch A
+
+- Upload/download controller memakai `FileStorageService`, disk privat/publik dipilih dari environment, MIME konten dan batas ukuran diperiksa, berkas memakai nama UUID, serta CV/NIB tetap dilayani melalui route terotorisasi.
+- Migration Spatie dan backfill role existing ditambahkan sebagai migration baru; enum `seeker` dipetakan ke role `job_seeker`. Middleware akun nonaktif dan Gate lamaran diterapkan.
+- `storage:migrate-legacy-files` terdaftar, mendukung `--dry-run`, memeriksa checksum SHA-256 saat pemindahan dan menolak sumber yang hilang. Backup storage/database tetap diperlukan sebelum migrasi production; rollback otomatis tidak disediakan.
+- `php artisan test`: 64 tes lulus, 367 assertions. `npm run build`: sukses. Fresh migration SQLite + seed, lalu seed ulang: sukses.
+- Laravel Pint `--test` pada berkas PHP Batch A: lulus. Pemeriksaan Pint seluruh repo masih menemukan format lama pada berkas di luar batch.
+- Belum diuji: MySQL/MariaDB, PostgreSQL/Supabase sebenarnya, bucket/credential S3, Vercel, dan perpindahan data production. Font Material Symbols di build masih sekitar 4 MB; optimasi dijadwalkan pada Batch E.
 
 ## Urutan batch dan pekerjaan
 
@@ -28,7 +36,7 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 
 **Perubahan yang direncanakan**
 
-- `composer.json`/`composer.lock`: tambahkan adapter S3 Flysystem sesuai disk yang dipilih; jangan menambah paket selain yang diperlukan.
+- `composer.json`/`composer.lock`: tambahkan adapter S3 Flysystem dan Spatie Permission sesuai keputusan pengguna.
 - `config/filesystems.php`, `.env.example`: definisikan disk privat dan publik terpisah dari `FILESYSTEM_PRIVATE_DISK` dan `FILESYSTEM_PUBLIC_DISK`; dokumentasikan endpoint/region/bucket/credential tanpa nilai secret. Pastikan bucket privat tidak menghasilkan URL publik.
 - Tambahkan `app/Services/FileStorageService.php` untuk simpan, hapus, cek ada, dan unduh melalui disk yang sesuai. Simpan dengan nama UUID; gunakan validasi tipe konten/file yang sesuai aturan Laravel dan tangani kegagalan storage secara eksplisit.
 - Refactor controller upload/unduh dan tampilan terkait: `SeekerProfileController`, `SeekerApplicationController`, `RecruiterCompanyController`, `RecruiterApplicantController`, `AdminCompanyController`, `AdminApplicationController`, serta URL logo/foto pada view. Logo/foto publik, CV/NIB/dokumen privat. Unduhan privat tetap lewat controller dengan otorisasi pemilik/admin/recruiter sesuai policy.
@@ -39,7 +47,7 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 - Tegakkan skema `http/https` untuk URL portofolio pada semua endpoint dan aman untuk tautan lama ketika dirender.
 - `vercel.json`, `config/cache.php`, `config/session.php`, `config/logging.php`, `.env.example`: gunakan cache persisten agar limiter berlaku lintas invocation; database session tersedia dari migration users yang ada, atau pilih layanan persisten yang dikonfigurasi. Untuk Vercel dokumentasikan `APP_DEBUG=false`, `LOG_CHANNEL=stderr`, pooler, `DB_SSLMODE`, dan `DB_EMULATE_PREPARES` bila diperlukan. Jangan menganggap deployment berhasil sebelum diuji.
 - `.gitignore`: abaikan artefak runtime `storage/app` secara spesifik dan verifikasi tidak ada data/secret terlacak.
-- Jangan menambah migration DB untuk perubahan yang hanya menyangkut disk, validasi atau runtime. Jika keputusan RBAC memerlukan Spatie, migration package/backfill ditambahkan sebagai migration baru setelah keputusan #1.
+- Jangan menambah migration DB untuk perubahan yang hanya menyangkut disk, validasi atau runtime. Tambahkan migration Spatie dan backfill idempotent sebagai migration baru; pertahankan kolom enum `role`.
 
 **Tes yang ditambahkan/diubah**
 
@@ -51,7 +59,7 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 
 **Risiko regresi dan mitigasi**
 
-- Path lama berada pada disk/lokasi berbeda dan data lokal mungkin perlu dipindahkan. Jangan mengganti path secara diam-diam; buat prosedur migrasi file yang dapat diulang, validasi jumlah/checksum, dan rencanakan rollback.
+- Path lama berada pada disk/lokasi berbeda dan data lokal mungkin perlu dipindahkan. Command migrasi dapat diulang dan memverifikasi checksum SHA-256; backup database/storage dan prosedur rollback operasional tetap harus disiapkan sebelum migrasi production.
 - Tes sebelumnya memakai `Storage::fake('local'/'public')`; ubah fixture agar memakai disk konfigurasi yang sama dan tetap mempertahankan tes kontrak unduhan.
 - Perubahan sesi/cache memengaruhi login, password reset, flash message, dan Vercel serverless. Verifikasi request berurutan dan database schema.
 - Keputusan Spatie dapat mengubah middleware/seed; implementasi RBAC menunggu pilihan.
@@ -68,7 +76,7 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 - Terapkan policy/Gate server-side pada create/update/delete/apply/save/download; throttle login API; binding query dan whitelist sort/filter. API publik hanya menampilkan active + belum deadline dan perusahaan verified.
 - Tambah `docs/postman/PloyeeHub-API-v1.postman_collection.json` tanpa credential atau token nyata.
 - API lamaran menggunakan service storage batch A dan memetakan duplicate ke 409.
-- Integrasi Jooble **tidak termasuk** sampai pengguna memilih cakupan; bila disetujui, rencanakan client/service terisolasi, timeout, cache, source label, error handling, dan filter hasil eksternal.
+- Integrasi Jooble tidak termasuk batch ini; sesuai keputusan pengguna, rencanakan sebagai tab terpisah pada fase lanjutan dengan client/service terisolasi, timeout, cache, source label, error handling, dan filter hasil eksternal.
 
 **Tes**
 
@@ -153,7 +161,7 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 - Storage disk/env dan validasi saja tidak memerlukan perubahan skema.
 - Cache/session database sudah memiliki tabel bawaan pada migration users; verifikasi tabel/driver yang dipakai sebelum mengubah env.
 - Sanctum memerlukan tabel token melalui migration baru jika API dipilih.
-- Spatie memerlukan migration tabel roles/permissions melalui migration baru jika opsi RBAC (1) dipilih; tambahkan backfill role existing yang idempotent dan batasi perubahan `seeker`/`job_seeker` pada satu mapping yang disepakati.
+- Spatie memerlukan migration tabel roles/permissions melalui migration baru; tambahkan backfill role existing yang idempotent dan petakan enum `seeker` ke role Spatie `job_seeker`.
 - Tidak ada migration untuk fitur Jooble kecuali kebutuhan cache/audit secara eksplisit muncul; gunakan cache yang sudah ada bila memenuhi kebijakan.
 - Uji migration up/down pada SQLite, MySQL/MariaDB, dan PostgreSQL sejauh environment tersedia. Data/file production tidak pernah dimigrasi oleh tes lokal.
 
@@ -171,4 +179,4 @@ Implementasi kode belum dimulai dan menunggu keputusan pengguna pada bagian akhi
 
 ## Gerbang pelaksanaan
 
-Implementasi Batch A–E belum dimulai. Pelaksanaan dimulai setelah pengguna menjawab tiga keputusan: Spatie vs enum, storage production, serta cakupan Jooble. Jika keputusan berpengaruh ke desain migration/paket, sesuaikan rencana sebelum mengubah source.
+Keputusan Spatie, Supabase Storage, dan Jooble terpisah telah dikonfirmasi. Batch A dapat dilaksanakan; Batch B–E tetap mengikuti gerbang dan validasi yang dijelaskan di atas. Integrasi Jooble sebagai tab terpisah merupakan pekerjaan lanjutan, bukan bagian batch aktif.

@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Seeker;
 
+use App\Enums\EmploymentType;
+use App\Enums\JobListingStatus;
+use App\Enums\WorkSystem;
 use App\Http\Controllers\Controller;
 use App\Models\JobCategory;
 use App\Models\JobListing;
-use App\Enums\EmploymentType;
-use App\Enums\WorkSystem;
 use Illuminate\Http\Request;
 
 class SeekerJobController extends Controller
@@ -64,7 +65,7 @@ class SeekerJobController extends Controller
         }
 
         $jobs = $query->paginate(12)->withQueryString();
-        $categories = JobCategory::withCount(['jobListings' => fn($q) => $q->active()])->get();
+        $categories = JobCategory::withCount(['jobListings' => fn ($q) => $q->active()])->get();
         $employmentTypes = EmploymentType::cases();
         $workSystems = WorkSystem::cases();
 
@@ -79,9 +80,7 @@ class SeekerJobController extends Controller
 
     public function show(Request $request, JobListing $jobListing)
     {
-        if (!$jobListing->status->value === 'active') {
-            abort(404);
-        }
+        $this->ensureListingIsActive($jobListing);
 
         $jobListing->load(['company', 'category']);
 
@@ -105,6 +104,7 @@ class SeekerJobController extends Controller
 
     public function toggleSave(Request $request, JobListing $jobListing)
     {
+        $this->ensureListingIsActive($jobListing);
         $user = $request->user();
         $user->savedJobListings()->toggle($jobListing->id);
         $isSaved = $user->savedJobListings()->where('job_listings.id', $jobListing->id)->exists();
@@ -120,6 +120,16 @@ class SeekerJobController extends Controller
     {
         $user = $request->user();
         $savedJobs = $user->savedJobListings()->with(['company', 'category'])->latest('saved_jobs.created_at')->paginate(12);
+
         return view('seeker.jobs.saved', compact('savedJobs'));
+    }
+
+    private function ensureListingIsActive(JobListing $jobListing): void
+    {
+        abort_unless(
+            $jobListing->status === JobListingStatus::Active
+                && ($jobListing->deadline === null || $jobListing->deadline->greaterThanOrEqualTo(today())),
+            404,
+        );
     }
 }

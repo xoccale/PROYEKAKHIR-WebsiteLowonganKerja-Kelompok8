@@ -18,7 +18,7 @@
     <div class="bg-blue-50 rounded-xl p-4 flex items-center gap-4 border border-blue-100">
         <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center font-bold text-brand-blue text-sm shadow-sm overflow-hidden shrink-0">
             @if($jobListing->company?->logo_path)
-                <img src="{{ Storage::url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
+                <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($jobListing->company->logo_path) }}" alt="{{ $jobListing->company->name }}" class="w-full h-full object-cover">
             @else
                 {{ substr($jobListing->company?->name ?? 'P', 0, 2) }}
             @endif
@@ -100,12 +100,12 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mb-2">Atau unggah CV baru:</p>
                 @else
-                <p class="text-xs text-slate-500 mb-2">Upload CV Anda (PDF, DOC, DOCX, maks 5MB):</p>
+                <p class="text-xs text-slate-500 mb-2">Upload CV Anda (PDF, DOC, DOCX, maks 2 MB):</p>
                 @endif
                 <div class="border-2 border-dashed border-slate-200 rounded-xl p-5 text-center hover:border-brand-blue transition-colors cursor-pointer" onclick="document.getElementById('cv_file').click()">
                     <span class="material-symbols-outlined text-[36px] text-slate-300 mb-2">upload_file</span>
                     <p class="text-xs text-slate-500">Klik untuk unggah atau drag & drop</p>
-                    <p class="text-[11px] text-slate-400 mt-1">PDF, DOC, DOCX - Maks 5MB</p>
+                    <p class="text-[11px] text-slate-400 mt-1">PDF, DOC, DOCX - Maks 2 MB</p>
                     <input type="file" id="cv_file" name="cv_file" accept=".pdf,.doc,.docx" class="hidden">
                 </div>
                 @error('cv_file') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -114,11 +114,11 @@
             {{-- Dokumen Pendukung --}}
             <div class="mb-5">
                 <label class="block text-xs font-semibold text-slate-700 mb-2">Dokumen Pendukung (opsional)</label>
-                <p class="text-[11px] text-slate-400 mb-2">Portofolio, sertifikat, atau dokumen lainnya. Maks 10MB.</p>
+                <p class="text-[11px] text-slate-400 mb-2">Portofolio, sertifikat, atau dokumen lainnya. Maks 2 MB.</p>
                 <div class="border-2 border-dashed border-slate-200 rounded-xl p-5 text-center hover:border-brand-blue transition-colors cursor-pointer" onclick="document.getElementById('document_file').click()">
                     <span class="material-symbols-outlined text-[36px] text-slate-300 mb-2">folder_open</span>
                     <p class="text-xs text-slate-500">Klik untuk unggah dokumen pendukung</p>
-                    <p class="text-[11px] text-slate-400 mt-1">PDF, DOC, JPG, PNG - Maks 10MB</p>
+                    <p class="text-[11px] text-slate-400 mt-1">PDF, DOC, JPG, PNG - Maks 2 MB</p>
                     <input type="file" id="document_file" name="document_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="hidden">
                 </div>
                 @error('document_file') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror

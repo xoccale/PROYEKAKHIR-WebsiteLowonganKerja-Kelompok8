@@ -43,10 +43,12 @@
                     <div>
                         <dt class="font-bold text-brand-slate">Portofolio</dt>
                         <dd class="mt-0.5 text-sm text-brand-ink">
-                            @if ($application->portfolio_url)
+                            @if (\App\Support\UrlSafety::isHttpUrl($application->portfolio_url))
                                 <a href="{{ $application->portfolio_url }}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
                                     {{ $application->portfolio_url }}
                                 </a>
+                            @elseif ($application->portfolio_url)
+                                {{ $application->portfolio_url }}
                             @else
                                 —
                             @endif

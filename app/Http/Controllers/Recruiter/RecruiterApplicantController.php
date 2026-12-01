@@ -10,13 +10,13 @@ use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\JobListing;
+use App\Services\FileStorageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -83,7 +83,7 @@ class RecruiterApplicantController extends Controller
             $application->save();
 
             if ($previousStatus !== $newStatus) {
-                $history = new ApplicationStatusHistory();
+                $history = new ApplicationStatusHistory;
                 $history->application_id = $application->id;
                 $history->status = $newStatus;
                 $history->changed_by = $user->id;
@@ -91,7 +91,7 @@ class RecruiterApplicantController extends Controller
                 $history->save();
             }
 
-            $log = new ActivityLog();
+            $log = new ActivityLog;
             $log->fill([
                 'action' => 'application.updated',
                 'description' => 'Memperbarui status lamaran #'.$application->id.' menjadi '.$newStatus->label(),
@@ -115,18 +115,19 @@ class RecruiterApplicantController extends Controller
         return back()->with('status', 'Status lamaran berhasil diperbarui menjadi '.$newStatus->label().'.');
     }
 
-    public function downloadCv(Request $request, Application $application): StreamedResponse
+    public function downloadCv(Request $request, Application $application, FileStorageService $fileStorage): StreamedResponse
     {
         $application->load(['jobListing', 'user']);
         Gate::authorize('downloadCv', $application);
 
         return $this->downloadPrivateFile(
+            $fileStorage,
             $application->cv_path,
             'CV-'.Str::slug($application->user->name)
         );
     }
 
-    public function downloadDocument(Request $request, Application $application): StreamedResponse
+    public function downloadDocument(Request $request, Application $application, FileStorageService $fileStorage): StreamedResponse
     {
         $application->load(['jobListing', 'user']);
         Gate::authorize('downloadCv', $application);
@@ -134,6 +135,7 @@ class RecruiterApplicantController extends Controller
         abort_if(! $application->document_path, 404, 'Dokumen tambahan tidak tersedia.');
 
         return $this->downloadPrivateFile(
+            $fileStorage,
             $application->document_path,
             'Dokumen-'.Str::slug($application->user->name)
         );
@@ -203,13 +205,13 @@ class RecruiterApplicantController extends Controller
         ]);
     }
 
-    private function downloadPrivateFile(?string $path, string $baseName): StreamedResponse
+    private function downloadPrivateFile(FileStorageService $fileStorage, ?string $path, string $baseName): StreamedResponse
     {
-        abort_if(! $path || ! Storage::disk('local')->exists($path), 404, 'Berkas pelamar tidak ditemukan di penyimpanan.');
+        abort_if(! $fileStorage->privateExists($path), 404, 'Berkas pelamar tidak ditemukan di penyimpanan.');
 
         $extension = pathinfo($path, PATHINFO_EXTENSION) ?: 'pdf';
 
-        return Storage::disk('local')->download($path, $baseName.'.'.$extension);
+        return $fileStorage->downloadPrivate($path, $baseName.'.'.$extension);
     }
 
     private function resolveCompany(Request $request): Company

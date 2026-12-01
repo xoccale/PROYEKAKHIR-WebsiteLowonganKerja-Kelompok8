@@ -157,7 +157,7 @@
                     <div class="flex min-w-0 items-center gap-3.5 xl:col-span-3">
                         <x-avatar
                             :name="$application->user->name"
-                            :src="$application->user->applicantProfile?->photo_path ? asset('storage/'.$application->user->applicantProfile->photo_path) : null"
+                            :src="$application->user->applicantProfile?->photo_path ? Storage::disk(config('filesystems.public_disk'))->url($application->user->applicantProfile->photo_path) : null"
                             size="md"
                             class="rounded-full"
                         />

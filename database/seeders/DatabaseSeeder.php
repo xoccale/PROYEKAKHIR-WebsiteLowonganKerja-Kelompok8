@@ -8,17 +8,21 @@ use App\Enums\EmploymentType;
 use App\Enums\JobListingStatus;
 use App\Enums\UserRole;
 use App\Enums\WorkSystem;
+use App\Models\ApplicantProfile;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
-use App\Models\ApplicantProfile;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
 use App\Models\User;
+use App\Services\FileStorageService;
+use App\Services\UserRoleSynchronizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -31,6 +35,8 @@ class DatabaseSeeder extends Seeder
 
     private function seedPloyeeHub(): void
     {
+        $this->seedAccessControl();
+
         $demoPassword = (string) env('DEMO_PASSWORD', '');
         if ($demoPassword === '') {
             $demoPassword = Str::random(40);
@@ -45,6 +51,7 @@ class DatabaseSeeder extends Seeder
             $admin->role = UserRole::Admin;
             $admin->save();
         }
+        app(UserRoleSynchronizer::class)->sync($admin, UserRole::Admin);
         // Password admin hanya diganti bila ADMIN_PASSWORD diisi secara eksplisit di .env.
         if ($adminPassword !== '' && ! Hash::check($adminPassword, $admin->password)) {
             $admin->password = $adminPassword;
@@ -86,6 +93,7 @@ class DatabaseSeeder extends Seeder
                 $recruiter->role = UserRole::Recruiter;
                 $recruiter->save();
             }
+            app(UserRoleSynchronizer::class)->sync($recruiter, UserRole::Recruiter);
 
             $slug = Str::slug($name);
             $companies[] = Company::firstOrCreate(
@@ -138,6 +146,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => $email],
                 ['name' => $name, 'password' => $demoPassword, 'phone' => '08130000000'.(count($seekers) + 1), 'role' => UserRole::Seeker, 'is_active' => true],
             );
+            app(UserRoleSynchronizer::class)->sync($seeker, UserRole::Seeker);
             ApplicantProfile::firstOrCreate(
                 ['user_id' => $seeker->id],
                 [
@@ -220,6 +229,7 @@ class DatabaseSeeder extends Seeder
             if ($listing->status === JobListingStatus::Active) {
                 $activeListings[] = $listing;
             }
+
         }
 
         $statuses = [
@@ -236,16 +246,23 @@ class DatabaseSeeder extends Seeder
             ApplicationStatus::Accepted->value => [ApplicationStatus::Pending, ApplicationStatus::Reviewed, ApplicationStatus::Interview, ApplicationStatus::Accepted],
             ApplicationStatus::Rejected->value => [ApplicationStatus::Pending, ApplicationStatus::Reviewed, ApplicationStatus::Rejected],
         ];
+        $demoPdf = $this->demoPdf();
+        $fileStorage = app(FileStorageService::class);
 
         foreach (range(0, 14) as $index) {
             $listing = $activeListings[intdiv($index, count($seekers))];
             $seeker = $seekers[$index % count($seekers)];
             $status = $statuses[$index % count($statuses)];
             $appliedAt = now()->subDays(($index % 10) + 3)->startOfHour();
+            $cvPath = sprintf('private/demo/cv-%02d.pdf', $index + 1);
+            if (! $fileStorage->privateExists($cvPath)) {
+                $fileStorage->putPrivate($cvPath, $demoPdf);
+            }
+
             $application = Application::firstOrCreate(
                 ['job_listing_id' => $listing->id, 'user_id' => $seeker->id],
                 [
-                    'cv_path' => sprintf('private/demo/cv-%02d.pdf', $index + 1),
+                    'cv_path' => $cvPath,
                     'document_path' => null,
                     'portfolio_url' => null,
                     'cover_letter' => 'Saya tertarik bergabung dan siap berkontribusi bersama tim.',
@@ -256,6 +273,13 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => $appliedAt,
                 ],
             );
+            if (
+                str_starts_with($application->cv_path, 'private/demo/')
+                && ! $fileStorage->privateExists($application->cv_path)
+            ) {
+                $application->cv_path = $cvPath;
+                $application->save();
+            }
 
             foreach ($historySequences[$status->value] as $step => $historyStatus) {
                 $changedAt = $application->created_at->copy()->addDays($step);
@@ -271,5 +295,56 @@ class DatabaseSeeder extends Seeder
                 );
             }
         }
+    }
+
+    private function seedAccessControl(): void
+    {
+        $permissions = collect([
+            'kelola pengguna',
+            'kelola kategori',
+            'kelola lowongan',
+            'kelola lamaran',
+            'verifikasi perusahaan',
+        ])->mapWithKeys(fn (string $name) => [$name => Permission::findOrCreate($name, 'web')]);
+
+        $admin = Role::findOrCreate('admin', 'web');
+        $admin->syncPermissions($permissions->values());
+
+        $recruiter = Role::findOrCreate('recruiter', 'web');
+        $recruiter->syncPermissions([
+            $permissions['kelola lowongan'],
+            $permissions['kelola lamaran'],
+        ]);
+
+        Role::findOrCreate('job_seeker', 'web')->syncPermissions([]);
+    }
+
+    private function demoPdf(): string
+    {
+        $stream = 'BT /F1 18 Tf 50 740 Td (CV Demo PloyeeHub) Tj ET';
+        $objects = [
+            '<< /Type /Catalog /Pages 2 0 R >>',
+            '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+            '<< /Length '.strlen($stream)." >>\nstream\n".$stream."\nendstream",
+            '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        ];
+        $pdf = "%PDF-1.4\n";
+        $offsets = [0];
+
+        foreach ($objects as $index => $object) {
+            $offsets[] = strlen($pdf);
+            $pdf .= ($index + 1)." 0 obj\n".$object."\nendobj\n";
+        }
+
+        $xrefOffset = strlen($pdf);
+        $pdf .= "xref\n0 ".count($offsets)."\n0000000000 65535 f \n";
+        foreach (array_slice($offsets, 1) as $offset) {
+            $pdf .= sprintf("%010d 00000 n \n", $offset);
+        }
+
+        return $pdf
+            .'trailer << /Size '.count($offsets)." /Root 1 0 R >>\n"
+            ."startxref\n{$xrefOffset}\n%%EOF\n";
     }
 }

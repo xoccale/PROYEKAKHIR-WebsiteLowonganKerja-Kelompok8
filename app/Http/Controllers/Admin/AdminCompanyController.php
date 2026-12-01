@@ -7,10 +7,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\RejectCompanyRequest;
 use App\Models\ActivityLog;
 use App\Models\Company;
+use App\Services\FileStorageService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -109,10 +109,10 @@ class AdminCompanyController extends Controller
         return back()->with('status', "Status perusahaan {$company->name} dikembalikan ke antrean menunggu.");
     }
 
-    public function downloadNib(Company $company): StreamedResponse
+    public function downloadNib(Company $company, FileStorageService $fileStorage): StreamedResponse
     {
         abort_if(
-            ! $company->nib_path || ! Storage::disk('local')->exists($company->nib_path),
+            ! $fileStorage->privateExists($company->nib_path),
             404,
             'Berkas NIB tidak ditemukan di penyimpanan.'
         );
@@ -120,23 +120,19 @@ class AdminCompanyController extends Controller
         $extension = pathinfo($company->nib_path, PATHINFO_EXTENSION) ?: 'pdf';
         $filename = 'NIB-'.Str::slug($company->name).'.'.$extension;
 
-        return Storage::disk('local')->download($company->nib_path, $filename);
+        return $fileStorage->downloadPrivate($company->nib_path, $filename);
     }
 
-    public function destroy(Company $company): RedirectResponse
+    public function destroy(Company $company, FileStorageService $fileStorage): RedirectResponse
     {
         $name = $company->name;
         $companyId = $company->id;
 
-        if ($company->logo_path && Storage::disk('public')->exists($company->logo_path)) {
-            Storage::disk('public')->delete($company->logo_path);
-        }
-
-        if ($company->nib_path && Storage::disk('local')->exists($company->nib_path)) {
-            Storage::disk('local')->delete($company->nib_path);
-        }
-
+        $logoPath = $company->logo_path;
+        $nibPath = $company->nib_path;
         $company->delete();
+        $fileStorage->deletePublic($logoPath);
+        $fileStorage->deletePrivate($nibPath);
 
         ActivityLog::record(
             'delete_company',

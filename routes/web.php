@@ -116,7 +116,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/logs', AdminActivityLogController::class)->name('logs.index');
     });
 
-Route::middleware(['auth', 'role:seeker'])
+Route::middleware(['auth', 'role:job_seeker'])
     ->prefix('seeker')
     ->name('seeker.')
     ->group(function () {

@@ -4,7 +4,7 @@
 
 @section('recruiter-content')
     @php
-        $logoUrl = $company->logo_path ? asset('storage/'.$company->logo_path) : null;
+        $logoUrl = $company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path) : null;
     @endphp
 
     <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -35,7 +35,7 @@
                 {{-- Logo Upload --}}
                 <div class="border-b border-slate-100 pb-6">
                     <h2 class="text-base font-bold text-brand-ink">Logo Perusahaan</h2>
-                    <p class="mt-0.5 text-xs text-brand-slate">Format JPG, JPEG, PNG, atau WEBP maksimal 2 MB.</p>
+                    <p class="mt-0.5 text-xs text-brand-slate">Format JPG, JPEG, PNG, atau WEBP maksimal 1 MB.</p>
 
                     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
                         <div class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-surface-container-low">
@@ -164,7 +164,7 @@
                     </div>
 
                     <div>
-                        <label for="nib_document" class="mb-1.5 block text-xs font-bold text-brand-ink">Unggah Dokumen NIB (PDF/Gambar, maks 4 MB)</label>
+                        <label for="nib_document" class="mb-1.5 block text-xs font-bold text-brand-ink">Unggah Dokumen NIB (PDF/Gambar, maks 2 MB)</label>
                         <input id="nib_document" name="nib_document" type="file" accept="application/pdf,image/jpeg,image/png"
                             class="block w-full text-sm text-brand-slate file:mr-4 file:rounded-xl file:border-0 file:bg-surface-container-high file:px-4 file:py-2 file:text-xs file:font-bold file:text-brand-blue hover:file:bg-blue-100">
                         <x-input-error :messages="$errors->get('nib_document')" class="mt-1" />
