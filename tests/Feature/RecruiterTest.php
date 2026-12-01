@@ -17,6 +17,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class RecruiterTest extends TestCase
@@ -39,12 +40,13 @@ class RecruiterTest extends TestCase
 
     public function test_recruiter_can_register_with_company_and_cannot_register_as_admin(): void
     {
+        $password = Str::random(48);
         $adminAttempt = $this->post('/register', [
             'name' => 'Fake Admin',
             'email' => 'fakeadmin@example.test',
             'role' => 'admin',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
         $adminAttempt->assertSessionHasErrors('role');
         $this->assertDatabaseMissing('users', ['email' => 'fakeadmin@example.test']);
@@ -53,8 +55,8 @@ class RecruiterTest extends TestCase
             'name' => 'Budi HR',
             'email' => 'budihr@example.test',
             'role' => 'recruiter',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
         $missingCompany->assertSessionHasErrors('company_name');
 
@@ -66,8 +68,8 @@ class RecruiterTest extends TestCase
             'company_name' => 'PT Nusantara Digital',
             'company_industry' => 'Teknologi Informasi',
             'company_location' => 'Jakarta Selatan',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => $password,
+            'password_confirmation' => $password,
         ]);
 
         $response->assertRedirect(route('recruiter.dashboard', absolute: false));
@@ -84,10 +86,13 @@ class RecruiterTest extends TestCase
     public function test_recruiter_login_redirects_to_recruiter_dashboard_and_seeker_is_forbidden(): void
     {
         [$recruiter] = $this->createRecruiterWithCompany();
+        $password = Str::random(48);
+        $recruiter->password = $password;
+        $recruiter->save();
 
         $loginResponse = $this->post('/login', [
             'email' => $recruiter->email,
-            'password' => 'password',
+            'password' => $password,
         ]);
         $loginResponse->assertRedirect(route('recruiter.dashboard', absolute: false));
 

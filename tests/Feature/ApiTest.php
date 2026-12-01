@@ -15,6 +15,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class ApiTest extends TestCase
@@ -24,22 +25,24 @@ class ApiTest extends TestCase
     public function test_bearer_login_me_and_logout(): void
     {
         config(['sanctum.stateful' => []]);
+        $password = Str::random(48);
+        $invalidPassword = Str::random(48);
         $user = User::factory()->create([
             'role' => UserRole::Seeker,
             'email' => 'api-seeker@example.test',
-            'password' => 'valid-password',
+            'password' => $password,
         ]);
 
         $this->getJson('/api/v1/me')->assertUnauthorized();
 
         $this->postJson('/api/v1/login', [
             'email' => $user->email,
-            'password' => 'incorrect',
+            'password' => $invalidPassword,
         ])->assertUnauthorized();
 
         $tokenResponse = $this->postJson('/api/v1/login', [
             'email' => $user->email,
-            'password' => 'valid-password',
+            'password' => $password,
         ])->assertOk()
             ->assertJsonPath('token_type', 'Bearer')
             ->assertJsonPath('user.id', $user->id)
@@ -57,16 +60,17 @@ class ApiTest extends TestCase
     public function test_stateful_api_login_uses_the_web_session_without_returning_a_bearer_token(): void
     {
         config(['sanctum.stateful' => ['localhost:8000']]);
+        $password = Str::random(48);
         $user = User::factory()->create([
             'role' => UserRole::Seeker,
             'email' => 'stateful-seeker@example.test',
-            'password' => 'valid-password',
+            'password' => $password,
         ]);
 
         $this->withHeader('Origin', 'http://localhost:8000')
             ->postJson('/api/v1/login', [
                 'email' => $user->email,
-                'password' => 'valid-password',
+                'password' => $password,
             ])
             ->assertOk()
             ->assertJsonMissingPath('token')

@@ -1,7 +1,7 @@
 # Rencana Perbaikan PloyeeHub
 
-Status: Batch A–D selesai dan tervalidasi lokal; Batch E masih direncanakan.
-Branch kerja Batch D: `feat/batch-d-inertia-workspace`.
+Status: Batch A–E diimplementasikan dan lolos quality gates lokal; verifikasi database/hosting production masih tertunda.
+Branch kerja Batch E: `feat/batch-e-release-readiness`.
 
 ## Prinsip pelaksanaan
 
@@ -26,7 +26,7 @@ Branch kerja Batch D: `feat/batch-d-inertia-workspace`.
 - `storage:migrate-legacy-files` terdaftar, mendukung `--dry-run`, memeriksa checksum SHA-256 saat pemindahan dan menolak sumber yang hilang. Backup storage/database tetap diperlukan sebelum migrasi production; rollback otomatis tidak disediakan.
 - `php artisan test`: 64 tes lulus, 367 assertions. `npm run build`: sukses. Fresh migration SQLite + seed, lalu seed ulang: sukses.
 - Laravel Pint `--test` pada berkas PHP Batch A: lulus. Pemeriksaan Pint seluruh repo masih menemukan format lama pada berkas di luar batch.
-- Belum diuji: MySQL/MariaDB, PostgreSQL/Supabase sebenarnya, bucket/credential S3, Vercel, dan perpindahan data production. Font Material Symbols di build masih sekitar 4 MB; optimasi dijadwalkan pada Batch E.
+- Belum diuji: MySQL/MariaDB, PostgreSQL/Supabase sebenarnya, bucket/credential S3, Vercel, dan perpindahan data production. Font Material Symbols masih sekitar 4 MB; Batch E mengevaluasi risikonya tetapi subset ditunda karena ikon kategori dinamis.
 
 ## Bukti penyelesaian Batch B
 
@@ -144,35 +144,33 @@ Branch kerja Batch D: `feat/batch-d-inertia-workspace`.
 
 **Gerbang:** fitur A–D selesai dan semua tes hijau.
 
-**Perubahan yang direncanakan**
+**Perubahan yang dilaksanakan**
 
-- Tambah `.github/workflows/ci.yml`: checkout, setup PHP/Composer, `composer install`, setup Node, `npm ci`, `npm run build`, `php artisan test`; pertimbangkan job migration portability MySQL/PostgreSQL jika runner/dependensi layanan tersedia.
-- Periksa eager loading, query statistik/index dengan `EXPLAIN` di database yang tersedia; optimalkan aset Material Symbols dan ukur bundle sebelum/sesudah.
-- `DatabaseSeeder`: pertahankan idempotensi, pastikan data perusahaan fiktif, roles/password environment, status history; fixture file demo harus ada hanya pada testing/local bila diperlukan.
-- `.env.example`: dokumentasikan semua variable tanpa nilai secret, termasuk storage S3, DB_SSLMODE/pooler, cache/session, logging, `APP_DEBUG`, dan pilihan Jooble bila disetujui.
-- Perbarui `README.md`: versi yang diverifikasi, setup lokal, migration/seed, akun demo melalui environment, uji, environment Vercel/Supabase, konfigurasi Storage, workflow deploy, troubleshooting. Cantumkan URL production hanya setelah deployment benar-benar berhasil.
-- Buat `docs/REPORT.md` setelah Tahap 5–6 dengan hasil aktual, perubahan, tes, temuan tersisa, langkah deployment mandiri dan keputusan yang diambil.
-- Verifikasi ignore/secrets dari file terlacak (`.env`, `storage/app`, `vendor`, `node_modules`), debug production, dan tombol/tautan tanpa aksi.
+- Menambahkan `.github/workflows/ci.yml` untuk pull request/push ke `main` dan pemicu manual. Job memakai PHP 8.4 + SQLite, Node 24, Composer validation/install, `npm ci`, `npm test`, `npm run build`, dan `php artisan test`.
+- Memperluas `README.md` dengan fitur, versi terpasang, setup Windows, environment lokal/production, akun demo tanpa password tertulis, API/Postman, storage privat/publik, prosedur Supabase/Vercel, dan batas verifikasi. Tidak ada URL hosting palsu.
+- Menambahkan `AWS_URL` kosong pada `.env.example`; variabel secret tetap tidak berisi nilai. Production override (`APP_DEBUG=false`, `LOG_CHANNEL=stderr`, cache/session database, dan secure cookie) dijelaskan di README dan `vercel.json`.
+- Menghapus password contoh hard-coded dari `UserFactory` dan tes autentikasi/API/registrasi/profil; tes kini membuat password acak saat runtime.
+- Audit repository memastikan `.env`, `vendor`, `node_modules`, dan berkas runtime `storage/app` tidak dilacak; placeholder `.gitignore` storage tetap terlacak. `vercel.json` menetapkan `APP_DEBUG=false` dan `LOG_CHANNEL=stderr`.
+- Tidak ada perubahan skema pada Batch E. Migration MySQL/PostgreSQL tidak dapat dijalankan tanpa koneksi database terpisah; pencarian migration tidak menemukan SQL mentah/DDL khusus engine.
+- `route:list --except-vendor` saat ini memuat 105 route aplikasi, termasuk 13 route API v1.
+- **Optimasi font ikon belum dilakukan:** Material Symbols Outlined tetap 4,025,760 byte (~3.84 MiB). Input ikon kategori Admin menerima nama ikon dinamis; subset hanya untuk ikon saat ini berpotensi menghilangkan glyph valid yang sudah disimpan. Perlu keputusan katalog ikon/migrasi sebelum subset aman.
+- **Bukti validasi lokal:** `php artisan test`: 85 tes / 561 assertions lulus; `npm test`: 1 tes lulus; `npm run build`: sukses; `composer validate --strict --no-check-publish`: valid; workflow YAML berhasil diparse dan trigger/job diperiksa; Laravel Pint `--test` pada PHP yang diubah: lulus; `git diff --check`: lulus.
+- GitHub Actions belum dieksekusi di GitHub; Supabase, MySQL/PostgreSQL, Vercel, dan upload production belum diverifikasi. PDF di `modul/` masih tidak dapat dibaca sebagai PDF.
 
-**Tes**
+**Risiko dan mitigasi**
 
-- CI menjalankan semua Feature/Unit tests dan build Vite dari install bersih.
-- Jalankan migration fresh pada SQLite/MySQL dan PostgreSQL yang tersedia; catat versi, command dan output. Jangan klaim dukungan engine yang tidak sempat diuji.
-- Jalankan semua tes minimum di `CLAUDE.md`: auth, RBAC, CRUD, apply, IDOR/BOLA, API, XSS, filter/sort/pagination.
-- Manual: register/login/logout/throttle/nonaktif, role-vs-route, alur seeker apply -> recruiter update -> tracker, berkas, viewport 375/768/1280, 403/404/419/500.
-- Deploy Supabase/Vercel hanya bila kredensial/environment disediakan pengguna melalui dashboard mereka; laporkan hasil nyata dan masalah tersisa.
-
-**Risiko:** dependency/workflow baru, versi runtime GitHub/Vercel, database pooler, dan akses akun tidak tersedia untuk diuji dari repository saja. Jangan mengisi URL hosting atau menyatakan production-ready tanpa bukti deployment.
+- Workflow bergantung pada runner GitHub, ekstensi PHP 8.4, dan ketersediaan layanan; validasi lokal tidak membuktikan workflow cloud berhasil. Tinjau hasil run GitHub setelah branch diajukan sebagai PR.
+- Tanpa akses DB/hosting, kesiapan deploy belum dapat dinyatakan. Ikuti langkah deploy di README dan hentikan rilis bila migrasi, session, storage privat, atau akses role gagal.
 
 ## Rencana migration data
 
-- Migration lama tidak diubah.
+- Migration lama tidak diubah; batch berikutnya tidak menambahkan perubahan skema.
 - Storage disk/env dan validasi saja tidak memerlukan perubahan skema.
-- Cache/session database sudah memiliki tabel bawaan pada migration users; verifikasi tabel/driver yang dipakai sebelum mengubah env.
-- Sanctum memerlukan tabel token melalui migration baru jika API dipilih.
-- Spatie memerlukan migration tabel roles/permissions melalui migration baru; tambahkan backfill role existing yang idempotent dan petakan enum `seeker` ke role Spatie `job_seeker`.
-- Tidak ada migration untuk fitur Jooble kecuali kebutuhan cache/audit secara eksplisit muncul; gunakan cache yang sudah ada bila memenuhi kebijakan.
-- Uji migration up/down pada SQLite, MySQL/MariaDB, dan PostgreSQL sejauh environment tersedia. Data/file production tidak pernah dimigrasi oleh tes lokal.
+- Tabel cache/session tersedia dari migration Laravel; production memilih driver database.
+- Sanctum personal access token ditambahkan melalui migration baru `2026_12_01_112649_create_personal_access_tokens_table.php`.
+- Spatie permission tables dan backfill role existing ditambahkan melalui migration baru `2026_12_01_101408_create_permission_tables.php` dan `2026_12_01_101409_backfill_spatie_roles_for_existing_users.php`; enum `seeker` dipetakan ke role Spatie `job_seeker`.
+- Tidak ada migration untuk Jooble karena fitur tersebut ditunda; gunakan cache yang sudah ada bila kebutuhan integrasi muncul.
+- Migration/seeding berjalan pada SQLite. Uji up/down pada MySQL/MariaDB dan PostgreSQL belum dilakukan karena koneksi engine tersebut tidak tersedia.
 
 ## Risiko lintas batch dan quality gates
 
@@ -188,4 +186,4 @@ Branch kerja Batch D: `feat/batch-d-inertia-workspace`.
 
 ## Gerbang pelaksanaan
 
-Keputusan Spatie, Supabase Storage, dan Jooble terpisah telah dikonfirmasi. Batch A dapat dilaksanakan; Batch B–E tetap mengikuti gerbang dan validasi yang dijelaskan di atas. Integrasi Jooble sebagai tab terpisah merupakan pekerjaan lanjutan, bukan bagian batch aktif.
+Keputusan Spatie, Supabase Storage, dan Jooble terpisah telah dikonfirmasi dan diterapkan sesuai cakupan. Batch A–E telah diimplementasikan; verifikasi eksternal untuk MySQL/PostgreSQL/Supabase/Vercel dan integrasi Jooble tetap pekerjaan lanjutan. Integrasi Jooble sebagai tab terpisah bukan bagian batch aktif.
