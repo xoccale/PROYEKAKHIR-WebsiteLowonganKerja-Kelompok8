@@ -61,7 +61,11 @@ class AdminTest extends TestCase
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('PT Uji Coba Sejahtera')
-            ->assertSee('Aktivitas uji coba admin');
+            ->assertSee('Aktivitas uji coba admin')
+            ->assertSee('data-dashboard-chart', false)
+            ->assertSee('data-chart-type="line"', false)
+            ->assertSee('data-chart-type="bar"', false)
+            ->assertSee('data-chart-fallback', false);
     }
 
     public function test_admin_can_manage_users_and_cannot_modify_self(): void

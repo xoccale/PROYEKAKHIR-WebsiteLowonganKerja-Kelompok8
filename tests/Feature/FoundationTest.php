@@ -29,7 +29,7 @@ class FoundationTest extends TestCase
 
         $this->actingAs(User::factory()->create())
             ->get(route('seeker.dashboard'))
-            ->assertOk();
+            ->assertRedirect(route('app.dashboard'));
     }
 
     public function test_core_blade_components_render_named_slots_and_escape_content(): void

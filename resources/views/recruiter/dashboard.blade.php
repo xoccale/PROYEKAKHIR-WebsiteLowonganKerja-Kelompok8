@@ -161,31 +161,46 @@
                     <p class="mt-1 text-xs text-brand-slate">Buat lowongan pertama Anda untuk mulai memantau jumlah pelamar.</p>
                 </div>
             @else
-                <div class="space-y-4">
-                    @foreach ($perJobStats as $item)
-                        @php
-                            $totalPercent = (int) round(($item->applications_count / $maxJobApplicants) * 100);
-                            $progressPercent = (int) round(($item->in_progress_count / $maxJobApplicants) * 100);
-                        @endphp
-                        <div class="space-y-1.5">
-                            <div class="flex items-center justify-between gap-3 text-xs">
-                                <a href="{{ route('recruiter.jobs.applicants', $item) }}" class="truncate font-bold text-brand-ink hover:text-primary hover:underline">
-                                    {{ $item->title }}
-                                </a>
-                                <span class="shrink-0 font-semibold text-brand-slate">
-                                    {{ $item->applications_count }} pelamar · {{ $item->in_progress_count }} proses · Kuota {{ $item->quota }}
-                                </span>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
-                                    <div class="h-full rounded-full bg-tertiary-fixed-dim transition-all" style="width: {{ max($item->applications_count > 0 ? 6 : 0, $totalPercent) }}%"></div>
+                <div data-chart-container>
+                    <div data-chart-fallback class="space-y-4">
+                        @foreach ($perJobStats as $item)
+                            @php
+                                $totalPercent = (int) round(($item->applications_count / $maxJobApplicants) * 100);
+                                $progressPercent = (int) round(($item->in_progress_count / $maxJobApplicants) * 100);
+                            @endphp
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between gap-3 text-xs">
+                                    <a href="{{ route('recruiter.jobs.applicants', $item) }}" class="truncate font-bold text-brand-ink hover:text-primary hover:underline">
+                                        {{ $item->title }}
+                                    </a>
+                                    <span class="shrink-0 font-semibold text-brand-slate">
+                                        {{ $item->applications_count }} pelamar · {{ $item->in_progress_count }} proses · Kuota {{ $item->quota }}
+                                    </span>
                                 </div>
-                                <div class="h-2 w-full overflow-hidden rounded-full bg-surface-container-low">
-                                    <div class="h-full rounded-full bg-secondary-container transition-all" style="width: {{ max($item->in_progress_count > 0 ? 6 : 0, $progressPercent) }}%"></div>
+                                <div class="space-y-1">
+                                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                                        <div class="h-full rounded-full bg-tertiary-fixed-dim transition-all" style="width: {{ max($item->applications_count > 0 ? 6 : 0, $totalPercent) }}%"></div>
+                                    </div>
+                                    <div class="h-2 w-full overflow-hidden rounded-full bg-surface-container-low">
+                                        <div class="h-full rounded-full bg-secondary-container transition-all" style="width: {{ max($item->in_progress_count > 0 ? 6 : 0, $progressPercent) }}%"></div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
+                    <div data-chart-wrapper hidden class="relative h-72">
+                        <canvas
+                            data-dashboard-chart
+                            data-chart-type="bar"
+                            data-axis="y"
+                            data-labels="{{ $perJobStats->pluck('title')->values()->toJson() }}"
+                            data-datasets="{{ json_encode([['label' => 'Total Pelamar', 'data' => $perJobStats->pluck('applications_count')->values(), 'backgroundColor' => '#5ba9a4', 'borderRadius' => 6], ['label' => 'Ditinjau / Wawancara', 'data' => $perJobStats->pluck('in_progress_count')->values(), 'backgroundColor' => '#f2c56b', 'borderRadius' => 6]]) }}"
+                            data-targets="{{ json_encode($perJobStats->map(fn ($item) => route('recruiter.jobs.applicants', $item))->values()) }}"
+                            role="img"
+                            aria-label="Grafik pelamar per lowongan. Klik batang untuk membuka daftar pelamar."
+                            hidden
+                        ></canvas>
+                    </div>
                 </div>
             @endif
 
