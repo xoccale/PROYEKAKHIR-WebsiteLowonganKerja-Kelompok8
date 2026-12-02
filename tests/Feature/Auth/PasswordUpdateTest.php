@@ -17,6 +17,7 @@ class PasswordUpdateTest extends TestCase
         $currentPassword = Str::random(48);
         $newPassword = Str::random(48);
         $user = User::factory()->create(['password' => $currentPassword]);
+        $apiToken = $user->createToken('api-v1')->plainTextToken;
 
         $response = $this
             ->actingAs($user)
@@ -32,12 +33,24 @@ class PasswordUpdateTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertTrue(Hash::check($newPassword, $user->refresh()->password));
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+
+        $this->post('/logout');
+        config(['sanctum.stateful' => []]);
+        $this->withToken($apiToken)->getJson('/api/v1/me')->assertUnauthorized();
+
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => $newPassword,
+        ])->assertRedirect();
+        $this->assertAuthenticatedAs($user);
     }
 
     public function test_correct_password_must_be_provided_to_update_password(): void
     {
         $newPassword = Str::random(48);
         $user = User::factory()->create(['password' => Str::random(48)]);
+        $apiToken = $user->createToken('api-v1')->plainTextToken;
 
         $response = $this
             ->actingAs($user)
@@ -51,5 +64,10 @@ class PasswordUpdateTest extends TestCase
         $response
             ->assertSessionHasErrorsIn('updatePassword', 'current_password')
             ->assertRedirect('/profile');
+
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+        $this->post('/logout');
+        config(['sanctum.stateful' => []]);
+        $this->withToken($apiToken)->getJson('/api/v1/me')->assertOk();
     }
 }

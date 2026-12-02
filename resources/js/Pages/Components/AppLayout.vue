@@ -1,6 +1,6 @@
 <script setup>
-import { computed } from 'vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 
 defineProps({
     active: {
@@ -12,7 +12,14 @@ defineProps({
 const page = usePage();
 const user = computed(() => page.props.auth.user);
 const flash = computed(() => page.props.flash);
-
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+const initials = computed(() => user.value.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] ?? '')
+    .join('')
+    .toUpperCase() || '?');
 const navigation = [
     { key: 'dashboard', label: 'Ringkasan', href: '/app', icon: 'space_dashboard' },
     { key: 'applications', label: 'Lamaran Saya', href: '/app/lamaran', icon: 'description' },
@@ -20,77 +27,109 @@ const navigation = [
     { key: 'profile', label: 'Profil Saya', href: '/app/profil', icon: 'person' },
 ];
 
-function logout() {
-    router.post('/logout');
-}
 </script>
 
 <template>
-    <div class="min-h-screen bg-[#fff7ea]">
-        <header class="border-b border-slate-200 bg-white">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-                <Link href="/" class="flex shrink-0 items-center gap-2 font-extrabold text-[#0d1b2a]">
-                    <img :src="'/images/ployeehub-logo.svg'" alt="" class="h-9 w-9">
-                    <span>PloyeeHub</span>
-                </Link>
-                <form action="/lowongan" method="get" class="hidden min-w-0 max-w-md flex-1 md:flex">
-                    <label class="sr-only" for="workspace-search">Cari pekerjaan</label>
-                    <input id="workspace-search" name="q" type="search" placeholder="Cari pekerjaan..."
-                           class="min-w-0 flex-1 rounded-l-full border-slate-200 bg-slate-50 px-4 focus:border-[#3158a6] focus:ring-[#3158a6]">
-                    <button type="submit" class="min-h-11 rounded-r-full bg-[#ff7417] px-5 font-bold text-[#0d1b2a]">
-                        Cari
-                    </button>
-                </form>
-                <div class="flex items-center gap-3">
-                    <div class="min-w-0 text-right">
-                        <span class="block max-w-36 truncate text-sm font-semibold text-slate-700">{{ user.name }}</span>
-                        <span class="block text-[11px] font-semibold text-slate-500">Pencari Kerja</span>
-                    </div>
-                    <button type="button" @click="logout"
-                            class="min-h-11 rounded-full border border-slate-200 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">
-                        Keluar
-                    </button>
-                </div>
-            </div>
-        </header>
+    <div class="min-h-screen bg-brand-cream pb-20 font-sans text-brand-ink lg:pb-0">
+        <aside class="fixed bottom-0 left-0 top-0 z-20 hidden w-64 flex-col justify-between overflow-y-auto bg-primary-container py-6 text-white lg:flex">
+            <div class="px-5">
+                <a href="/" class="mb-7 flex items-center gap-2.5">
+                    <img :src="'/images/ployeehub-logo.svg'" alt="" class="h-9 w-9 rounded-lg bg-white p-1 object-contain">
+                    <span class="text-xl font-bold tracking-tight">PloyeeHub</span>
+                </a>
 
-        <div class="mx-auto max-w-7xl lg:flex">
-            <aside class="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:block lg:h-screen">
-                <nav aria-label="Navigasi ruang kerja" class="space-y-2 p-5">
-                    <p class="mb-4 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">Ruang Kerja</p>
+                <nav class="space-y-1" aria-label="Navigasi ruang kerja">
+                    <p class="mb-3 px-3 text-xs font-bold uppercase tracking-wider text-blue-200">Ruang Kerja</p>
                     <Link v-for="item in navigation" :key="item.key" :href="item.href"
                           :aria-current="active === item.key ? 'page' : undefined"
                           :class="active === item.key
-                              ? 'bg-blue-50 text-[#3158a6]'
-                              : 'text-slate-600 hover:bg-slate-50 hover:text-[#0d1b2a]'"
-                          class="flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold transition">
-                        <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+                              ? 'bg-primary font-bold text-white shadow-sm'
+                              : 'font-semibold text-blue-100 hover:bg-primary hover:text-white'"
+                          class="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{{ item.icon }}</span>
                         <span>{{ item.label }}</span>
                     </Link>
                 </nav>
-            </aside>
+            </div>
 
-            <main class="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-                <nav aria-label="Navigasi ruang kerja mobile" class="mb-5 grid grid-cols-2 gap-2 lg:hidden">
-                    <Link v-for="item in navigation" :key="item.key" :href="item.href"
-                          :aria-current="active === item.key ? 'page' : undefined"
-                          :class="active === item.key ? 'bg-[#3158a6] text-white' : 'bg-white text-slate-700'"
-                          class="flex min-h-11 items-center justify-center gap-2 rounded-xl px-2 text-sm font-bold shadow-sm">
-                        <span class="material-symbols-outlined text-lg" aria-hidden="true">{{ item.icon }}</span>
-                        <span>{{ item.label }}</span>
-                    </Link>
-                </nav>
+            <div class="mt-6 px-4">
+                <div class="flex items-center gap-3 rounded-xl bg-primary p-3.5">
+                    <img v-if="user.photo_url" :src="user.photo_url" :alt="`Foto profil ${user.name}`"
+                         class="h-10 w-10 shrink-0 rounded-lg object-cover">
+                    <span v-else class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/20 font-bold text-white">
+                        {{ initials }}
+                    </span>
+                    <div class="min-w-0">
+                        <p class="truncate text-xs font-bold text-white">{{ user.name }}</p>
+                        <p class="truncate text-[11px] text-blue-100">{{ user.headline || 'Pencari Kerja' }}</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
 
-                <p v-if="flash.success" role="status"
-                   class="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-semibold text-emerald-800">
-                    {{ flash.success }}
-                </p>
-                <p v-if="flash.error" role="alert"
-                   class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800">
-                    {{ flash.error }}
-                </p>
-                <slot />
+        <div class="flex min-h-screen flex-col lg:pl-64">
+            <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200/70 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+                <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <a href="/" class="flex shrink-0 items-center gap-2 font-extrabold text-brand-ink lg:hidden">
+                        <img :src="'/images/ployeehub-logo.svg'" alt="" class="h-8 w-8 object-contain">
+                        <span class="hidden sm:inline">PloyeeHub</span>
+                    </a>
+                    <form action="/lowongan" method="get" class="hidden max-w-sm flex-1 sm:block">
+                        <div class="flex h-10 items-center gap-2 rounded-xl bg-slate-100 px-3 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-support">
+                            <span class="material-symbols-outlined shrink-0 text-[20px] text-brand-slate" aria-hidden="true">search</span>
+                            <label class="sr-only" for="workspace-search">Cari pekerjaan</label>
+                            <input id="workspace-search" name="q" type="search" placeholder="Cari pekerjaan..."
+                                   class="h-full w-full border-0 bg-transparent p-0 text-sm text-brand-ink placeholder:text-brand-slate focus:outline-none focus:ring-0">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+                    <div class="flex min-w-0 items-center gap-2 rounded-full bg-slate-100 py-1.5 pl-1.5 pr-3">
+                        <img v-if="user.photo_url" :src="user.photo_url" :alt="`Foto profil ${user.name}`"
+                             class="h-9 w-9 shrink-0 rounded-full object-cover">
+                        <span v-else class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white">
+                            {{ initials }}
+                        </span>
+                        <div class="hidden min-w-0 sm:block">
+                            <p class="max-w-32 truncate text-xs font-bold text-brand-ink">{{ user.name }}</p>
+                            <p class="max-w-32 truncate text-[10px] text-brand-slate">{{ user.headline || 'Pencari Kerja' }}</p>
+                        </div>
+                    </div>
+                    <form method="POST" action="/logout">
+                        <input type="hidden" name="_token" :value="csrfToken">
+                        <button type="submit" aria-label="Keluar dari akun"
+                            class="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm font-semibold text-brand-blue hover:bg-blue-50">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+                <div class="mx-auto max-w-7xl space-y-6">
+                    <p v-if="flash.success" role="status"
+                       class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-semibold text-emerald-800">
+                        {{ flash.success }}
+                    </p>
+                    <p v-if="flash.error" role="alert"
+                       class="rounded-xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800">
+                        {{ flash.error }}
+                    </p>
+                    <slot />
+                </div>
             </main>
         </div>
+
+        <nav class="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 py-1.5 backdrop-blur lg:hidden" aria-label="Navigasi cepat mobile">
+            <Link v-for="item in navigation" :key="item.key" :href="item.href"
+                  :aria-current="active === item.key ? 'page' : undefined"
+                  :class="active === item.key ? 'text-brand-blue' : 'text-brand-slate'"
+                  class="flex min-h-12 flex-col items-center justify-center gap-0.5 px-1 py-1 text-[10px] font-bold">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{{ item.icon }}</span>
+                <span>{{ item.key === 'dashboard' ? 'Ringkasan' : item.key === 'applications' ? 'Lamaran' : item.key === 'saved' ? 'Tersimpan' : 'Profil' }}</span>
+            </Link>
+        </nav>
     </div>
 </template>

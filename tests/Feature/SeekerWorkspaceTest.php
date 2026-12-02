@@ -4,12 +4,15 @@ namespace Tests\Feature;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\CompanyVerificationStatus;
+use App\Enums\UserRole;
 use App\Models\Application;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -71,6 +74,48 @@ class SeekerWorkspaceTest extends TestCase
                 ->where('recentApplications.0.job.title', $job->title)
                 ->where('recentApplications.0.history.1.status', 'reviewed')
                 ->missing('recentApplications.0.cv_path')
+                ->etc());
+    }
+
+    public function test_workspace_shares_public_profile_photo_and_headline_without_private_paths(): void
+    {
+        Storage::fake('public');
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+
+        $this->actingAs($seeker)
+            ->put(route('app.profile.update'), [
+                'name' => $seeker->name,
+                'headline' => 'Product Designer',
+                'photo' => UploadedFile::fake()->image('profile.png'),
+            ])
+            ->assertRedirect(route('app.profile'));
+
+        $profile = $seeker->fresh()->applicantProfile;
+        Storage::disk('public')->assertExists($profile->photo_path);
+
+        $this->actingAs($seeker)
+            ->get(route('app.dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('auth.user.headline', 'Product Designer')
+                ->where('auth.user.photo_url', Storage::disk('public')->url($profile->photo_path))
+                ->missing('auth.user.photo_path')
+                ->missing('auth.user.cv_path')
+                ->etc());
+    }
+
+    public function test_workspace_loads_when_seeker_has_no_profile_photo(): void
+    {
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+
+        $this->actingAs($seeker)
+            ->get(route('app.dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('auth.user.photo_url', null)
+                ->where('auth.user.headline', null)
+                ->missing('auth.user.photo_path')
+                ->missing('auth.user.cv_path')
                 ->etc());
     }
 

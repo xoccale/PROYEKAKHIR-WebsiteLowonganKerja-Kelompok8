@@ -3,7 +3,7 @@
 @section('title', 'PloyeeHub | Your Next Career Chapter Starts Here')
 
 @section('content')
-    <section class="bg-brand-cream">
+    <section class="min-h-[calc(100vh-4rem)] bg-brand-cream">
         <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
             <div class="lg:col-span-7">
                 <x-badge variant="primary">Temukan langkah karier berikutnya</x-badge>
@@ -41,7 +41,7 @@
                 </div>
             </div>
             <div class="relative hidden min-h-[360px] items-center justify-center lg:col-span-5 lg:flex">
-                <div class="absolute h-72 w-72 rounded-full bg-brand-support/20 blur-3xl"></div>
+                <div class="pointer-events-none absolute h-72 w-72 rounded-full bg-brand-support/20 blur-3xl"></div>
                 <div class="relative w-full max-w-sm rounded-2xl border border-white bg-white p-7 shadow-card">
                     <div class="flex items-center gap-4">
                         <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-brand-blue">

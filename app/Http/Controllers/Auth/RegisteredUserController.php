@@ -111,7 +111,7 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        $targetRoute = $user->isRecruiter() ? 'recruiter.dashboard' : 'dashboard';
+        $targetRoute = $user->isRecruiter() ? 'recruiter.dashboard' : 'app.dashboard';
 
         return redirect(route($targetRoute, absolute: false));
     }

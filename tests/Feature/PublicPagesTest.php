@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\CompanyVerificationStatus;
 use App\Enums\EmploymentType;
 use App\Enums\WorkSystem;
+use App\Models\Application;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
@@ -100,6 +101,37 @@ class PublicPagesTest extends TestCase
         $this->get(route('about'))->assertOk()->assertSee('PloyeeHub');
     }
 
+    public function test_primary_navigation_shows_guest_actions_and_role_specific_workspaces(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('login').'"', false)
+            ->assertSee('href="'.route('register').'"', false)
+            ->assertSee('href="'.route('register', ['role' => 'recruiter']).'"', false);
+
+        $seeker = User::factory()->create();
+        $this->actingAs($seeker)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('app.dashboard').'"', false)
+            ->assertDontSee('href="'.route('dashboard').'"', false)
+            ->assertDontSee('href="'.route('seeker.dashboard').'"', false);
+
+        $recruiter = User::factory()->recruiter()->create();
+        $this->actingAs($recruiter)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('recruiter.dashboard').'"', false)
+            ->assertSee('href="'.route('recruiter.jobs.create').'"', false);
+
+        $admin = User::factory()->admin()->create();
+        $this->actingAs($admin)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('admin.dashboard').'"', false)
+            ->assertDontSee('href="'.route('app.dashboard').'"', false);
+    }
+
     public function test_application_modal_is_available_only_to_an_eligible_seeker(): void
     {
         $category = JobCategory::factory()->create();
@@ -109,6 +141,8 @@ class PublicPagesTest extends TestCase
         $this->get(route('jobs.show', $job->slug))
             ->assertOk()
             ->assertSee('Masuk untuk melamar')
+            ->assertSee('href="'.route('login').'"', false)
+            ->assertSee('href="'.route('register', ['role' => 'job_seeker']).'"', false)
             ->assertDontSee('data-application-modal', false);
 
         $seeker = User::factory()->create();
@@ -120,6 +154,13 @@ class PublicPagesTest extends TestCase
             ->assertSee('data-open-application', false)
             ->assertSee('data-fallback-apply', false)
             ->assertSee(route('seeker.applications.create', $job), false);
+
+        Application::factory()->for($job)->for($seeker)->create();
+        $this->actingAs($seeker)
+            ->get(route('jobs.show', $job->slug))
+            ->assertOk()
+            ->assertSee('href="'.route('app.applications.index').'"', false)
+            ->assertDontSee('href="'.route('seeker.applications.index').'"', false);
     }
 
     public function test_unknown_page_uses_the_branded_not_found_view(): void

@@ -59,7 +59,7 @@ function formatDate(value) {
 <template>
     <AppLayout active="applications">
         <header class="mb-6">
-            <p class="font-semibold text-[#3158a6]">Perjalanan karier Anda</p>
+            <p class="font-semibold text-brand-blue">Perjalanan karier Anda</p>
             <h1 class="mt-1 text-2xl font-extrabold sm:text-3xl">Lamaran Saya</h1>
             <p class="mt-2 text-slate-600">Lihat status dan riwayat setiap lamaran.</p>
         </header>
@@ -90,11 +90,11 @@ function formatDate(value) {
                 <option value="oldest">Terlama</option>
             </select>
             <button type="submit" :disabled="form.processing"
-                    class="min-h-11 rounded-full bg-[#ff7417] px-5 font-bold text-[#0d1b2a] disabled:opacity-60">
+                    class="min-h-11 rounded-xl bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500 disabled:opacity-60">
                 Terapkan
             </button>
             <button type="button" @click="clearFilters"
-                    class="min-h-11 rounded-full border border-slate-200 px-5 font-semibold hover:bg-slate-50">
+                    class="min-h-11 rounded-xl border border-slate-200 px-5 font-semibold hover:bg-surface-container-low">
                 Reset
             </button>
         </form>
@@ -103,14 +103,14 @@ function formatDate(value) {
             <article v-for="application in applications.data" :key="application.id" class="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0">
-                        <component :is="application.job.is_open ? Link : 'span'"
-                                   :href="application.job.is_open ? `/lowongan/${application.job.slug}` : undefined"
-                                   class="text-lg font-extrabold text-[#0d1b2a] hover:text-[#3158a6]">
+                        <a v-if="application.job.is_open" :href="`/lowongan/${application.job.slug}`"
+                           class="text-lg font-extrabold text-brand-ink hover:text-brand-blue">
                             {{ application.job.title }}
-                        </component>
+                        </a>
+                        <span v-else class="text-lg font-extrabold text-brand-ink">{{ application.job.title }}</span>
                         <p class="mt-1 text-sm text-slate-500">{{ application.job.company }}</p>
                     </div>
-                    <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#3158a6]">
+                    <span class="rounded-full bg-primary-fixed px-3 py-1 text-xs font-bold text-primary">
                         {{ application.status_label }}
                     </span>
                 </div>
@@ -118,12 +118,12 @@ function formatDate(value) {
                 <ol class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
                     <li v-for="step in steps" :key="step.key" class="relative">
                         <div class="flex items-center gap-2">
-                            <span :class="stepData(application, step).done ? 'bg-[#3158a6] text-white' : 'bg-slate-100 text-slate-400'"
+                            <span :class="stepData(application, step).done ? 'bg-primary-container text-white' : 'bg-slate-100 text-slate-400'"
                                   class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold">
                                 <span v-if="stepData(application, step).done" class="material-symbols-outlined text-base" aria-hidden="true">check</span>
                                 <span v-else>{{ steps.indexOf(step) + 1 }}</span>
                             </span>
-                            <span :class="stepData(application, step).done ? 'font-bold text-[#0d1b2a]' : 'text-slate-500'"
+                            <span :class="stepData(application, step).done ? 'font-bold text-brand-ink' : 'text-slate-500'"
                                   class="text-sm">{{ stepData(application, step).label }}</span>
                         </div>
                         <p class="ml-10 mt-1 text-xs text-slate-500">{{ formatDate(stepData(application, step).created_at) }}</p>
@@ -133,13 +133,13 @@ function formatDate(value) {
 
             <nav aria-label="Halaman lamaran" class="flex items-center justify-between gap-3">
                 <Link v-if="applications.prev_page_url" :href="applications.prev_page_url"
-                      class="inline-flex min-h-11 items-center rounded-full border border-[#3158a6] px-4 font-semibold text-[#3158a6]">
+                      class="inline-flex min-h-11 items-center rounded-xl border border-primary px-4 font-semibold text-primary hover:bg-primary-fixed">
                     Sebelumnya
                 </Link>
                 <span v-else></span>
                 <span class="text-sm text-slate-500">Halaman {{ applications.current_page }} dari {{ applications.last_page }}</span>
                 <Link v-if="applications.next_page_url" :href="applications.next_page_url"
-                      class="inline-flex min-h-11 items-center rounded-full border border-[#3158a6] px-4 font-semibold text-[#3158a6]">
+                      class="inline-flex min-h-11 items-center rounded-xl border border-primary px-4 font-semibold text-primary hover:bg-primary-fixed">
                     Berikutnya
                 </Link>
                 <span v-else></span>
@@ -147,12 +147,12 @@ function formatDate(value) {
         </section>
 
         <section v-else class="rounded-2xl bg-white p-8 text-center shadow-sm">
-            <span class="material-symbols-outlined text-4xl text-[#3158a6]" aria-hidden="true">work_history</span>
+            <span class="material-symbols-outlined text-4xl text-primary" aria-hidden="true">work_history</span>
             <h2 class="mt-3 text-lg font-extrabold">Belum ada lamaran</h2>
             <p class="mt-2 text-slate-600">Lamaran yang sesuai dengan filter Anda akan tampil di sini.</p>
-            <Link href="/lowongan" class="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#ff7417] px-5 font-bold">
+            <a href="/lowongan" class="mt-5 inline-flex min-h-11 items-center rounded-xl bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500">
                 Cari pekerjaan
-            </Link>
+            </a>
         </section>
     </AppLayout>
 </template>
