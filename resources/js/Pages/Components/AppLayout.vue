@@ -42,7 +42,10 @@ function logout() {
                     </button>
                 </form>
                 <div class="flex items-center gap-3">
-                    <span class="hidden text-sm font-semibold text-slate-700 sm:inline">{{ user.name }}</span>
+                    <div class="min-w-0 text-right">
+                        <span class="block max-w-36 truncate text-sm font-semibold text-slate-700">{{ user.name }}</span>
+                        <span class="block text-[11px] font-semibold text-slate-500">Pencari Kerja</span>
+                    </div>
                     <button type="button" @click="logout"
                             class="min-h-11 rounded-full border border-slate-200 px-4 text-sm font-bold text-slate-700 hover:bg-slate-50">
                         Keluar

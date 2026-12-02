@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class SeekerProfileTest extends TestCase
@@ -21,12 +22,7 @@ class SeekerProfileTest extends TestCase
 
         $this->actingAs($seeker)
             ->get(route('seeker.profile.edit'))
-            ->assertOk()
-            ->assertSee('Profil Saya')
-            ->assertSee('Edit Profil')
-            ->assertSee('id="edit-profile-form"', false)
-            ->assertSee('name="headline"', false)
-            ->assertDontSee('aria-label="Navigasi utama"', false);
+            ->assertRedirect(route('app.profile'));
 
         $this->actingAs($seeker)
             ->put(route('seeker.profile.update'), [
@@ -53,11 +49,13 @@ class SeekerProfileTest extends TestCase
         Storage::disk('public')->assertExists($seeker->fresh()->applicantProfile->photo_path);
 
         $this->actingAs($seeker)
-            ->get(route('seeker.profile.edit'))
+            ->get(route('app.profile'))
             ->assertOk()
-            ->assertSee('Dina Pelamar')
-            ->assertSee('Software Developer')
-            ->assertSee('storage/'.$seeker->fresh()->applicantProfile->photo_path, false);
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Profile/Index')
+                ->where('profile.headline', 'Software Developer')
+                ->where('profile.photo_url', Storage::disk('public')->url($seeker->fresh()->applicantProfile->photo_path))
+                ->etc());
     }
 
     public function test_seeker_profile_phone_must_contain_between_ten_and_thirteen_digits(): void

@@ -117,7 +117,9 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             ->assertSee('data-application-modal', false)
             ->assertSee('name="cv_file"', false)
-            ->assertSee('data-open-application', false);
+            ->assertSee('data-open-application', false)
+            ->assertSee('data-fallback-apply', false)
+            ->assertSee(route('seeker.applications.create', $job), false);
     }
 
     public function test_unknown_page_uses_the_branded_not_found_view(): void
@@ -125,6 +127,25 @@ class PublicPagesTest extends TestCase
         $this->get('/page-yang-tidak-ada')
             ->assertNotFound()
             ->assertSee('Halaman yang dicari tidak ditemukan.');
+    }
+
+    public function test_public_pages_show_feedback_from_fallback_form_actions(): void
+    {
+        $category = JobCategory::factory()->create();
+        $company = $this->company(CompanyVerificationStatus::Verified);
+        $job = $this->job($company, $category);
+
+        $this->withSession(['success' => 'Lowongan disimpan.'])
+            ->get(route('jobs.show', $job->slug))
+            ->assertOk()
+            ->assertSee('Lowongan disimpan.')
+            ->assertSee('role="status"', false);
+
+        $this->withSession(['error' => 'Anda sudah melamar pada lowongan ini.'])
+            ->get(route('jobs.show', $job->slug))
+            ->assertOk()
+            ->assertSee('Anda sudah melamar pada lowongan ini.')
+            ->assertSee('role="alert"', false);
     }
 
     private function company(CompanyVerificationStatus $status): Company

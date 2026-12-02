@@ -74,7 +74,7 @@
                         @if (auth()->user()->isSeeker())
                             @if ($hasApplied)
                                 <p class="mt-5 rounded-lg bg-blue-50 p-3 font-semibold text-brand-blue">Lamaran Anda sudah dikirim.</p>
-                                <a href="{{ route('seeker.applications.index') }}" class="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-blue px-5 font-bold text-brand-blue hover:bg-blue-50">Lihat lamaran saya</a>
+                                <a href="{{ route('app.applications.index') }}" class="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-blue px-5 font-bold text-brand-blue hover:bg-blue-50">Lihat lamaran saya</a>
                             @else
                                 <button type="button" data-open-application hidden class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500">
                                     Lamar sekarang

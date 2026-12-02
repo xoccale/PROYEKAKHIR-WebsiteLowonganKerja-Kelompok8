@@ -327,6 +327,9 @@ function initApplicationModal() {
     if (openButton) {
         openButton.hidden = false;
     }
+    document.querySelectorAll('[data-fallback-apply]').forEach((element) => {
+        element.hidden = true;
+    });
 
     function close() {
         modal.classList.add('hidden');
@@ -381,7 +384,7 @@ function initApplicationModal() {
             form.remove();
             message.textContent = 'Lamaran berhasil dikirim.';
             const applicationsLink = document.createElement('a');
-            applicationsLink.href = '/seeker/applications';
+            applicationsLink.href = '/app/lamaran';
             applicationsLink.textContent = 'Lihat lamaran saya';
             applicationsLink.className = 'mt-4 inline-flex min-h-11 items-center font-bold text-brand-blue hover:underline';
             message.after(applicationsLink);

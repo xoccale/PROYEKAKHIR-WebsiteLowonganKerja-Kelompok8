@@ -14,21 +14,21 @@
 
             {{-- Nav --}}
             <nav class="flex flex-col gap-1">
-                <a href="{{ route('seeker.dashboard') }}"
+                <a href="{{ route('app.dashboard') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-semibold
-                          {{ request()->routeIs('seeker.dashboard') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
+                          {{ request()->routeIs('app.dashboard') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
                     <span class="material-symbols-outlined text-[20px]">grid_view</span>
                     Dashboard
                 </a>
-                <a href="{{ route('seeker.jobs.index') }}"
+                <a href="{{ route('jobs.index') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-semibold
-                          {{ request()->routeIs('seeker.jobs.index', 'seeker.jobs.show') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
+                          {{ request()->routeIs('jobs.index', 'jobs.show') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
                     <span class="material-symbols-outlined text-[20px]">work_outline</span>
                     Cari Lowongan
                 </a>
-                <a href="{{ route('seeker.applications.index') }}"
+                <a href="{{ route('app.applications.index') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-semibold
-                          {{ request()->routeIs('seeker.applications.*') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
+                          {{ request()->routeIs('app.applications.*') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
                     <span class="material-symbols-outlined text-[20px]">assignment</span>
                     Lamaran Saya
                     @if(auth()->user()->applications()->whereIn('status', ['pending','reviewed','interview'])->count() > 0)
@@ -37,15 +37,15 @@
                         </span>
                     @endif
                 </a>
-                <a href="{{ route('seeker.jobs.saved') }}"
+                <a href="{{ route('app.saved.index') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-semibold
-                          {{ request()->routeIs('seeker.jobs.saved') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
+                          {{ request()->routeIs('app.saved.*') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
                     <span class="material-symbols-outlined text-[20px]">bookmark</span>
                     Tersimpan
                 </a>
-                <a href="{{ route('seeker.profile.edit') }}"
+                <a href="{{ route('app.profile') }}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-sm font-semibold
-                          {{ request()->routeIs('seeker.profile.*') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
+                          {{ request()->routeIs('app.profile*') ? 'bg-white/20 text-white shadow' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}">
                     <span class="material-symbols-outlined text-[20px]">person</span>
                     Profil Saya
                 </a>
@@ -59,7 +59,7 @@
         {{-- Top bar --}}
         <header class="sticky top-0 z-10 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-8 flex items-center justify-between gap-4">
             <div class="flex-1 max-w-lg">
-                <form action="{{ route('seeker.jobs.index') }}" method="GET" class="relative">
+                <form action="{{ route('jobs.index') }}" method="GET" class="relative">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
                     <input type="text" name="q" value="{{ request('q') }}"
                            placeholder="Cari lowongan, posisi, atau perusahaan..."

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Seeker;
 
 use App\Http\Controllers\Controller;
+use App\Enums\ApplicationStatus;
 use App\Models\Application;
 use App\Models\JobListing;
 use App\Services\FileStorageService;
 use Illuminate\Database\QueryException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -14,54 +16,34 @@ use Throwable;
 
 class SeekerApplicationController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): RedirectResponse
     {
-        $user = $request->user();
-        $query = $user->applications()->with(['jobListing.company', 'jobListing.category', 'statusHistories']);
+        $search = $request->query('q');
+        $status = ApplicationStatus::tryFrom((string) $request->query('status'));
+        $sort = $request->query('sort');
+        $page = $request->integer('page');
 
-        if ($status = $request->get('status')) {
-            $query->where('status', $status);
-        }
+        $filters = array_filter([
+            'q' => is_string($search) ? mb_substr(trim($search), 0, 100) : null,
+            'status' => $status?->value,
+            'sort' => in_array($sort, ['newest', 'oldest'], true) ? $sort : null,
+            'page' => $page > 0 ? $page : null,
+        ], fn ($value) => $value !== null && $value !== '');
 
-        if ($search = $request->get('q')) {
-            $query->whereHas('jobListing', function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                    ->orWhereHas('company', fn ($q2) => $q2->where('name', 'like', "%{$search}%"));
-            });
-        }
-
-        $sort = $request->get('sort', 'newest');
-        if ($sort === 'newest') {
-            $query->latest();
-        } else {
-            $query->oldest();
-        }
-
-        $applications = $query->paginate(10)->withQueryString();
-
-        $stats = [
-            'total' => $user->applications()->count(),
-            'pending' => $user->applications()->where('status', 'pending')->count(),
-            'reviewed' => $user->applications()->whereIn('status', ['reviewed', 'interview'])->count(),
-            'accepted' => $user->applications()->where('status', 'accepted')->count(),
-            'rejected' => $user->applications()->where('status', 'rejected')->count(),
-        ];
-
-        return view('seeker.applications.index', compact('applications', 'stats'));
+        return to_route('app.applications.index', $filters);
     }
 
-    public function show(Application $application)
+    public function show(Application $application): RedirectResponse
     {
         Gate::authorize('view', $application);
-        $application->load(['jobListing.company', 'jobListing.category', 'statusHistories']);
 
-        return view('seeker.applications.show', compact('application'));
+        return to_route('app.applications.index');
     }
 
     public function create(Request $request, JobListing $jobListing)
     {
         if ($request->user()->applications()->where('job_listing_id', $jobListing->id)->exists()) {
-            return redirect()->route('seeker.jobs.show', $jobListing)
+            return redirect()->route('app.applications.index')
                 ->with('error', 'Anda sudah melamar pada lowongan ini.');
         }
 
@@ -74,7 +56,7 @@ class SeekerApplicationController extends Controller
     public function store(Request $request, JobListing $jobListing, FileStorageService $fileStorage)
     {
         if ($request->user()->applications()->where('job_listing_id', $jobListing->id)->exists()) {
-            return redirect()->route('seeker.jobs.show', $jobListing)
+            return redirect()->route('app.applications.index')
                 ->with('error', 'Anda sudah melamar pada lowongan ini.');
         }
 
@@ -154,7 +136,7 @@ class SeekerApplicationController extends Controller
             }
 
             if ($request->user()->applications()->where('job_listing_id', $jobListing->id)->exists()) {
-                return redirect()->route('seeker.jobs.show', $jobListing)
+                return redirect()->route('app.applications.index')
                     ->with('error', 'Anda sudah melamar pada lowongan ini.');
             }
 
@@ -167,7 +149,7 @@ class SeekerApplicationController extends Controller
             throw $exception;
         }
 
-        return redirect()->route('seeker.applications.index')
+        return redirect()->route('app.applications.index')
             ->with('success', 'Lamaran berhasil dikirim! Kami akan menghubungi Anda segera.');
     }
 }

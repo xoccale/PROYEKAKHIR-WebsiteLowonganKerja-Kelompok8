@@ -89,19 +89,32 @@
         {{-- Monthly Registration Chart --}}
         <div class="lg:col-span-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
             <h2 class="mb-4 text-sm font-bold text-brand-ink">Pertumbuhan Pengguna (6 Bulan Terakhir)</h2>
-            <div class="space-y-3">
-                @foreach ($monthlyRegistrations as $item)
-                    <div class="flex items-center gap-3">
-                        <span class="w-16 shrink-0 text-right text-xs font-semibold text-brand-slate">{{ $item['month'] }}</span>
-                        <div class="flex-1 rounded-full bg-slate-100">
-                            <div
-                                class="h-5 rounded-full bg-primary transition-all"
-                                style="width: {{ $maxMonthly > 0 ? round(($item['count'] / $maxMonthly) * 100) : 0 }}%"
-                            ></div>
+            <div data-chart-container>
+                <div data-chart-fallback class="space-y-3">
+                    @foreach ($monthlyRegistrations as $item)
+                        <div class="flex items-center gap-3">
+                            <span class="w-16 shrink-0 text-right text-xs font-semibold text-brand-slate">{{ $item['month'] }}</span>
+                            <div class="flex-1 rounded-full bg-slate-100">
+                                <div
+                                    class="h-5 rounded-full bg-primary transition-all"
+                                    style="width: {{ $maxMonthly > 0 ? round(($item['count'] / $maxMonthly) * 100) : 0 }}%"
+                                ></div>
+                            </div>
+                            <span class="w-8 text-right text-xs font-bold text-brand-ink">{{ $item['count'] }}</span>
                         </div>
-                        <span class="w-8 text-right text-xs font-bold text-brand-ink">{{ $item['count'] }}</span>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
+                <div data-chart-wrapper hidden class="relative h-64">
+                    <canvas
+                        data-dashboard-chart
+                        data-chart-type="line"
+                        data-labels="{{ $monthlyRegistrations->pluck('month')->values()->toJson() }}"
+                        data-datasets="{{ json_encode([['label' => 'Pengguna baru', 'data' => $monthlyRegistrations->pluck('count')->values(), 'borderColor' => '#3158a6', 'backgroundColor' => 'rgba(49, 88, 166, 0.14)', 'fill' => true, 'tension' => 0.35]]) }}"
+                        role="img"
+                        aria-label="Grafik pertumbuhan pengguna selama enam bulan terakhir"
+                        hidden
+                    ></canvas>
+                </div>
             </div>
         </div>
 
@@ -145,26 +158,40 @@
     @if ($categoryApplications->isNotEmpty())
         <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
             <h2 class="mb-4 text-sm font-bold text-brand-ink">Distribusi Lamaran per Kategori</h2>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($categoryApplications as $catData)
-                    <div class="flex items-center gap-3">
-                        @if ($catData['icon'])
-                            <span class="material-symbols-outlined shrink-0 text-[20px] text-primary">{{ $catData['icon'] }}</span>
-                        @endif
-                        <div class="flex-1 min-w-0">
-                            <div class="mb-1 flex items-center justify-between">
-                                <span class="truncate text-xs font-semibold text-brand-ink">{{ $catData['name'] }}</span>
-                                <span class="ml-2 shrink-0 text-xs font-bold text-brand-slate">{{ $catData['count'] }}</span>
-                            </div>
-                            <div class="h-2 rounded-full bg-slate-100">
-                                <div
-                                    class="h-2 rounded-full bg-brand-orange transition-all"
-                                    style="width: {{ $maxCategoryApps > 0 ? round(($catData['count'] / $maxCategoryApps) * 100) : 0 }}%"
-                                ></div>
+            <div data-chart-container>
+                <div data-chart-fallback class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($categoryApplications as $catData)
+                        <div class="flex items-center gap-3">
+                            @if ($catData['icon'])
+                                <span class="material-symbols-outlined shrink-0 text-[20px] text-primary">{{ $catData['icon'] }}</span>
+                            @endif
+                            <div class="flex-1 min-w-0">
+                                <div class="mb-1 flex items-center justify-between">
+                                    <span class="truncate text-xs font-semibold text-brand-ink">{{ $catData['name'] }}</span>
+                                    <span class="ml-2 shrink-0 text-xs font-bold text-brand-slate">{{ $catData['count'] }}</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-slate-100">
+                                    <div
+                                        class="h-2 rounded-full bg-brand-orange transition-all"
+                                        style="width: {{ $maxCategoryApps > 0 ? round(($catData['count'] / $maxCategoryApps) * 100) : 0 }}%"
+                                    ></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
+                <div data-chart-wrapper hidden class="relative h-72">
+                    <canvas
+                        data-dashboard-chart
+                        data-chart-type="bar"
+                        data-axis="y"
+                        data-labels="{{ $categoryApplications->pluck('name')->values()->toJson() }}"
+                        data-datasets="{{ json_encode([['label' => 'Lamaran', 'data' => $categoryApplications->pluck('count')->values(), 'backgroundColor' => '#ff7417', 'borderRadius' => 8]]) }}"
+                        role="img"
+                        aria-label="Grafik jumlah lamaran kerja untuk setiap kategori"
+                        hidden
+                    ></canvas>
+                </div>
             </div>
         </div>
     @endif

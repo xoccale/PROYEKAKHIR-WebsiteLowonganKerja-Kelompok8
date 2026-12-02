@@ -21,6 +21,20 @@
                     </div>
                 </header>
             @endisset
+            @if (! request()->routeIs('seeker.*') && (session('success') || session('error')))
+                <div class="mx-auto w-full max-w-7xl space-y-3 px-4 pt-4 sm:px-6 lg:px-8">
+                    @if (session('success'))
+                        <p class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800" role="status">
+                            {{ session('success') }}
+                        </p>
+                    @endif
+                    @if (session('error'))
+                        <p class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800" role="alert">
+                            {{ session('error') }}
+                        </p>
+                    @endif
+                </div>
+            @endif
             <main id="main-content" class="flex-1">
                 @yield('content')
                 @isset($slot)

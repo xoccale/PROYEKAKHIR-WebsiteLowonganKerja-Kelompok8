@@ -25,6 +25,31 @@ class SeekerWorkspaceTest extends TestCase
         $this->actingAs($admin)->get(route('app.dashboard'))->assertForbidden();
     }
 
+    public function test_legacy_seeker_pages_redirect_into_the_canonical_workspace(): void
+    {
+        $seeker = User::factory()->create();
+
+        $this->actingAs($seeker)
+        ->get(route('seeker.dashboard'))
+        ->assertRedirect(route('app.dashboard'));
+
+        $this->actingAs($seeker)
+        ->get(route('seeker.jobs.index', ['q' => 'Laravel', 'location' => 'Jakarta']))
+        ->assertRedirect(route('jobs.index', ['q' => 'Laravel', 'lokasi' => 'Jakarta']));
+
+        $this->actingAs($seeker)
+        ->get(route('seeker.jobs.saved'))
+        ->assertRedirect(route('app.saved.index'));
+
+        $this->actingAs($seeker)
+        ->get(route('seeker.applications.index'))
+        ->assertRedirect(route('app.applications.index'));
+
+        $this->actingAs($seeker)
+        ->get(route('seeker.profile.edit'))
+        ->assertRedirect(route('app.profile'));
+    }
+
     public function test_dashboard_uses_database_stats_and_does_not_expose_private_cv_paths(): void
     {
         $seeker = User::factory()->create();

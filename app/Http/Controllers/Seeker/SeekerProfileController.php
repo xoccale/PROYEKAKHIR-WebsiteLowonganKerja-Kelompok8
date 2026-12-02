@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Seeker;
 
 use App\Http\Controllers\Controller;
-use App\Models\ApplicantProfile;
 use App\Services\FileStorageService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -12,12 +12,9 @@ use Throwable;
 
 class SeekerProfileController extends Controller
 {
-    public function edit(Request $request)
+    public function edit(): RedirectResponse
     {
-        $user = $request->user();
-        $profile = $user->applicantProfile ?? new ApplicantProfile;
-
-        return view('seeker.profile.edit', compact('user', 'profile'));
+        return to_route('app.profile');
     }
 
     public function update(Request $request, FileStorageService $fileStorage)
@@ -110,7 +107,7 @@ class SeekerProfileController extends Controller
         $user->setRelation('applicantProfile', $profile);
 
         return redirect()
-            ->route($request->routeIs('app.profile.update') ? 'app.profile' : 'seeker.profile.edit')
+            ->route('app.profile')
             ->with('success', 'Profil berhasil diperbarui!');
     }
 
@@ -126,7 +123,7 @@ class SeekerProfileController extends Controller
         }
 
         return redirect()
-            ->route($request->routeIs('app.profile.photo.destroy') ? 'app.profile' : 'seeker.profile.edit')
+            ->route('app.profile')
             ->with('success', 'Foto profil dihapus.');
     }
 

@@ -384,7 +384,10 @@ class RecruiterTest extends TestCase
             ->assertOk()
             ->assertSee('Senior Backend Engineer')
             ->assertSee('Rina Oktavia')
-            ->assertSee('Statistik Pelamar per Lowongan');
+            ->assertSee('Statistik Pelamar per Lowongan')
+            ->assertSee('data-dashboard-chart', false)
+            ->assertSee('data-targets=', false)
+            ->assertSee('data-chart-fallback', false);
 
         $this->actingAs($recruiter)
             ->get(route('recruiter.statistics'))

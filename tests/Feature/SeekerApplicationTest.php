@@ -13,6 +13,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class SeekerApplicationTest extends TestCase
@@ -40,7 +41,7 @@ class SeekerApplicationTest extends TestCase
                 'cv_file' => UploadedFile::fake()->create('resume.pdf', 100, 'application/pdf'),
                 'document_file' => UploadedFile::fake()->create('portfolio.pdf', 100, 'application/pdf'),
             ])
-            ->assertRedirect(route('seeker.applications.index'));
+            ->assertRedirect(route('app.applications.index'));
 
         $application = Application::query()->where('user_id', $seeker->id)->firstOrFail();
         $this->assertSame($jobListing->id, $application->job_listing_id);
@@ -87,7 +88,7 @@ class SeekerApplicationTest extends TestCase
                 'contact_email' => $seeker->email,
                 'contact_phone' => '081234567890',
             ])
-            ->assertRedirect(route('seeker.applications.index'));
+            ->assertRedirect(route('app.applications.index'));
 
         $application = Application::query()->where('user_id', $seeker->id)->firstOrFail();
         $this->assertNotSame('profiles/cv/resume.pdf', $application->cv_path);
@@ -124,7 +125,7 @@ class SeekerApplicationTest extends TestCase
                 'contact_email' => $seeker->email,
                 'contact_phone' => '081234567890',
             ])
-            ->assertRedirect(route('seeker.jobs.show', $jobListing))
+            ->assertRedirect(route('app.applications.index'))
             ->assertSessionHas('error', 'Anda sudah melamar pada lowongan ini.');
 
         $this->assertDatabaseCount('applications', 1);
@@ -139,14 +140,14 @@ class SeekerApplicationTest extends TestCase
 
         $this->actingAs($seeker)
             ->get(route('seeker.applications.show', $application))
-            ->assertOk();
+            ->assertRedirect(route('app.applications.index'));
 
         $this->actingAs($otherSeeker)
             ->get(route('seeker.applications.show', $application))
             ->assertForbidden();
     }
 
-    public function test_legacy_javascript_portfolio_is_rendered_as_text_not_a_link(): void
+    public function test_legacy_application_detail_redirects_to_workspace_without_exposing_untrusted_portfolio_url(): void
     {
         [, $jobListing] = $this->createJobListing();
         $seeker = User::factory()->create(['role' => UserRole::Seeker]);
@@ -156,9 +157,15 @@ class SeekerApplicationTest extends TestCase
 
         $this->actingAs($seeker)
             ->get(route('seeker.applications.show', $application))
+            ->assertRedirect(route('app.applications.index'));
+
+        $this->actingAs($seeker)
+            ->get(route('app.applications.index'))
             ->assertOk()
-            ->assertSee('javascript:alert(1)')
-            ->assertDontSee('href="javascript:alert(1)"', false);
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Applications/Index')
+                ->missing('applications.data.0.portfolio_url')
+                ->etc());
     }
 
     public function test_application_phone_must_contain_between_ten_and_thirteen_digits(): void
@@ -267,7 +274,7 @@ class SeekerApplicationTest extends TestCase
                 'contact_phone' => '081234567890',
                 'cv_file' => UploadedFile::fake()->create('resume.pdf', 2048, 'application/pdf'),
             ])
-            ->assertRedirect(route('seeker.applications.index'));
+            ->assertRedirect(route('app.applications.index'));
 
         $application = Application::query()->where('user_id', $seeker->id)->firstOrFail();
         $this->assertSame(500, mb_strlen($application->cover_letter));
