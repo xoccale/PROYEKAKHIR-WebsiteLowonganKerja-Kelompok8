@@ -14,6 +14,7 @@ use App\Models\JobListing;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -55,6 +56,46 @@ class ApiTest extends TestCase
         $this->withToken($token)->postJson('/api/v1/logout')->assertNoContent();
         $this->assertDatabaseCount('personal_access_tokens', 0);
         $this->withToken($token)->getJson('/api/v1/me')->assertUnauthorized();
+    }
+
+    public function test_bearer_token_remains_valid_before_30_day_expiration(): void
+    {
+        config(['sanctum.stateful' => []]);
+        $this->assertSame(30 * 24 * 60, config('sanctum.expiration'));
+
+        $issuedAt = Carbon::now();
+        Carbon::setTestNow($issuedAt);
+
+        try {
+            $user = User::factory()->create(['role' => UserRole::Seeker]);
+            $token = $user->createToken('api-v1')->plainTextToken;
+
+            Carbon::setTestNow($issuedAt->copy()->addDays(29));
+
+            $this->withToken($token)->getJson('/api/v1/me')->assertOk();
+        } finally {
+            Carbon::setTestNow();
+        }
+    }
+
+    public function test_bearer_token_is_rejected_after_30_day_expiration(): void
+    {
+        config(['sanctum.stateful' => []]);
+        $this->assertSame(30 * 24 * 60, config('sanctum.expiration'));
+
+        $issuedAt = Carbon::now();
+        Carbon::setTestNow($issuedAt);
+
+        try {
+            $user = User::factory()->create(['role' => UserRole::Seeker]);
+            $token = $user->createToken('api-v1')->plainTextToken;
+
+            Carbon::setTestNow($issuedAt->copy()->addDays(31));
+
+            $this->withToken($token)->getJson('/api/v1/me')->assertUnauthorized();
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 
     public function test_stateful_api_login_uses_the_web_session_without_returning_a_bearer_token(): void

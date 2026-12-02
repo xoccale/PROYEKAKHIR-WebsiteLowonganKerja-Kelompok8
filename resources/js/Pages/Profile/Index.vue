@@ -37,7 +37,7 @@ function deletePhoto() {
 <template>
     <AppLayout active="profile">
         <header class="mb-6">
-            <p class="font-semibold text-[#3158a6]">Informasi profesional</p>
+            <p class="font-semibold text-brand-blue">Informasi profesional</p>
             <h1 class="mt-1 text-2xl font-extrabold sm:text-3xl">Profil Saya</h1>
             <p class="mt-2 text-slate-600">Perbarui informasi yang akan membantu recruiter mengenal Anda.</p>
         </header>
@@ -117,11 +117,11 @@ function deletePhoto() {
                         <div class="flex items-center gap-4">
                             <img v-if="profile.photo_url" :src="profile.photo_url" alt="Foto profil"
                                  class="h-16 w-16 rounded-full object-cover">
-                            <span v-else class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-xl font-bold text-[#3158a6]">
+                            <span v-else class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary-fixed text-xl font-bold text-primary">
                                 {{ page.props.auth.user.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? '').join('').toUpperCase() }}
                             </span>
                             <button v-if="profile.photo_url" type="button" @click="deletePhoto"
-                                    class="min-h-11 rounded-full border border-slate-200 px-4 font-semibold hover:bg-slate-50">
+                                    class="min-h-11 rounded-xl border border-slate-200 px-4 font-semibold hover:bg-surface-container-low">
                                 Hapus foto
                             </button>
                         </div>
@@ -135,7 +135,7 @@ function deletePhoto() {
                     <div>
                         <p class="font-semibold">CV saat ini</p>
                         <a v-if="profile.has_cv" :href="urls.downloadCv"
-                           class="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-[#3158a6] hover:underline">
+                           class="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-brand-blue hover:underline">
                             <span class="material-symbols-outlined" aria-hidden="true">download</span>
                             Unduh CV tersimpan
                         </a>
@@ -152,7 +152,7 @@ function deletePhoto() {
 
             <div class="flex justify-end">
                 <button type="submit" :disabled="form.processing"
-                        class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#ff7417] px-7 font-extrabold text-[#0d1b2a] hover:bg-orange-500 disabled:opacity-60">
+                        class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-orange px-7 font-extrabold text-brand-ink hover:bg-orange-500 disabled:opacity-60">
                     {{ form.processing ? 'Menyimpan...' : 'Simpan profil' }}
                 </button>
             </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -35,10 +36,21 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+        $userData = $user?->only(['id', 'name', 'email']);
+
+        if ($userData !== null) {
+            $profile = $user->applicantProfile;
+            $userData['photo_url'] = $profile?->photo_path
+                ? Storage::disk((string) config('filesystems.public_disk'))->url($profile->photo_path)
+                : null;
+            $userData['headline'] = $profile?->headline;
+        }
+
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user()?->only(['id', 'name', 'email']),
+                'user' => $userData,
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
