@@ -101,6 +101,7 @@ class RegisteredUserController extends Controller
             } else {
                 $profile = new ApplicantProfile;
                 $profile->user_id = $user->id;
+                $profile->phone = $validated['phone'] ?? null;
                 $profile->save();
             }
 

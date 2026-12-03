@@ -158,7 +158,7 @@ class SeekerWorkspaceController extends Controller
 
         return Inertia::render('Profile/Index', [
             'profile' => [
-                'phone' => $profile?->phone ?? '',
+                'phone' => $profile?->phone ?: $user->phone,
                 'location' => $profile?->location ?? '',
                 'headline' => $profile?->headline ?? '',
                 'bio' => $profile?->bio ?? '',
@@ -167,7 +167,7 @@ class SeekerWorkspaceController extends Controller
                 'experience' => $profile?->experience ?? '',
                 'portfolio_url' => $profile?->portfolio_url ?? '',
                 'photo_url' => $profile?->photo_path
-                    ? Storage::disk($this->fileStorage->publicDiskName())->url($profile->photo_path)
+                    ? $this->fileStorage->publicUrl($profile->photo_path)
                     : null,
                 'has_cv' => filled($profile?->cv_path),
             ],

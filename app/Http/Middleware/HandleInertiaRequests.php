@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
+use App\Services\FileStorageService;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -41,9 +41,9 @@ class HandleInertiaRequests extends Middleware
 
         if ($userData !== null) {
             $profile = $user->applicantProfile;
-            $userData['photo_url'] = $profile?->photo_path
-                ? Storage::disk((string) config('filesystems.public_disk'))->url($profile->photo_path)
-                : null;
+            $fileStorage = app(FileStorageService::class);
+            $userData['phone'] = $profile?->phone ?: $user->phone;
+            $userData['photo_url'] = $fileStorage->publicUrl($profile?->photo_path);
             $userData['headline'] = $profile?->headline;
         }
 

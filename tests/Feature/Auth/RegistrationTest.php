@@ -31,6 +31,11 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('app.dashboard', absolute: false));
+
+        $this->assertDatabaseHas('applicant_profiles', [
+            'user_id' => auth()->id(),
+            'phone' => '081234567890',
+        ]);
     }
 
     public function test_recruiter_registration_redirects_to_the_recruiter_dashboard(): void

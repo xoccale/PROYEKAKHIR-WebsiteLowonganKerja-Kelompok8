@@ -85,6 +85,31 @@ class FileStorageService
         return (string) config('filesystems.public_disk');
     }
 
+    public function publicUrl(?string $path): ?string
+    {
+        if (! filled($path)) {
+            return null;
+        }
+
+        $diskName = $this->publicDiskName();
+        $diskConfig = (array) config('filesystems.disks.'.$diskName, []);
+
+        if (($diskConfig['driver'] ?? null) === 's3') {
+            $baseUrl = trim((string) ($diskConfig['url'] ?? env('AWS_PUBLIC_URL', '')), '/');
+            if ($baseUrl !== '') {
+                return $baseUrl.'/'.ltrim((string) $path, '/');
+            }
+
+            $endpoint = rtrim((string) ($diskConfig['endpoint'] ?? ''), '/');
+            $bucket = (string) ($diskConfig['bucket'] ?? '');
+            if ($endpoint !== '' && $bucket !== '') {
+                return $endpoint.'/'.$bucket.'/'.ltrim((string) $path, '/');
+            }
+        }
+
+        return Storage::disk($diskName)->url((string) $path);
+    }
+
     public function existsOnDisk(string $disk, string $path): bool
     {
         return Storage::disk($disk)->exists($path);

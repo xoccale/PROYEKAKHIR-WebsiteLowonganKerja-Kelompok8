@@ -50,9 +50,12 @@ class SeekerProfileController extends Controller
         $cvPath = $oldCvPath;
         $newPhotoPath = null;
         $newCvPath = null;
+        $phone = filled($validated['phone'] ?? null)
+            ? $validated['phone']
+            : $user->phone;
 
         $profileData = [
-            'phone' => $validated['phone'] ?? null,
+            'phone' => $phone,
             'location' => $validated['location'] ?? null,
             'headline' => $validated['headline'] ?? null,
             'bio' => $validated['bio'] ?? null,
@@ -88,10 +91,10 @@ class SeekerProfileController extends Controller
                 'cv_path' => $cvPath,
             ]));
 
-            DB::transaction(function () use ($profile, $user, $validated): void {
+            DB::transaction(function () use ($profile, $user, $validated, $phone): void {
                 $user->update([
                     'name' => $validated['name'],
-                    'phone' => $validated['phone'] ?? null,
+                    'phone' => $phone,
                 ]);
                 $profile->setAttribute('user_id', $user->getKey());
                 $profile->save();
