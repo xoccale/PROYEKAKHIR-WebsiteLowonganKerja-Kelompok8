@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 import AppLayout from '../Components/AppLayout.vue';
 
@@ -13,6 +14,7 @@ const form = useForm({
     status: props.filters.status,
     sort: props.filters.sort,
 });
+const selectedApplication = ref(null);
 
 const statusOptions = [
     { value: '', label: 'Semua status' },
@@ -53,6 +55,13 @@ function formatDate(value) {
     return value
         ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' }).format(new Date(value))
         : 'Menunggu';
+}
+function openDetail(application) {
+    selectedApplication.value = application;
+}
+
+function closeDetail() {
+    selectedApplication.value = null;
 }
 </script>
 
@@ -110,9 +119,16 @@ function formatDate(value) {
                         <span v-else class="text-lg font-extrabold text-brand-ink">{{ application.job.title }}</span>
                         <p class="mt-1 text-sm text-slate-500">{{ application.job.company }}</p>
                     </div>
-                    <span class="rounded-full bg-primary-fixed px-3 py-1 text-xs font-bold text-primary">
-                        {{ application.status_label }}
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="rounded-full bg-primary-fixed px-3 py-1 text-xs font-bold text-primary">
+                            {{ application.status_label }}
+                        </span>
+                        <button type="button" @click="openDetail(application)"
+                                class="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-sm font-bold text-brand-blue hover:bg-blue-50">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                            Detail
+                        </button>
+                    </div>
                 </div>
 
                 <ol class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -154,5 +170,77 @@ function formatDate(value) {
                 Cari pekerjaan
             </a>
         </section>
+
+        <div v-if="selectedApplication"
+             class="fixed inset-0 z-50 flex items-end justify-center bg-brand-ink/50 p-0 sm:items-center sm:p-4"
+             role="dialog" aria-modal="true" aria-labelledby="application-detail-title"
+             @click.self="closeDetail">
+            <section class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-7">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-brand-blue">{{ selectedApplication.job.company }}</p>
+                        <h2 id="application-detail-title" class="mt-1 text-xl font-extrabold text-brand-ink">
+                            Detail lamaran
+                        </h2>
+                        <p class="mt-1 text-sm text-slate-500">{{ selectedApplication.job.title }}</p>
+                    </div>
+                    <button type="button" @click="closeDetail"
+                            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100"
+                            aria-label="Tutup detail lamaran">
+                        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                </div>
+
+                <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Email kontak</dt>
+                        <dd class="mt-1 break-all font-semibold text-brand-ink">{{ selectedApplication.contact_email }}</dd>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-4">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Nomor telepon</dt>
+                        <dd class="mt-1 font-semibold text-brand-ink">{{ selectedApplication.contact_phone }}</dd>
+                    </div>
+                </dl>
+
+                <section class="mt-4 rounded-xl bg-slate-50 p-4">
+                    <h3 class="text-sm font-bold text-brand-ink">Pesan pengantar</h3>
+                    <p class="mt-2 whitespace-pre-line text-sm leading-6 text-slate-700">
+                        {{ selectedApplication.cover_letter || 'Tidak diisi.' }}
+                    </p>
+                </section>
+
+                <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl border border-slate-200 p-4">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">URL portofolio</dt>
+                        <dd class="mt-2">
+                            <a v-if="selectedApplication.portfolio_url"
+                               :href="selectedApplication.portfolio_url" target="_blank" rel="noopener noreferrer"
+                               class="break-all text-sm font-bold text-brand-blue hover:underline">
+                                {{ selectedApplication.portfolio_url }}
+                            </a>
+                            <span v-else class="text-sm text-slate-500">Tidak diisi.</span>
+                        </dd>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 p-4">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Dokumen</dt>
+                        <dd class="mt-2 space-y-1 text-sm">
+                            <p :class="selectedApplication.has_cv ? 'text-emerald-700' : 'text-slate-500'">
+                                {{ selectedApplication.has_cv ? 'CV terlampir' : 'CV tidak tersedia' }}
+                            </p>
+                            <p :class="selectedApplication.has_document ? 'text-emerald-700' : 'text-slate-500'">
+                                {{ selectedApplication.has_document ? 'Dokumen pendukung terlampir' : 'Tidak ada dokumen pendukung' }}
+                            </p>
+                        </dd>
+                    </div>
+                </dl>
+
+                <div class="mt-6 flex justify-end">
+                    <button type="button" @click="closeDetail"
+                            class="inline-flex min-h-11 items-center rounded-xl bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500">
+                        Tutup
+                    </button>
+                </div>
+            </section>
+        </div>
     </AppLayout>
 </template>

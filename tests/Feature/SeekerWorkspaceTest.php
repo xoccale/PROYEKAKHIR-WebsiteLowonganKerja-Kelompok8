@@ -128,6 +128,11 @@ class SeekerWorkspaceTest extends TestCase
         Application::factory()->for($matchingJob)->for($seeker)->create([
             'status' => ApplicationStatus::Reviewed,
             'cv_path' => 'private/secret-resume.pdf',
+            'document_path' => 'private/portfolio.pdf',
+            'cover_letter' => 'Saya tertarik dengan posisi ini.',
+            'contact_email' => 'pelamar@example.test',
+            'contact_phone' => '081234567890',
+            'portfolio_url' => 'https://portfolio.example.test',
         ]);
         Application::factory()->for($otherJob)->for($otherSeeker)->create([
             'status' => ApplicationStatus::Reviewed,
@@ -140,6 +145,12 @@ class SeekerWorkspaceTest extends TestCase
                 ->component('Applications/Index')
                 ->where('applications.total', 1)
                 ->where('applications.data.0.job.title', 'Backend Engineer')
+                ->where('applications.data.0.cover_letter', 'Saya tertarik dengan posisi ini.')
+                ->where('applications.data.0.contact_email', 'pelamar@example.test')
+                ->where('applications.data.0.contact_phone', '081234567890')
+                ->where('applications.data.0.portfolio_url', 'https://portfolio.example.test')
+                ->where('applications.data.0.has_cv', true)
+                ->where('applications.data.0.has_document', true)
                 ->missing('applications.data.0.cv_path')
                 ->etc());
     }

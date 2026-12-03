@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\JobListing;
 use App\Services\FileStorageService;
+use App\Support\UrlSafety;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -188,6 +189,14 @@ class SeekerWorkspaceController extends Controller
             'status' => $application->status->value,
             'status_label' => $application->status->label(),
             'created_at' => $application->created_at->toIso8601String(),
+            'cover_letter' => $application->cover_letter ?: '',
+            'contact_email' => $application->contact_email,
+            'contact_phone' => $application->contact_phone,
+            ...(UrlSafety::isHttpUrl($application->portfolio_url)
+                ? ['portfolio_url' => $application->portfolio_url]
+                : []),
+            'has_cv' => filled($application->cv_path),
+            'has_document' => filled($application->document_path),
             'job' => [
                 'title' => $application->jobListing->title,
                 'slug' => $application->jobListing->slug,
