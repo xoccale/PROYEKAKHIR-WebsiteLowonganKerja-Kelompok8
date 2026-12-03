@@ -1,15 +1,29 @@
 @extends('layouts.app')
 
 @section('content')
+    <div x-data="{ mobileNavOpen: false }" class="min-h-screen bg-slate-50">
+        <div
+            x-show="mobileNavOpen"
+            x-cloak
+            @click="mobileNavOpen = false"
+            class="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
+        ></div>
+
     {{-- Sidebar --}}
-    <aside class="fixed bottom-0 left-0 top-0 w-64 bg-brand-blue text-white z-20 flex flex-col justify-between p-6 shadow-lg">
+    <aside
+        :class="mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+        class="fixed bottom-0 left-0 top-0 z-50 flex w-64 flex-col justify-between bg-brand-blue p-6 text-white shadow-lg transition-transform duration-200"
+    >
         <div class="flex flex-col gap-8">
             {{-- Logo --}}
-            <div class="flex items-center gap-2">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
                     <x-application-logo class="h-9 w-auto rounded-lg bg-white p-1" />
                     <span class="text-xl font-bold tracking-tight text-white">PloyeeHub</span>
-                </a>
+                </div>
+                <button type="button" @click="mobileNavOpen = false" aria-label="Tutup menu" class="rounded-lg p-1.5 text-blue-100 hover:bg-white/10 lg:hidden">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
             </div>
 
             {{-- Nav --}}
@@ -55,11 +69,14 @@
     </aside>
 
     {{-- Main Content --}}
-    <div class="pl-64 flex flex-col min-h-screen">
+    <div class="flex min-h-screen flex-col lg:pl-64">
         {{-- Top bar --}}
-        <header class="sticky top-0 z-10 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-8 flex items-center justify-between gap-4">
-            <div class="flex-1 max-w-lg">
-                <form action="{{ route('jobs.index') }}" method="GET" class="relative">
+        <header class="sticky top-0 z-10 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-8">
+            <div class="flex min-w-0 flex-1 max-w-lg items-center gap-3">
+                <button type="button" @click="mobileNavOpen = true" aria-label="Buka menu" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+                    <span class="material-symbols-outlined text-[22px]">menu</span>
+                </button>
+                <form action="{{ route('jobs.index') }}" method="GET" class="relative flex-1">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
                     <input type="text" name="q" value="{{ request('q') }}"
                            placeholder="Cari lowongan, posisi, atau perusahaan..."
@@ -94,7 +111,7 @@
         </header>
 
         {{-- Page Content --}}
-        <main class="flex-1 bg-slate-50 p-8">
+        <main class="flex-1 bg-slate-50 p-4 sm:p-8">
             @if(session('success'))
                 <div class="mb-6 flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-xl text-green-800 text-sm font-medium">
                     <span class="material-symbols-outlined text-[20px] text-green-600">check_circle</span>
@@ -110,5 +127,6 @@
 
             @yield('seeker-content')
         </main>
+    </div>
     </div>
 @endsection

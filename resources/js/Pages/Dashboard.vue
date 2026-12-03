@@ -54,8 +54,8 @@ function statusClass(status) {
             </article>
         </section>
 
-        <section class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">
-            <div class="space-y-6">
+        <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">
+            <div class="min-w-0 space-y-6">
                 <article class="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -67,9 +67,12 @@ function statusClass(status) {
                     <div v-if="recentApplications.length" class="mt-4 divide-y divide-slate-100">
                         <div v-for="application in recentApplications" :key="application.id"
                              class="flex flex-wrap items-center justify-between gap-3 py-4">
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <p class="truncate font-bold text-brand-ink">{{ application.job.title }}</p>
                                 <p class="mt-1 text-sm text-slate-500">{{ application.job.company }}</p>
+                                <p v-if="application.recruiter_note" class="mt-1.5 line-clamp-2 text-xs text-brand-blue">
+                                    Catatan: {{ application.recruiter_note }}
+                                </p>
                             </div>
                             <span :class="statusClass(application.status)"
                                   class="rounded-full px-3 py-1 text-xs font-bold">{{ application.status_label }}</span>
@@ -100,7 +103,7 @@ function statusClass(status) {
                 </article>
             </div>
 
-            <aside class="space-y-6">
+            <aside class="min-w-0 space-y-6">
                 <article class="rounded-2xl bg-white p-5 shadow-sm">
                     <div class="flex items-center justify-between gap-3">
                         <div>

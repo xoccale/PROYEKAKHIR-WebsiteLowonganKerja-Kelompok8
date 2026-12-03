@@ -188,6 +188,8 @@ class SeekerWorkspaceController extends Controller
             'id' => $application->id,
             'status' => $application->status->value,
             'status_label' => $application->status->label(),
+            'recruiter_note' => $application->recruiter_note,
+            'interview_at' => $application->interview_at?->toIso8601String(),
             'created_at' => $application->created_at->toIso8601String(),
             'cover_letter' => $application->cover_letter ?: '',
             'contact_email' => $application->contact_email,
@@ -241,9 +243,7 @@ class SeekerWorkspaceController extends Controller
             'company' => [
                 'name' => $job->company->name,
                 'slug' => $job->company->slug,
-                'logo_url' => $job->company->logo_path
-                    ? Storage::disk($this->fileStorage->publicDiskName())->url($job->company->logo_path)
-                    : null,
+                'logo_url' => $this->fileStorage->publicUrl($job->company->logo_path),
             ],
             'is_open' => $this->isPubliclyOpen($job),
         ];

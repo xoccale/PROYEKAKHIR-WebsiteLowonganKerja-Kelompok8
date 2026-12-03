@@ -1,9 +1,9 @@
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <nav class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Navigasi utama">
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5" aria-label="PloyeeHub, beranda">
+        <div class="flex shrink-0 items-center gap-2.5">
             <x-application-logo class="h-9 w-9 rounded-lg border border-slate-200 bg-white p-1 object-contain" />
             <span class="text-xl font-bold tracking-tight text-brand-blue">PloyeeHub</span>
-        </a>
+        </div>
 
         @unless (auth()->user()?->isSeeker())
             <div class="hidden items-center gap-1 lg:flex">

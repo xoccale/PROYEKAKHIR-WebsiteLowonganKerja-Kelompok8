@@ -33,10 +33,10 @@ const navigation = [
     <div class="min-h-screen bg-brand-cream pb-20 font-sans text-brand-ink lg:pb-0">
         <aside class="fixed bottom-0 left-0 top-0 z-20 hidden w-64 flex-col justify-between overflow-y-auto bg-primary-container py-6 text-white lg:flex">
             <div class="px-5">
-                <a href="/" class="mb-7 flex items-center gap-2.5">
-                    <img :src="'/images/ployeehub-logo.svg'" alt="" class="h-9 w-9 rounded-lg bg-white p-1 object-contain">
+                <div class="mb-7 flex items-center gap-2.5">
+                    <img :src="'/images/logo.jpg'" alt="PloyeeHub" class="h-9 w-auto rounded-lg bg-white p-1 object-contain">
                     <span class="text-xl font-bold tracking-tight">PloyeeHub</span>
-                </a>
+                </div>
 
                 <nav class="space-y-1" aria-label="Navigasi ruang kerja">
                     <p class="mb-3 px-3 text-xs font-bold uppercase tracking-wider text-blue-200">Ruang Kerja</p>
@@ -70,10 +70,10 @@ const navigation = [
         <div class="flex min-h-screen flex-col lg:pl-64">
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200/70 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
                 <div class="flex min-w-0 flex-1 items-center gap-3">
-                    <a href="/" class="flex shrink-0 items-center gap-2 font-extrabold text-brand-ink lg:hidden">
-                        <img :src="'/images/ployeehub-logo.svg'" alt="" class="h-8 w-8 object-contain">
+                    <div class="flex shrink-0 items-center gap-2 font-extrabold text-brand-ink lg:hidden">
+                        <img :src="'/images/logo.jpg'" alt="PloyeeHub" class="h-8 w-auto rounded-lg bg-white p-0.5 object-contain">
                         <span class="hidden sm:inline">PloyeeHub</span>
-                    </a>
+                    </div>
                     <form action="/lowongan" method="get" class="hidden max-w-sm flex-1 sm:block">
                         <div class="flex h-10 items-center gap-2 rounded-xl bg-slate-100 px-3 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-support">
                             <span class="material-symbols-outlined shrink-0 text-[20px] text-brand-slate" aria-hidden="true">search</span>
@@ -85,7 +85,7 @@ const navigation = [
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-                    <div class="flex min-w-0 items-center gap-2 rounded-full bg-slate-100 py-1.5 pl-1.5 pr-3">
+                    <div class="flex min-w-0 items-center gap-2 rounded-full bg-slate-100 p-1.5 sm:pr-3">
                         <img v-if="user.photo_url" :src="user.photo_url" :alt="`Foto profil ${user.name}`"
                              class="h-9 w-9 shrink-0 rounded-full object-cover">
                         <span v-else class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white">
@@ -106,6 +106,17 @@ const navigation = [
                     </form>
                 </div>
             </header>
+
+            <div class="border-b border-slate-200/70 bg-white px-4 py-2.5 sm:hidden">
+                <form action="/lowongan" method="get">
+                    <div class="flex h-10 items-center gap-2 rounded-xl bg-slate-100 px-3 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-support">
+                        <span class="material-symbols-outlined shrink-0 text-[20px] text-brand-slate" aria-hidden="true">search</span>
+                        <label class="sr-only" for="workspace-search-mobile">Cari pekerjaan</label>
+                        <input id="workspace-search-mobile" name="q" type="search" placeholder="Cari pekerjaan..."
+                               class="h-full w-full border-0 bg-transparent p-0 text-sm text-brand-ink placeholder:text-brand-slate focus:outline-none focus:ring-0">
+                    </div>
+                </form>
+            </div>
 
             <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
                 <div class="mx-auto max-w-7xl space-y-6">

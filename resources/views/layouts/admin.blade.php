@@ -25,10 +25,10 @@
         >
             <div class="px-5">
                 <div class="mb-7 flex items-center justify-between">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2.5">
                         <x-application-logo class="h-9 w-auto rounded-lg bg-white p-1" />
                         <span class="text-xl font-bold tracking-tight text-white">PloyeeHub</span>
-                    </a>
+                    </div>
                     <button
                         type="button"
                         @click="mobileNavOpen = false"

@@ -126,11 +126,14 @@ class SeekerWorkspaceTest extends TestCase
         $otherSeeker = User::factory()->create();
         $matchingJob = $this->jobListing(['title' => 'Backend Engineer']);
         $otherJob = $this->jobListing(['title' => 'Product Designer']);
+        $interviewAt = now()->addDays(2)->startOfMinute();
         Application::factory()->for($matchingJob)->for($seeker)->create([
             'status' => ApplicationStatus::Reviewed,
             'cv_path' => 'private/secret-resume.pdf',
             'document_path' => 'private/portfolio.pdf',
             'cover_letter' => 'Saya tertarik dengan posisi ini.',
+            'recruiter_note' => 'Silakan hadir wawancara via Google Meet.',
+            'interview_at' => $interviewAt,
             'contact_email' => 'pelamar@example.test',
             'contact_phone' => '081234567890',
             'portfolio_url' => 'https://portfolio.example.test',
@@ -147,6 +150,8 @@ class SeekerWorkspaceTest extends TestCase
                 ->where('applications.total', 1)
                 ->where('applications.data.0.job.title', 'Backend Engineer')
                 ->where('applications.data.0.cover_letter', 'Saya tertarik dengan posisi ini.')
+                ->where('applications.data.0.recruiter_note', 'Silakan hadir wawancara via Google Meet.')
+                ->where('applications.data.0.interview_at', $interviewAt->toIso8601String())
                 ->where('applications.data.0.contact_email', 'pelamar@example.test')
                 ->where('applications.data.0.contact_phone', '081234567890')
                 ->where('applications.data.0.portfolio_url', 'https://portfolio.example.test')

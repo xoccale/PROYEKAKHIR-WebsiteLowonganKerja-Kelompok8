@@ -142,7 +142,7 @@ function showDocument(label, url, previewable, isImage) {
                     </div>
                 </div>
 
-                <ol class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+                <ol class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
                     <li v-for="step in steps" :key="step.key" class="relative">
                         <div class="flex items-center gap-2">
                             <span :class="stepData(application, step).done ? 'bg-primary-container text-white' : 'bg-slate-100 text-slate-400'"
@@ -156,6 +156,17 @@ function showDocument(label, url, previewable, isImage) {
                         <p class="ml-10 mt-1 text-xs text-slate-500">{{ formatDate(stepData(application, step).created_at) }}</p>
                     </li>
                 </ol>
+
+                <div v-if="application.interview_at || application.recruiter_note" class="mt-5 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+                    <p v-if="application.interview_at" class="flex items-center gap-2 text-xs font-bold text-brand-blue">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
+                        <span>Jadwal Wawancara: {{ formatDate(application.interview_at) }}</span>
+                    </p>
+                    <div v-if="application.recruiter_note" class="text-sm text-brand-ink">
+                        <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Catatan Recruiter</p>
+                        <p class="mt-1 whitespace-pre-line leading-6">{{ application.recruiter_note }}</p>
+                    </div>
+                </div>
             </article>
 
             <nav aria-label="Halaman lamaran" class="flex items-center justify-between gap-3">
@@ -212,6 +223,17 @@ function showDocument(label, url, previewable, isImage) {
                         <dd class="mt-1 font-semibold text-brand-ink">{{ selectedApplication.contact_phone }}</dd>
                     </div>
                 </dl>
+
+                <section v-if="selectedApplication.interview_at || selectedApplication.recruiter_note" class="mt-4 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+                    <p v-if="selectedApplication.interview_at" class="flex items-center gap-2 text-sm font-bold text-brand-blue">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+                        <span>Jadwal Wawancara: {{ formatDate(selectedApplication.interview_at) }}</span>
+                    </p>
+                    <div v-if="selectedApplication.recruiter_note">
+                        <h3 class="text-sm font-bold text-brand-ink">Catatan Recruiter</h3>
+                        <p class="mt-1 whitespace-pre-line text-sm leading-6 text-slate-700">{{ selectedApplication.recruiter_note }}</p>
+                    </div>
+                </section>
 
                 <section class="mt-4 rounded-xl bg-slate-50 p-4">
                     <h3 class="text-sm font-bold text-brand-ink">Pesan pengantar</h3>
