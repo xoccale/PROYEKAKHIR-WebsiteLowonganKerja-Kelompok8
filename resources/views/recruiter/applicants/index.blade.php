@@ -242,7 +242,8 @@
                                 type="text"
                                 name="recruiter_note"
                                 value="{{ $application->recruiter_note }}"
-                                placeholder="Catatan recruiter (mis. link Google Meet / hasil review)..."
+                                required
+                                placeholder="Catatan recruiter wajib diisi (mis. link Google Meet / hasil review)..."
                                 aria-label="Catatan recruiter {{ $application->user->name }}"
                                 class="h-10 flex-1 rounded-xl border-slate-200 bg-surface-container-low px-3 text-xs text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                             >

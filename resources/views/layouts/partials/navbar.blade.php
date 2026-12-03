@@ -5,12 +5,14 @@
             <span class="text-xl font-bold tracking-tight text-brand-blue">PloyeeHub</span>
         </a>
 
-        <div class="hidden items-center gap-1 lg:flex">
-            <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Beranda</a>
-            <a href="{{ route('jobs.index') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Cari Pekerjaan</a>
-            <a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Perusahaan</a>
-            <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Tentang Kami</a>
-        </div>
+        @unless (auth()->user()?->isSeeker())
+            <div class="hidden items-center gap-1 lg:flex">
+                <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Beranda</a>
+                <a href="{{ route('jobs.index') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Cari Pekerjaan</a>
+                <a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Perusahaan</a>
+                <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-brand-blue hover:bg-blue-50">Tentang Kami</a>
+            </div>
+        @endunless
 
         <div class="flex items-center gap-2 sm:gap-4">
             <details class="relative lg:hidden">
@@ -19,10 +21,12 @@
                     <span class="sr-only">Menu</span>
                 </summary>
                 <div class="absolute right-0 top-full z-40 mt-2 grid min-w-52 gap-1 rounded-xl border border-slate-100 bg-white p-2 shadow-lg">
-                    <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Beranda</a>
-                    <a href="{{ route('jobs.index') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Cari Pekerjaan</a>
-                    <a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Perusahaan</a>
-                    <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Tentang Kami</a>
+                    @unless (auth()->user()?->isSeeker())
+                        <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Beranda</a>
+                        <a href="{{ route('jobs.index') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Cari Pekerjaan</a>
+                        <a href="{{ route('companies.index') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Perusahaan</a>
+                        <a href="{{ route('about') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Tentang Kami</a>
+                    @endunless
                     @auth
                         @if (auth()->user()->isRecruiter())
                             <a href="{{ route('recruiter.dashboard') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Dashboard Recruiter</a>
@@ -30,7 +34,7 @@
                         @elseif (auth()->user()->isAdmin())
                             <a href="{{ route('admin.dashboard') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Dashboard Admin</a>
                         @else
-                            <a href="{{ route('app.dashboard') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Workspace Pencari Kerja</a>
+                            <a href="{{ route('app.dashboard') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Kembali ke Halaman Utama</a>
                         @endif
                     @else
                         <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50">Masuk</a>
@@ -46,7 +50,7 @@
                 @elseif (auth()->user()->isAdmin())
                     <a href="{{ route('admin.dashboard') }}" class="hidden min-h-11 items-center rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50 lg:inline-flex">Dashboard Admin</a>
                 @else
-                    <a href="{{ route('app.dashboard') }}" class="hidden min-h-11 items-center rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50 lg:inline-flex">Workspace Pencari Kerja</a>
+                    <a href="{{ route('app.dashboard') }}" class="hidden min-h-11 items-center rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50 lg:inline-flex">Kembali ke Halaman Utama</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

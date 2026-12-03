@@ -24,7 +24,7 @@ class UpdateApplicationStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::enum(ApplicationStatus::class)],
-            'recruiter_note' => ['nullable', 'string', 'max:2000'],
+            'recruiter_note' => ['required', 'string', 'max:2000'],
             'interview_at' => ['required', 'date', 'after_or_equal:now'],
         ];
     }
@@ -36,6 +36,7 @@ class UpdateApplicationStatusRequest extends FormRequest
     {
         return [
             'status.required' => 'Status lamaran wajib dipilih.',
+            'recruiter_note.required' => 'Catatan recruiter wajib diisi.',
             'recruiter_note.max' => 'Catatan recruiter maksimal 2000 karakter.',
             'interview_at.required' => 'Jadwal wawancara wajib diisi.',
             'interview_at.date' => 'Format jadwal wawancara tidak valid.',

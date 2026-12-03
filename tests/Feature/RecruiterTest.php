@@ -415,13 +415,13 @@ class RecruiterTest extends TestCase
             ->assertSee('S1 Teknik Informatika')
             ->assertSee('min="'.$minInterviewAt.'"', false);
 
-        // Update status + recruiter note + interview schedule (interview_at is required)
+        // Update status + recruiter note + interview schedule (interview_at & recruiter_note are required)
         $this->actingAs($recruiter)
             ->from(route('recruiter.applicants.show', $application))
             ->patch(route('recruiter.applicants.update', $application), [
                 'status' => ApplicationStatus::Interview->value,
             ])
-            ->assertSessionHasErrors('interview_at');
+            ->assertSessionHasErrors(['interview_at', 'recruiter_note']);
 
         $this->actingAs($recruiter)
             ->from(route('recruiter.applicants.show', $application))

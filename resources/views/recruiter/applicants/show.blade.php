@@ -179,11 +179,12 @@
                     </div>
 
                     <div>
-                        <label for="recruiter_note" class="mb-1.5 block text-xs font-bold text-brand-ink">Catatan Recruiter</label>
+                        <label for="recruiter_note" class="mb-1.5 block text-xs font-bold text-brand-ink">Catatan Recruiter <span class="text-rose-500">*</span></label>
                         <textarea
                             id="recruiter_note"
                             name="recruiter_note"
                             rows="4"
+                            required
                             placeholder="cth. Wawancara user via Google Meet pada Kamis pukul 14:00 WIB. Siapkan portofolio."
                             class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                         >{{ old('recruiter_note', $application->recruiter_note) }}</textarea>
