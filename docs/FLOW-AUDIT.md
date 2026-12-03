@@ -21,12 +21,18 @@
 
 Selama pengembangan, beberapa assertion statis awal juga memerlukan koreksi agar tidak menganggap `$request->route('token')` sebagai route bernama atau menganggap handler Alpine/JavaScript eksternal tidak ada. Ini adalah koreksi cakupan tes, bukan cacat aplikasi.
 
+### Tindak lanjut — Error route API pada deployment Vercel
+
+Setelah audit, penggunaan filter pada halaman Cari Pekerjaan melaporkan `The route v1/lowongan/... could not be found`. Frontend membentuk URL API dari named route `v1.jobs.*`; route backend memang terdaftar pada `/api/v1/...` melalui prefix API Laravel. Jadi URL frontend dan deklarasi route cocok secara lokal. Akar masalah ada pada entrypoint serverless Vercel: `api/index.php` menjadi `/api/index.php`, sehingga Symfony menganggap `/api` sebagai base path dan memberikan path `/v1/...` kepada Laravel, yang tidak cocok dengan route terdaftar.
+
+`api/index.php` kini menormalkan `SCRIPT_NAME` dan `PHP_SELF` ke `/index.php` sebelum memuat front controller Laravel. Tes regresi menggunakan variabel `SCRIPT_FILENAME` Vercel dan memastikan path tetap `/api/v1/...` serta cocok dengan route `v1.jobs.apply`. Tes regresi terarah: **1 passed, 4 assertions**; suite PHP penuh setelah perbaikan: **112 passed, 1,300 assertions**. Perbaikan ini tidak mengubah URL, deklarasi route, UI, atau skema database. Perilaku deployment langsung tetap **belum diverifikasi di CI/Vercel**.
+
 ### Output verifikasi final
 
 | Perintah | Output |
 |---|---|
 | `php artisan config:clear` | `INFO Configuration cache cleared successfully.` |
-| `php artisan test` | **111 passed, 1,296 assertions**. Dijalankan tanpa variabel `APP_KEY`; key hanya dibuat sementara oleh test harness. |
+| `php artisan test` | **112 passed, 1,300 assertions**. Dijalankan tanpa variabel `APP_KEY`; key hanya dibuat sementara oleh test harness. |
 | `LARAVEL_BYPASS_ENV_CHECK=1 npm test` | **2 test files passed, 3 tests passed** (Vitest 5.1.2). |
 | `npm run build` | **Berhasil** — Vite 8.3.8, 597 modules transformed. |
 | `vendor/bin/pint --test tests/TestCase.php tests/Feature/Flows` | **Passed**. |
@@ -37,7 +43,7 @@ Verifikasi yang sama diulang dengan `CI=true`:
 | Perintah | Output |
 |---|---|
 | `php artisan config:clear` | Berhasil. |
-| `CI=true php artisan test` | **111 passed, 1,296 assertions**. |
+| `CI=true php artisan test` | **112 passed, 1,300 assertions**. |
 | `CI=true LARAVEL_BYPASS_ENV_CHECK=1 npm test` | **2 test files passed, 3 tests passed**. |
 | `CI=true npm run build` | **Berhasil** — Vite 8.3.8, 597 modules transformed. |
 
@@ -46,7 +52,8 @@ Perintah `git ls-files config/inertia.php` mengonfirmasi file konfigurasi Inerti
 ### Commit
 
 - Basis worktree: `e5820b8` (`origin/main`).
-- Perubahan Tahap 1 dicatat pada commit branch `fix/alur-1-route-publik`; lihat hash commit pada laporan akhir.
+- Audit Tahap 1: `22b6667 fix(alur): audit route dan alur publik otomatis`.
+- Perbaikan prefix API Vercel dicatat terpisah pada branch `fix/alur-1-route-publik` dengan pesan `fix(alur): perbaiki prefix API Vercel`.
 
 ### Keputusan diperlukan
 
