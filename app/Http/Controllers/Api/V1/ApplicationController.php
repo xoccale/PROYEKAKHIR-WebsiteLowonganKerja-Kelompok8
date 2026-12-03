@@ -14,6 +14,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class ApplicationController extends Controller
@@ -72,6 +73,7 @@ class ApplicationController extends Controller
 
                 $application->statusHistories()->create([
                     'status' => ApplicationStatus::Pending,
+                    'changed_by' => $request->user()->id,
                 ]);
 
                 return $application;
@@ -85,13 +87,28 @@ class ApplicationController extends Controller
                 return response()->json(['message' => 'Anda sudah melamar pada lowongan ini.'], 409);
             }
 
-            throw $exception;
+            Log::error('Database lamaran gagal disimpan.', [
+                'user_id' => $user->id,
+                'job_listing_id' => $listing->id,
+                'exception' => $exception,
+            ]);
+
+            return response()->json([
+                'message' => 'Lamaran gagal disimpan karena gangguan server. Silakan coba kembali.',
+            ], 422);
         } catch (Throwable $exception) {
             foreach ($storedPaths as $path) {
                 $fileStorage->deletePrivate($path);
             }
+            Log::error('Gagal menyimpan lamaran.', [
+                'user_id' => $user->id,
+                'job_listing_id' => $listing->id,
+                'exception' => $exception,
+            ]);
 
-            throw $exception;
+            return response()->json([
+                'message' => 'Berkas lamaran tidak dapat disimpan. Coba unggah ulang berkas dan kirim lamaran kembali.',
+            ], 422);
         }
 
         $application->load(['jobListing.company', 'jobListing.category', 'statusHistories']);

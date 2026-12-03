@@ -7,6 +7,7 @@ use App\Services\FileStorageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -88,13 +89,24 @@ class SeekerProfileController extends Controller
             ]));
 
             DB::transaction(function () use ($profile, $user, $validated): void {
-                $user->update(['name' => $validated['name']]);
+                $user->update([
+                    'name' => $validated['name'],
+                    'phone' => $validated['phone'] ?? null,
+                ]);
+                $profile->setAttribute('user_id', $user->getKey());
                 $profile->save();
             });
         } catch (Throwable $exception) {
             $fileStorage->deletePublic($newPhotoPath);
             $fileStorage->deletePrivate($newCvPath);
-            throw $exception;
+            Log::error('Gagal menyimpan profil pencari kerja.', [
+                'user_id' => $user->id,
+                'exception' => $exception,
+            ]);
+
+            return redirect()
+                ->route('app.profile')
+                ->with('error', 'Profil gagal disimpan. Periksa berkas dan coba kembali.');
         }
 
         if ($oldPhotoPath !== $photoPath) {

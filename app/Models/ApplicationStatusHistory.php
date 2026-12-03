@@ -17,6 +17,7 @@ class ApplicationStatusHistory extends Model
 
     protected $fillable = [
         'status',
+        'changed_by',
     ];
 
     protected function casts(): array
