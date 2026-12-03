@@ -99,7 +99,7 @@ class SeekerWorkspaceTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->where('auth.user.headline', 'Product Designer')
-                ->where('auth.user.photo_url', Storage::disk('public')->url($profile->photo_path))
+                ->where('auth.user.photo_url', route('public.images.show', ['path' => $profile->photo_path], absolute: false))
                 ->missing('auth.user.photo_path')
                 ->missing('auth.user.cv_path')
                 ->etc());

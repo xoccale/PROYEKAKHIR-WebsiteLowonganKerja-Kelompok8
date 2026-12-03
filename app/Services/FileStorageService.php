@@ -91,23 +91,43 @@ class FileStorageService
             return null;
         }
 
-        $diskName = $this->publicDiskName();
-        $diskConfig = (array) config('filesystems.disks.'.$diskName, []);
+        return route('public.images.show', ['path' => $path], absolute: false);
+    }
 
-        if (($diskConfig['driver'] ?? null) === 's3') {
-            $baseUrl = trim((string) ($diskConfig['url'] ?? env('AWS_PUBLIC_URL', '')), '/');
-            if ($baseUrl !== '') {
-                return $baseUrl.'/'.ltrim((string) $path, '/');
-            }
+    public function publicImage(string $path): StreamedResponse
+    {
+        abort_unless(
+            str_starts_with($path, 'profiles/photos/') || str_starts_with($path, 'companies/logos/'),
+            404,
+        );
+        abort_if(str_contains($path, '..') || ! $this->publicExists($path), 404);
 
-            $endpoint = rtrim((string) ($diskConfig['endpoint'] ?? ''), '/');
-            $bucket = (string) ($diskConfig['bucket'] ?? '');
-            if ($endpoint !== '' && $bucket !== '') {
-                return $endpoint.'/'.$bucket.'/'.ltrim((string) $path, '/');
-            }
+        $disk = $this->publicDisk();
+        $mimeType = $disk->mimeType($path);
+        abort_unless(in_array($mimeType, self::IMAGE_MIME_TYPES, true), 404);
+
+        $stream = $disk->readStream($path);
+        if ($stream === false) {
+            throw new RuntimeException('Unable to read the public image.');
         }
 
-        return Storage::disk($diskName)->url((string) $path);
+        return response()->stream(
+            function () use ($stream): void {
+                try {
+                    fpassthru($stream);
+                } finally {
+                    if (is_resource($stream)) {
+                        fclose($stream);
+                    }
+                }
+            },
+            200,
+            [
+                'Content-Type' => $mimeType,
+                'X-Content-Type-Options' => 'nosniff',
+                'Cache-Control' => 'public, max-age=300',
+            ],
+        );
     }
 
     public function existsOnDisk(string $disk, string $path): bool

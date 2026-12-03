@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminJobListingController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicImageController;
 use App\Http\Controllers\PublicCompanyController;
 use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\Recruiter\RecruiterApplicantController;
@@ -32,6 +33,9 @@ Route::get('/lowongan/{slug}', [PublicJobController::class, 'show'])->name('jobs
 Route::get('/perusahaan', [PublicCompanyController::class, 'index'])->name('companies.index');
 Route::get('/perusahaan/{slug}', [PublicCompanyController::class, 'show'])->name('companies.show');
 Route::get('/tentang-kami', AboutController::class)->name('about');
+Route::get('/media/{path}', PublicImageController::class)
+    ->where('path', '.*')
+    ->name('public.images.show');
 
 Route::middleware(['auth', 'role:job_seeker', HandleInertiaRequests::class])
     ->prefix('app')

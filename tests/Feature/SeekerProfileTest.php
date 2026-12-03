@@ -54,8 +54,17 @@ class SeekerProfileTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Profile/Index')
                 ->where('profile.headline', 'Software Developer')
-                ->where('profile.photo_url', Storage::disk('public')->url($seeker->fresh()->applicantProfile->photo_path))
+                ->where('profile.photo_url', route('public.images.show', [
+                    'path' => $seeker->fresh()->applicantProfile->photo_path,
+                ], absolute: false))
                 ->etc());
+
+        $this->get(route('public.images.show', [
+            'path' => $seeker->fresh()->applicantProfile->photo_path,
+        ]))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
     }
 
     public function test_seeker_profile_phone_must_contain_between_ten_and_thirteen_digits(): void
@@ -129,6 +138,16 @@ class SeekerProfileTest extends TestCase
         Storage::disk('s3_public')->assertExists($profile->photo_path);
         Storage::disk('local')->assertMissing($profile->cv_path);
         Storage::disk('public')->assertMissing($profile->photo_path);
+
+        $photoUrl = route('public.images.show', ['path' => $profile->photo_path], absolute: false);
+        $this->actingAs($seeker)
+            ->get(route('app.profile'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('profile.photo_url', $photoUrl)
+                ->etc());
+        $this->get($photoUrl)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
     }
 
     public function test_inactive_authenticated_users_are_logged_out_and_denied(): void
