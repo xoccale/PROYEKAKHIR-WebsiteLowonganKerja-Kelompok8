@@ -197,6 +197,18 @@ class SeekerWorkspaceController extends Controller
                 : []),
             'has_cv' => filled($application->cv_path),
             'has_document' => filled($application->document_path),
+            'documents' => [
+                'cv' => filled($application->cv_path)
+                    ? route('app.applications.document', [$application, 'cv'])
+                    : null,
+                'supporting' => filled($application->document_path)
+                    ? route('app.applications.document', [$application, 'pendukung'])
+                    : null,
+                'cv_previewable' => $this->isInlinePreviewable($application->cv_path),
+                'supporting_previewable' => $this->isInlinePreviewable($application->document_path),
+                'cv_is_image' => $this->isImage($application->cv_path),
+                'supporting_is_image' => $this->isImage($application->document_path),
+            ],
             'job' => [
                 'title' => $application->jobListing->title,
                 'slug' => $application->jobListing->slug,
@@ -243,5 +255,15 @@ class SeekerWorkspaceController extends Controller
             && $job->deadline !== null
             && $job->deadline->greaterThanOrEqualTo(today())
             && $job->company->verification_status === CompanyVerificationStatus::Verified;
+    }
+
+    private function isInlinePreviewable(?string $path): bool
+    {
+        return in_array(strtolower(pathinfo((string) $path, PATHINFO_EXTENSION)), ['pdf', 'jpg', 'jpeg', 'png'], true);
+    }
+
+    private function isImage(?string $path): bool
+    {
+        return in_array(strtolower(pathinfo((string) $path, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png'], true);
     }
 }

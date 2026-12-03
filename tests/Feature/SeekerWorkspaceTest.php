@@ -13,6 +13,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -153,6 +154,31 @@ class SeekerWorkspaceTest extends TestCase
                 ->where('applications.data.0.has_document', true)
                 ->missing('applications.data.0.cv_path')
                 ->etc());
+    }
+
+    public function test_seeker_can_preview_their_private_application_document_but_not_another_seekers(): void
+    {
+        Storage::fake('local');
+        Storage::fake('public');
+        $seeker = User::factory()->create();
+        $otherSeeker = User::factory()->create();
+        $job = $this->jobListing();
+        $path = 'applications/cv/private-resume.pdf';
+        Storage::disk('local')->put($path, '%PDF-1.4 private resume');
+        $application = Application::factory()->for($job)->for($seeker)->create([
+            'cv_path' => $path,
+        ]);
+
+        $this->actingAs($seeker)
+            ->get(route('app.applications.document', [$application, 'cv']))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Content-Disposition', 'inline; filename="CV-'.Str::slug($seeker->name).'.pdf"')
+            ->assertHeader('Cache-Control', 'no-store, private');
+
+        $this->actingAs($otherSeeker)
+            ->get(route('app.applications.document', [$application, 'cv']))
+            ->assertForbidden();
     }
 
     public function test_saved_jobs_can_be_removed_even_after_the_job_is_closed(): void

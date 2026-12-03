@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Throwable;
 
 class SeekerApplicationController extends Controller
@@ -38,6 +39,29 @@ class SeekerApplicationController extends Controller
         Gate::authorize('view', $application);
 
         return to_route('app.applications.index');
+    }
+
+    public function document(
+        Request $request,
+        Application $application,
+        string $kind,
+        FileStorageService $fileStorage,
+    ) {
+        Gate::authorize('view', $application);
+
+        $path = match ($kind) {
+            'cv' => $application->cv_path,
+            'pendukung' => $application->document_path,
+            default => null,
+        };
+        abort_if(! filled($path), 404, 'Dokumen lamaran tidak tersedia.');
+
+        $extension = pathinfo((string) $path, PATHINFO_EXTENSION);
+        $filename = ($kind === 'cv' ? 'CV-' : 'Dokumen-')
+            .Str::slug($request->user()->name)
+            .($extension !== '' ? '.'.$extension : '');
+
+        return $fileStorage->previewPrivate($path, $filename);
     }
 
     public function create(Request $request, JobListing $jobListing)

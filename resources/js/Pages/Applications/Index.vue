@@ -15,6 +15,7 @@ const form = useForm({
     sort: props.filters.sort,
 });
 const selectedApplication = ref(null);
+const activeDocument = ref(null);
 
 const statusOptions = [
     { value: '', label: 'Semua status' },
@@ -62,6 +63,16 @@ function openDetail(application) {
 
 function closeDetail() {
     selectedApplication.value = null;
+    activeDocument.value = null;
+}
+
+function showDocument(label, url, previewable, isImage) {
+    if (previewable) {
+        activeDocument.value = { label, url, isImage };
+        return;
+    }
+
+    window.open(url, '_blank', 'noopener');
 }
 </script>
 
@@ -223,16 +234,42 @@ function closeDetail() {
                     </div>
                     <div class="rounded-xl border border-slate-200 p-4">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Dokumen</dt>
-                        <dd class="mt-2 space-y-1 text-sm">
-                            <p :class="selectedApplication.has_cv ? 'text-emerald-700' : 'text-slate-500'">
-                                {{ selectedApplication.has_cv ? 'CV terlampir' : 'CV tidak tersedia' }}
-                            </p>
-                            <p :class="selectedApplication.has_document ? 'text-emerald-700' : 'text-slate-500'">
-                                {{ selectedApplication.has_document ? 'Dokumen pendukung terlampir' : 'Tidak ada dokumen pendukung' }}
+                        <dd class="mt-2 space-y-2 text-sm">
+                            <p v-if="!selectedApplication.has_cv" class="text-slate-500">CV tidak tersedia</p>
+                            <button v-else type="button"
+                                    @click="showDocument('CV', selectedApplication.documents.cv, selectedApplication.documents.cv_previewable, selectedApplication.documents.cv_is_image)"
+                                    class="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 font-semibold text-brand-blue hover:bg-blue-50">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                                Lihat isi CV
+                            </button>
+                            <p v-if="!selectedApplication.has_document" class="text-slate-500">Tidak ada dokumen pendukung</p>
+                            <button v-else type="button"
+                                    @click="showDocument('Dokumen pendukung', selectedApplication.documents.supporting, selectedApplication.documents.supporting_previewable, selectedApplication.documents.supporting_is_image)"
+                                    class="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 font-semibold text-brand-blue hover:bg-blue-50">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                                Lihat dokumen pendukung
+                            </button>
+                            <p v-if="(selectedApplication.has_cv && !selectedApplication.documents.cv_previewable) || (selectedApplication.has_document && !selectedApplication.documents.supporting_previewable)"
+                               class="text-xs text-slate-500">
+                                File Word akan diunduh karena tidak dapat ditampilkan langsung di browser.
                             </p>
                         </dd>
                     </div>
                 </dl>
+
+                <section v-if="activeDocument" class="mt-5 overflow-hidden rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 px-4 py-3">
+                        <h3 class="font-bold text-brand-ink">{{ activeDocument.label }}</h3>
+                        <button type="button" @click="activeDocument = null"
+                                class="inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-semibold text-slate-600 hover:bg-white">
+                            Tutup pratinjau
+                        </button>
+                    </div>
+                    <img v-if="activeDocument.isImage" :src="activeDocument.url" :alt="activeDocument.label"
+                         class="mx-auto max-h-[60vh] max-w-full object-contain p-3">
+                    <iframe v-else :src="activeDocument.url" :title="`Pratinjau ${activeDocument.label}`"
+                            class="h-[60vh] w-full" loading="lazy"></iframe>
+                </section>
 
                 <div class="mt-6 flex justify-end">
                     <button type="button" @click="closeDetail"

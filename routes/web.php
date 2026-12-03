@@ -39,6 +39,9 @@ Route::middleware(['auth', 'role:job_seeker', HandleInertiaRequests::class])
     ->group(function () {
         Route::get('/', [SeekerWorkspaceController::class, 'dashboard'])->name('dashboard');
         Route::get('/lamaran', [SeekerWorkspaceController::class, 'applications'])->name('applications.index');
+        Route::get('/lamaran/{application}/dokumen/{kind}', [SeekerApplicationController::class, 'document'])
+            ->whereIn('kind', ['cv', 'pendukung'])
+            ->name('applications.document');
         Route::get('/tersimpan', [SeekerWorkspaceController::class, 'saved'])->name('saved.index');
         Route::delete('/tersimpan/{jobListing}', [SeekerWorkspaceController::class, 'removeSaved'])
             ->name('saved.destroy');

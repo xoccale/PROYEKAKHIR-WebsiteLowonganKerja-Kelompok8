@@ -198,6 +198,44 @@ class FileStorageService
         return $this->privateDisk()->download((string) $path, $filename);
     }
 
+    public function previewPrivate(?string $path, string $filename): StreamedResponse
+    {
+        abort_if(! $this->privateExists($path), 404, 'Berkas tidak ditemukan di penyimpanan.');
+
+        $disk = $this->privateDisk();
+        $mimeType = $disk->mimeType((string) $path);
+        $previewMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+
+        if (! in_array($mimeType, $previewMimeTypes, true)) {
+            return $disk->download((string) $path, $filename);
+        }
+
+        $stream = $disk->readStream((string) $path);
+        if ($stream === false) {
+            throw new RuntimeException('Unable to read the private file for preview.');
+        }
+
+        return response()->stream(
+            function () use ($stream): void {
+                try {
+                    fpassthru($stream);
+                } finally {
+                    if (is_resource($stream)) {
+                        fclose($stream);
+                    }
+                }
+            },
+            200,
+            [
+                'Content-Type' => $mimeType,
+                'Content-Disposition' => 'inline; filename="'.$filename.'"',
+                'X-Content-Type-Options' => 'nosniff',
+                'Cache-Control' => 'private, no-store',
+                'Content-Security-Policy' => "sandbox; frame-ancestors 'self'",
+            ],
+        );
+    }
+
     private function store(
         UploadedFile $file,
         string $directory,
