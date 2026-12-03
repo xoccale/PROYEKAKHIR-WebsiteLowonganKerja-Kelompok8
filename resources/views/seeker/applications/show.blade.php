@@ -30,7 +30,7 @@
             <div class="flex items-start gap-4">
                 <div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center font-bold text-brand-blue text-sm shrink-0 shadow-inner overflow-hidden">
                     @if($application->jobListing?->company?->logo_path)
-                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($application->jobListing->company->logo_path) }}" alt="{{ $application->jobListing->company->name }}" class="w-full h-full object-cover">
+                        <img src="{{ app(\App\Services\FileStorageService::class)->publicUrl($application->jobListing->company->logo_path) }}" alt="{{ $application->jobListing->company->name }}" class="w-full h-full object-cover">
                     @else
                         {{ substr($application->jobListing?->company?->name ?? 'P', 0, 2) }}
                     @endif

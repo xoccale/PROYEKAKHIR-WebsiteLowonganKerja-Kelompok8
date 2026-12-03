@@ -4,7 +4,7 @@
 
 @section('recruiter-content')
     @php
-        $logoUrl = $company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path) : null;
+        $logoUrl = app(\App\Services\FileStorageService::class)->publicUrl($company->logo_path);
     @endphp
 
     <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

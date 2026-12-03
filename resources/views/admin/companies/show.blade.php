@@ -37,7 +37,7 @@
                 <div class="flex items-start gap-4">
                     <x-avatar
                         :name="$company->name"
-                        :src="$company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path) : null"
+                        :src="app(\App\Services\FileStorageService::class)->publicUrl($company->logo_path)"
                         size="lg"
                         class="rounded-xl"
                     />

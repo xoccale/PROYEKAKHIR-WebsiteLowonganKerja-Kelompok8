@@ -11,7 +11,7 @@
             </a>
             <header class="mt-5 rounded-2xl bg-white p-5 shadow-card sm:p-8">
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-                    <x-avatar :name="$company->name" :src="$company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path) : null" size="lg" class="!h-20 !w-20" />
+                    <x-avatar :name="$company->name" :src="app(\App\Services\FileStorageService::class)->publicUrl($company->logo_path)" size="lg" class="!h-20 !w-20" />
                     <div class="min-w-0 flex-1">
                         <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                             <span class="material-symbols-outlined text-base" aria-hidden="true">verified</span>

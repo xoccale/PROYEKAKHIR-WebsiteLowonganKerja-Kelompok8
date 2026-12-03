@@ -13,7 +13,7 @@
             <article class="min-w-0 space-y-6 lg:col-span-8">
                 <header class="rounded-xl bg-white p-5 shadow-card sm:p-7">
                     <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
-                        <x-avatar :name="$listing->company->name" :src="$listing->company->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($listing->company->logo_path) : null" size="lg" />
+                        <x-avatar :name="$listing->company->name" :src="app(\App\Services\FileStorageService::class)->publicUrl($listing->company->logo_path)" size="lg" />
                         <div class="min-w-0 flex-1">
                             @if ($listing->is_featured)
                                 <x-badge variant="accent">Unggulan</x-badge>
@@ -76,13 +76,9 @@
                                 <p class="mt-5 rounded-lg bg-blue-50 p-3 font-semibold text-brand-blue">Lamaran Anda sudah dikirim.</p>
                                 <a href="{{ route('app.applications.index') }}" class="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full border border-brand-blue px-5 font-bold text-brand-blue hover:bg-blue-50">Lihat lamaran saya</a>
                             @else
-                                <button type="button" data-open-application hidden class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500">
-                                    Lamar sekarang
-                                </button>
-                                <a href="{{ route('seeker.applications.create', $listing) }}" data-fallback-apply class="mt-3 inline-flex min-h-11 w-full items-center justify-center font-semibold text-brand-blue hover:underline">
+                                <a href="{{ route('seeker.applications.create', $listing) }}" class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-orange px-5 font-bold text-brand-ink hover:bg-orange-500">
                                     Buka formulir lamaran
                                 </a>
-                                <p hidden data-applied-message class="mt-4 rounded-lg bg-blue-50 p-3 font-semibold text-brand-blue">Lamaran Anda sudah dikirim.</p>
                             @endif
                             @if (! $hasApplied)
                                 <form method="POST" action="{{ route('seeker.jobs.save', $listing) }}" data-save-form>

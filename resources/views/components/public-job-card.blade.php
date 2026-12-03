@@ -5,7 +5,7 @@
 
 @php
     $companyUrl = $job->company->logo_path
-        ? Storage::disk(config('filesystems.public_disk'))->url($job->company->logo_path)
+        ? app(\App\Services\FileStorageService::class)->publicUrl($job->company->logo_path)
         : null;
 @endphp
 

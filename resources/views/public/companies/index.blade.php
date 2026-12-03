@@ -22,7 +22,7 @@
                 @foreach ($companies as $company)
                     @php
                         $logoUrl = $company->logo_path
-                            ? Storage::disk(config('filesystems.public_disk'))->url($company->logo_path)
+                            ? app(\App\Services\FileStorageService::class)->publicUrl($company->logo_path)
                             : null;
                     @endphp
                     <article class="rounded-xl bg-white p-5 shadow-card">

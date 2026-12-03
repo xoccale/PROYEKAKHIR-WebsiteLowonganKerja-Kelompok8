@@ -12,7 +12,7 @@
         @php
             $recruiterUser = auth()->user();
             $recruiterCompany = $company ?? $recruiterUser?->company;
-            $logoUrl = $recruiterCompany?->logo_path ? Storage::disk(config('filesystems.public_disk'))->url($recruiterCompany->logo_path) : null;
+            $logoUrl = app(\App\Services\FileStorageService::class)->publicUrl($recruiterCompany?->logo_path);
         @endphp
 
         {{-- Mobile Sidebar Backdrop --}}

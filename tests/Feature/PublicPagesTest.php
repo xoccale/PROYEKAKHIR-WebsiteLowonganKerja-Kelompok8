@@ -149,10 +149,8 @@ class PublicPagesTest extends TestCase
         $this->actingAs($seeker)
             ->get(route('jobs.show', $job->slug))
             ->assertOk()
-            ->assertSee('data-application-modal', false)
-            ->assertSee('name="cv_file"', false)
-            ->assertSee('data-open-application', false)
-            ->assertSee('data-fallback-apply', false)
+            ->assertDontSee('data-open-application', false)
+            ->assertSee('Buka formulir lamaran')
             ->assertSee(route('seeker.applications.create', $job), false);
 
         Application::factory()->for($job)->for($seeker)->create();
