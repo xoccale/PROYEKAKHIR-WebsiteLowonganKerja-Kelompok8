@@ -35,6 +35,15 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 
+        if ($this->app->isProduction()) {
+            if (filled(env('AWS_PRIVATE_BUCKET')) || filled(env('AWS_BUCKET'))) {
+                config(['filesystems.private_disk' => 's3_private']);
+            }
+            if (filled(env('AWS_PUBLIC_BUCKET')) || filled(env('AWS_BUCKET'))) {
+                config(['filesystems.public_disk' => 's3_public']);
+            }
+        }
+
         Gate::policy(Company::class, CompanyPolicy::class);
         Gate::policy(JobListing::class, JobListingPolicy::class);
         Gate::policy(Application::class, ApplicationPolicy::class);

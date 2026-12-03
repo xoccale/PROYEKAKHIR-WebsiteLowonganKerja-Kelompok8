@@ -23,6 +23,18 @@ class ApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_stateful_api_accepts_the_current_production_host_dynamically(): void
+    {
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+
+        $this->actingAs($seeker)
+            ->withHeader('Origin', 'https://preview.example.test')
+            ->getJson('/api/v1/me', [
+                'Host' => 'preview.example.test',
+            ])
+            ->assertOk();
+    }
+
     public function test_bearer_login_me_and_logout(): void
     {
         config(['sanctum.stateful' => []]);

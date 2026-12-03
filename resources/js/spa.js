@@ -356,65 +356,14 @@ function initApplicationModal() {
         }
     });
 
-    form.addEventListener('submit', async (event) => {
-        event.preventDefault();
+    // Submit through the regular authenticated web route. It shares the same
+    // CSRF/session cookies and is more reliable on serverless deployments.
+    form.addEventListener('submit', () => {
         message.textContent = '';
-        form.querySelectorAll('[data-error-for]').forEach((field) => {
-            field.textContent = '';
-        });
-
-        const formData = new FormData(form);
-        const cv = formData.get('cv_file');
-        const documentFile = formData.get('document_file');
-        formData.delete('cv_file');
-        formData.delete('document_file');
-        if (cv instanceof File && cv.size > 0) {
-            formData.set('cv', cv);
-        }
-        if (documentFile instanceof File && documentFile.size > 0) {
-            formData.set('document', documentFile);
-        }
-
         const submitButton = form.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-        submitButton.textContent = 'Mengirim...';
-
-        try {
-            await apiRequest(form.dataset.apiUrl, { method: 'POST', body: formData });
-            form.remove();
-            message.textContent = 'Lamaran berhasil dikirim.';
-            const applicationsLink = document.createElement('a');
-            applicationsLink.href = '/app/lamaran';
-            applicationsLink.textContent = 'Lihat lamaran saya';
-            applicationsLink.className = 'mt-4 inline-flex min-h-11 items-center font-bold text-brand-blue hover:underline';
-            message.after(applicationsLink);
-            document.querySelectorAll('[data-open-application], [data-fallback-apply]').forEach((element) => {
-                element.hidden = true;
-            });
-            const appliedMessage = document.querySelector('[data-applied-message]');
-            if (appliedMessage) {
-                appliedMessage.hidden = false;
-            }
-        } catch (error) {
-            if (error.status === 422) {
-                for (const [field, messages] of Object.entries(error.errors)) {
-                    const targetField = field === 'cv' ? 'cv' : field === 'document' ? 'document' : field;
-                    const target = form.querySelector(`[data-error-for="${CSS.escape(targetField)}"]`);
-                    if (target) {
-                        target.textContent = messages[0] ?? '';
-                    }
-                }
-                message.textContent = 'Periksa kembali data lamaran Anda.';
-            } else if (error.status === 409) {
-                message.textContent = 'Anda sudah melamar pada lowongan ini.';
-            } else {
-                message.textContent = error.message;
-            }
-        } finally {
-            if (submitButton.isConnected) {
-                submitButton.disabled = false;
-                submitButton.textContent = 'Kirim lamaran';
-            }
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Mengirim...';
         }
     });
 }

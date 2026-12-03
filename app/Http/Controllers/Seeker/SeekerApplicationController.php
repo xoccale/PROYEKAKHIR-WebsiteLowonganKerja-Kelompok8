@@ -128,6 +128,7 @@ class SeekerApplicationController extends Controller
 
                 $application->statusHistories()->create([
                     'status' => 'pending',
+                    'changed_by' => $request->user()->id,
                 ]);
             });
         } catch (QueryException $exception) {

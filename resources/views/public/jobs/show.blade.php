@@ -141,7 +141,7 @@
                 </div>
                 <p class="mt-2 text-sm text-brand-slate">{{ $listing->title }}</p>
                 <p class="mt-3 text-sm text-red-700" role="status" aria-live="polite" data-application-message></p>
-                <form method="POST" action="{{ route('seeker.applications.store', $listing) }}" enctype="multipart/form-data" class="mt-4 space-y-4" data-application-form data-api-url="{{ route('v1.jobs.apply', $listing->slug) }}">
+                <form method="POST" action="{{ route('seeker.applications.store', $listing) }}" enctype="multipart/form-data" class="mt-4 space-y-4" data-application-form>
                     @csrf
                     <div class="grid gap-4 sm:grid-cols-2">
                         <label class="block text-sm font-semibold text-brand-ink">Email kontak
