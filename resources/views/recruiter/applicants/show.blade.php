@@ -32,7 +32,7 @@
                     <div class="flex items-start gap-4">
                         <x-avatar
                             :name="$applicant->name"
-                            :src="$profile?->photo_path ? Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) : null"
+                            :src="app(\App\Services\FileStorageService::class)->publicUrl($profile?->photo_path)"
                             size="lg"
                             class="rounded-2xl"
                         />
@@ -165,13 +165,14 @@
                     </div>
 
                     <div>
-                        <label for="interview_at" class="mb-1.5 block text-xs font-bold text-brand-ink">Jadwal Wawancara (Opsional)</label>
+                        <label for="interview_at" class="mb-1.5 block text-xs font-bold text-brand-ink">Jadwal Wawancara <span class="text-rose-500">*</span></label>
                         <input
                             id="interview_at"
                             name="interview_at"
                             type="datetime-local"
                             value="{{ old('interview_at', $application->interview_at?->format('Y-m-d\TH:i')) }}"
                             min="{{ now()->addMinute()->startOfMinute()->format('Y-m-d\TH:i') }}"
+                            required
                             class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                         >
                         <x-input-error :messages="$errors->get('interview_at')" class="mt-1" />

@@ -273,11 +273,7 @@
                     Lihat Status Lamaran →
                 </a>
                 @else
-                <a href="{{ route('seeker.applications.create', $jobListing) }}"
-                   class="block text-center py-3 rounded-xl bg-brand-orange text-white font-bold text-sm hover:bg-orange-500 transition-all shadow-md">
-                    Lamar Sekarang
-                </a>
-                <form method="POST" action="{{ route('seeker.jobs.save', $jobListing) }}" class="mt-2">
+                <form method="POST" action="{{ route('seeker.jobs.save', $jobListing) }}">
                     @csrf
                     <button type="submit" class="w-full text-center py-2.5 rounded-xl bg-slate-100 text-brand-blue font-bold text-sm hover:bg-blue-50 transition-all">
                         {{ $isSaved ? '✓ Tersimpan' : 'Simpan Lowongan' }}

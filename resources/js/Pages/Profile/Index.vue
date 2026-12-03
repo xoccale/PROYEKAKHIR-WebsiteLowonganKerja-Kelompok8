@@ -1,4 +1,5 @@
 <script setup>
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { router, useForm, usePage } from '@inertiajs/vue3';
 import AppLayout from '../Components/AppLayout.vue';
 
@@ -22,10 +23,40 @@ const form = useForm({
     cv: null,
 });
 
+const previewUrl = ref(null);
+const displayedPhotoUrl = computed(() => previewUrl.value || props.profile.photo_url);
+
+function onPhotoChange(event) {
+    const file = event.target.files?.[0] ?? null;
+    form.photo = file;
+
+    if (previewUrl.value) {
+        URL.revokeObjectURL(previewUrl.value);
+        previewUrl.value = null;
+    }
+
+    if (file) {
+        previewUrl.value = URL.createObjectURL(file);
+    }
+}
+
+onBeforeUnmount(() => {
+    if (previewUrl.value) {
+        URL.revokeObjectURL(previewUrl.value);
+    }
+});
+
 function save() {
     form.transform((data) => ({ ...data, _method: 'put' })).post(props.urls.update, {
         forceFormData: true,
         preserveScroll: true,
+        onSuccess: () => {
+            form.photo = null;
+            if (previewUrl.value) {
+                URL.revokeObjectURL(previewUrl.value);
+                previewUrl.value = null;
+            }
+        },
     });
 }
 
@@ -115,7 +146,7 @@ function deletePhoto() {
                 <div class="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
                         <div class="flex items-center gap-4">
-                            <img v-if="profile.photo_url" :src="profile.photo_url" alt="Foto profil"
+                            <img v-if="displayedPhotoUrl" :src="displayedPhotoUrl" alt="Foto profil"
                                  class="h-16 w-16 rounded-full object-cover">
                             <span v-else class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary-fixed text-xl font-bold text-primary">
                                 {{ page.props.auth.user.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? '').join('').toUpperCase() }}
@@ -127,7 +158,7 @@ function deletePhoto() {
                         </div>
                         <label class="mt-4 block">
                             <span class="mb-1.5 block font-semibold">Unggah foto profil</span>
-                            <input type="file" accept=".jpg,.jpeg,.png,.webp" @change="form.photo = $event.target.files?.[0] ?? null"
+                            <input type="file" accept=".jpg,.jpeg,.png,.webp" @change="onPhotoChange"
                                    class="block w-full text-sm">
                             <span v-if="form.errors.photo" class="mt-1 block text-sm text-red-700">{{ form.errors.photo }}</span>
                         </label>

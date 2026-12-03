@@ -19,7 +19,7 @@
             <section class="space-y-5 rounded-xl border border-slate-100 bg-white p-6 shadow-card">
                 <div class="flex items-center gap-4 border-b border-slate-100 pb-5">
                     @if($profile->photo_path)
-                        <img src="{{ Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) }}" alt="Foto profil {{ $user->name }}"
+                        <img src="{{ app(\App\Services\FileStorageService::class)->publicUrl($profile->photo_path) }}" alt="Foto profil {{ $user->name }}"
                              class="h-16 w-16 rounded-full object-cover">
                     @else
                         <div class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-xl font-bold text-brand-blue">
@@ -147,7 +147,7 @@
                         <label for="photo" class="mb-1.5 block text-xs font-semibold text-slate-700">Foto Profil</label>
                         <div class="mb-3 flex items-center gap-3">
                             @if($profile->photo_path)
-                                <img id="profile-photo-preview" src="{{ Storage::disk(config('filesystems.public_disk'))->url($profile->photo_path) }}"
+                                <img id="profile-photo-preview" src="{{ app(\App\Services\FileStorageService::class)->publicUrl($profile->photo_path) }}"
                                      alt="Foto profil saat ini" class="h-14 w-14 rounded-full object-cover">
                             @else
                                 <div id="profile-photo-placeholder" class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 font-bold text-brand-blue">

@@ -8,7 +8,7 @@ class UserPolicy
 {
     public function update(User $admin, User $target): bool
     {
-        return $admin->isAdmin() && $admin->id !== $target->id;
+        return false;
     }
 
     public function delete(User $admin, User $target): bool

@@ -68,34 +68,45 @@ class AdminTest extends TestCase
             ->assertSee('data-chart-fallback', false);
     }
 
-    public function test_admin_can_manage_users_and_cannot_modify_self(): void
+    public function test_admin_cannot_edit_other_users_roles_or_company_profiles(): void
     {
         $admin = $this->createAdmin();
         $seeker = User::factory()->create(['name' => 'Budi Pelamar']);
+        $recruiter = User::factory()->recruiter()->create(['name' => 'Sari Rekruter']);
+        $company = Company::factory()->for($recruiter)->create();
 
         $this->actingAs($admin)
             ->get(route('admin.users.index'))
             ->assertOk()
-            ->assertSee('Budi Pelamar');
+            ->assertSee('Budi Pelamar')
+            ->assertDontSee(route('admin.users.edit', $seeker), false);
 
-        $this->actingAs($admin)
-            ->get(route('admin.users.edit', $seeker))
-            ->assertOk();
+        // Admin cannot edit any user's profile or change any user's role
+        foreach ([$seeker, $recruiter, $admin] as $targetUser) {
+            $this->actingAs($admin)
+                ->get(route('admin.users.edit', $targetUser))
+                ->assertForbidden();
 
-        $this->actingAs($admin)
-            ->put(route('admin.users.update', $seeker), [
-                'name' => 'Budi Diubah',
-                'email' => $seeker->email,
-                'role' => UserRole::Recruiter->value,
-                'is_active' => '1',
-            ])
-            ->assertRedirect(route('admin.users.index'));
+            $this->actingAs($admin)
+                ->put(route('admin.users.update', $targetUser), [
+                    'name' => 'Nama Diubah Admin',
+                    'email' => $targetUser->email,
+                    'role' => UserRole::Admin->value,
+                    'is_active' => '1',
+                ])
+                ->assertForbidden();
+        }
 
         $seeker->refresh();
-        $this->assertSame('Budi Diubah', $seeker->name);
-        $this->assertSame(UserRole::Recruiter, $seeker->role);
-        $this->assertTrue($seeker->hasRole('recruiter'));
-        $this->assertFalse($seeker->hasRole('job_seeker'));
+        $this->assertSame('Budi Pelamar', $seeker->name);
+        $this->assertSame(UserRole::Seeker, $seeker->role);
+
+        $recruiter->refresh();
+        $this->assertSame('Sari Rekruter', $recruiter->name);
+        $this->assertSame(UserRole::Recruiter, $recruiter->role);
+
+        // Admin cannot update company profile via policy
+        $this->assertFalse($admin->can('update', $company));
 
         $this->actingAs($admin)
             ->patch(route('admin.users.toggle-active', $seeker))

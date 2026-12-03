@@ -97,9 +97,6 @@
                             <td class="px-5 py-4 text-xs text-brand-slate">{{ $user->created_at->format('d M Y') }}</td>
                             <td class="px-5 py-4 text-right">
                                 <div class="flex items-center justify-end gap-2" x-data="{}">
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="rounded-lg p-1.5 text-brand-slate hover:bg-slate-100 hover:text-primary" title="Edit">
-                                        <span class="material-symbols-outlined text-[18px]">edit</span>
-                                    </a>
                                     @if ($user->id !== auth()->id())
                                         <form method="POST" action="{{ route('admin.users.toggle-active', $user) }}">
                                             @csrf @method('PATCH')

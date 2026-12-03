@@ -10,7 +10,7 @@ class UpdateUserRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isAdmin() ?? false;
+        return false;
     }
 
     public function rules(): array
@@ -20,7 +20,6 @@ class UpdateUserRequest extends FormRequest
         return [
             'name'      => ['required', 'string', 'max:255'],
             'email'     => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)],
-            'role'      => ['required', Rule::enum(UserRole::class)],
             'is_active' => ['boolean'],
         ];
     }

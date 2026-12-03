@@ -46,6 +46,8 @@ class AdminUserController extends Controller
 
     public function edit(User $user): View
     {
+        Gate::authorize('update', $user);
+
         return view('admin.users.edit', compact('user'));
     }
 
@@ -53,29 +55,7 @@ class AdminUserController extends Controller
     {
         Gate::authorize('update', $user);
 
-        $data = $request->validated();
-
-        DB::transaction(function () use ($user, $data, $request): void {
-            $user->fill([
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'phone' => $data['phone'] ?? $user->phone,
-            ]);
-            $user->role = UserRole::from($data['role']);
-            $user->is_active = $request->boolean('is_active');
-            $user->save();
-
-            app(UserRoleSynchronizer::class)->sync($user, $user->role);
-        });
-
-        ActivityLog::record(
-            'update_user',
-            "Memperbarui data pengguna {$user->name}",
-            $user,
-        );
-
-        return redirect()->route('admin.users.index')
-            ->with('status', "Data pengguna {$user->name} berhasil diperbarui.");
+        return redirect()->route('admin.users.index');
     }
 
     public function toggleActive(User $user): RedirectResponse

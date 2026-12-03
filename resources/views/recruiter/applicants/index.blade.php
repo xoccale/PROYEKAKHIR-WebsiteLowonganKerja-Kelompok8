@@ -157,7 +157,7 @@
                     <div class="flex min-w-0 items-center gap-3.5 xl:col-span-3">
                         <x-avatar
                             :name="$application->user->name"
-                            :src="$application->user->applicantProfile?->photo_path ? Storage::disk(config('filesystems.public_disk'))->url($application->user->applicantProfile->photo_path) : null"
+                            :src="app(\App\Services\FileStorageService::class)->publicUrl($application->user->applicantProfile?->photo_path)"
                             size="md"
                             class="rounded-full"
                         />
@@ -225,12 +225,13 @@
                         </div>
 
                         <div class="sm:col-span-7">
-                            <label class="mb-1 block text-[10px] font-bold uppercase text-brand-slate xl:hidden">Jadwal Wawancara</label>
+                            <label class="mb-1 block text-[10px] font-bold uppercase text-brand-slate xl:hidden">Jadwal Wawancara <span class="text-rose-500">*</span></label>
                             <input
                                 type="datetime-local"
                                 name="interview_at"
                                 value="{{ $application->interview_at?->format('Y-m-d\TH:i') }}"
                                 min="{{ now()->addMinute()->startOfMinute()->format('Y-m-d\TH:i') }}"
+                                required
                                 aria-label="Jadwal wawancara {{ $application->user->name }}"
                                 class="h-10 w-full rounded-xl border-slate-200 bg-surface-container-low px-3 text-xs text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                             >

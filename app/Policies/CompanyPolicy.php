@@ -14,7 +14,7 @@ class CompanyPolicy
 
     public function update(User $user, Company $company): bool
     {
-        return $user->isAdmin() || ($user->isRecruiter() && $company->user_id === $user->id);
+        return $user->isRecruiter() && $company->user_id === $user->id;
     }
 
     public function verify(User $user): bool

@@ -256,7 +256,7 @@
                                 <div class="flex min-w-0 items-center gap-3">
                                     <x-avatar
                                         :name="$application->user->name"
-                                        :src="$application->user->applicantProfile?->photo_path ? Storage::disk(config('filesystems.public_disk'))->url($application->user->applicantProfile->photo_path) : null"
+                                        :src="app(\App\Services\FileStorageService::class)->publicUrl($application->user->applicantProfile?->photo_path)"
                                         size="sm"
                                         class="rounded-full"
                                     />
