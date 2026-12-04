@@ -70,8 +70,8 @@
                 @endif
                 <form method="POST" action="{{ route('seeker.jobs.save', $jobListing) }}">
                     @csrf
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl {{ $isSaved ? 'bg-blue-50 text-brand-blue' : 'bg-slate-100 text-slate-600' }} font-bold text-sm hover:bg-blue-100 hover:text-brand-blue transition-all">
-                        <span class="material-symbols-outlined text-[20px]" style="{{ $isSaved ? 'font-variation-settings: \'FILL\' 1' : '' }}">bookmark</span>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl {{ $isSaved ? 'bg-brand-blue text-white shadow-sm hover:bg-primary' : 'bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-brand-blue' }} font-bold text-sm transition-all">
+                        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' {{ $isSaved ? '1' : '0' }}">{{ $isSaved ? 'bookmark_added' : 'bookmark' }}</span>
                         {{ $isSaved ? 'Tersimpan' : 'Simpan' }}
                     </button>
                 </form>

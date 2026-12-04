@@ -92,10 +92,16 @@ function cardMarkup(job, root) {
         ? `<img src="${esc(job.company.logo_url)}" alt="${esc(`Logo ${job.company.name}`)}" class="h-full w-full object-cover">`
         : `<span aria-hidden="true">${esc(job.company.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? '').join('').toUpperCase() || 'P')}</span>`;
     const saved = Boolean(job.is_saved);
+    const saveButtonClasses = saved
+        ? 'border-brand-blue bg-brand-blue text-white shadow-sm hover:bg-primary'
+        : 'border-slate-200 bg-white text-brand-blue hover:bg-blue-50';
+    const saveIconName = saved ? 'bookmark_added' : 'bookmark';
+    const saveIconFill = saved ? '1' : '0';
+    const saveTitle = saved ? 'Hapus dari lowongan tersimpan' : 'Simpan lowongan';
     const savedControl = root.dataset.canSave === 'true'
-        ? `<button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-brand-blue hover:bg-blue-50" data-save-job data-save-url="${esc(`${root.dataset.apiUrl}/${encodeURIComponent(job.slug)}/simpan`)}" data-saved="${saved ? 'true' : 'false'}" aria-label="${saved ? 'Hapus dari lowongan tersimpan' : 'Simpan lowongan'}" aria-pressed="${saved ? 'true' : 'false'}"><span class="material-symbols-outlined" aria-hidden="true">${saved ? 'bookmark' : 'bookmark_border'}</span></button>`
+        ? `<button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition ${saveButtonClasses}" data-save-job data-save-url="${esc(`${root.dataset.apiUrl}/${encodeURIComponent(job.slug)}/simpan`)}" data-saved="${saved ? 'true' : 'false'}" title="${saveTitle}" aria-label="${saveTitle}" aria-pressed="${saved ? 'true' : 'false'}"><span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: 'FILL' ${saveIconFill}">${saveIconName}</span></button>`
         : root.dataset.authenticated === 'false'
-            ? `<a href="${esc(root.dataset.loginUrl)}" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-brand-blue hover:bg-blue-50" aria-label="Masuk untuk menyimpan lowongan"><span class="material-symbols-outlined" aria-hidden="true">bookmark_border</span></a>`
+            ? `<a href="${esc(root.dataset.loginUrl)}" title="Masuk untuk menyimpan lowongan" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-blue hover:bg-blue-50" aria-label="Masuk untuk menyimpan lowongan"><span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: 'FILL' 0">bookmark</span></a>`
             : '';
     const salary = job.formatted_salary
         ? `<span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-brand-ink">${esc(job.formatted_salary)}</span>`
@@ -257,6 +263,114 @@ function initJobSearch(root) {
     restoreSearchControls(root);
 }
 
+let saveToastTimer;
+
+function showSaveToast({ variant, title, description, actionHref = '', actionLabel = '' }) {
+    let toast = document.querySelector('[data-save-toast]');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.setAttribute('data-save-toast', '');
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
+    }
+
+    const styles = {
+        saved: {
+            wrapper: 'border-emerald-200 bg-emerald-50 text-emerald-950 ring-emerald-200',
+            badge: 'bg-emerald-600 text-white',
+            icon: 'bookmark_added',
+            fill: '1',
+            action: 'text-emerald-800 hover:text-emerald-950',
+        },
+        removed: {
+            wrapper: 'border-amber-200 bg-amber-50 text-amber-950 ring-amber-200',
+            badge: 'bg-amber-600 text-white',
+            icon: 'bookmark_remove',
+            fill: '0',
+            action: 'text-amber-800 hover:text-amber-950',
+        },
+        error: {
+            wrapper: 'border-rose-200 bg-rose-50 text-rose-950 ring-rose-200',
+            badge: 'bg-rose-600 text-white',
+            icon: 'error',
+            fill: '1',
+            action: 'text-rose-800 hover:text-rose-950',
+        },
+    }[variant];
+
+    toast.className = `fixed bottom-5 left-4 right-4 z-50 flex items-start gap-3 rounded-2xl border p-4 shadow-xl ring-1 sm:left-auto sm:w-96 ${styles.wrapper}`;
+    const actionMarkup = actionHref && actionLabel
+        ? `<a href="${esc(actionHref)}" class="mt-2 inline-flex items-center gap-1 text-xs font-extrabold underline ${styles.action}">${esc(actionLabel)}<span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span></a>`
+        : '';
+
+    toast.innerHTML = `
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${styles.badge}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: 'FILL' ${styles.fill}">${styles.icon}</span>
+        </span>
+        <div class="min-w-0 flex-1">
+            <p class="text-sm font-extrabold">${esc(title)}</p>
+            <p class="mt-0.5 text-xs leading-relaxed opacity-90">${esc(description)}</p>
+            ${actionMarkup}
+        </div>
+        <button type="button" data-close-save-toast aria-label="Tutup pemberitahuan" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg opacity-70 hover:bg-black/5 hover:opacity-100">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+    `;
+
+    toast.hidden = false;
+    toast.querySelector('[data-close-save-toast]')?.addEventListener('click', () => {
+        toast.hidden = true;
+        window.clearTimeout(saveToastTimer);
+    });
+
+    window.clearTimeout(saveToastTimer);
+    saveToastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+    }, 4500);
+}
+
+function applySaveButtonState(button, saved) {
+    const labelText = saved ? 'Hapus dari lowongan tersimpan' : 'Simpan lowongan';
+    const isPillButton = Boolean(button.querySelector('[data-save-label]'));
+
+    button.dataset.saved = saved ? 'true' : 'false';
+    button.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    button.setAttribute('aria-label', labelText);
+    button.setAttribute('title', labelText);
+
+    if (isPillButton) {
+        button.classList.toggle('bg-brand-blue', saved);
+        button.classList.toggle('text-white', saved);
+        button.classList.toggle('shadow-sm', saved);
+        button.classList.toggle('hover:bg-primary', saved);
+        button.classList.toggle('bg-white', !saved);
+        button.classList.toggle('text-brand-blue', !saved);
+        button.classList.toggle('hover:bg-blue-50', !saved);
+    } else {
+        button.classList.toggle('border-brand-blue', saved);
+        button.classList.toggle('bg-brand-blue', saved);
+        button.classList.toggle('text-white', saved);
+        button.classList.toggle('shadow-sm', saved);
+        button.classList.toggle('hover:bg-primary', saved);
+        button.classList.toggle('border-slate-200', !saved);
+        button.classList.toggle('bg-white', !saved);
+        button.classList.toggle('text-brand-blue', !saved);
+        button.classList.toggle('hover:bg-blue-50', !saved);
+    }
+
+    const icon = button.querySelector('.material-symbols-outlined');
+    if (icon) {
+        icon.textContent = saved ? 'bookmark_added' : 'bookmark';
+        icon.style.fontVariationSettings = `'FILL' ${saved ? 1 : 0}`;
+    }
+
+    const text = button.querySelector('[data-save-label]');
+    if (text) {
+        text.textContent = saved ? 'Tersimpan' : 'Simpan lowongan';
+    }
+}
+
 async function saveJob(button) {
     const message = document.querySelector('[data-save-message]');
     button.disabled = true;
@@ -266,25 +380,40 @@ async function saveJob(button) {
 
     try {
         const result = await apiRequest(button.dataset.saveUrl, { method: 'POST' });
-        button.dataset.saved = result.saved ? 'true' : 'false';
-        button.setAttribute('aria-pressed', result.saved ? 'true' : 'false');
-        button.setAttribute('aria-label', result.saved ? 'Hapus dari lowongan tersimpan' : 'Simpan lowongan');
-        const icon = button.querySelector('.material-symbols-outlined');
-        if (icon) {
-            icon.textContent = result.saved ? 'bookmark' : 'bookmark_border';
-        }
-        const text = button.querySelector('[data-save-label]');
-        if (text) {
-            text.textContent = result.saved ? 'Tersimpan' : 'Simpan lowongan';
-        }
+        const saved = Boolean(result.saved);
+        applySaveButtonState(button, saved);
+
         if (message) {
-            message.textContent = result.saved ? 'Lowongan disimpan.' : 'Lowongan dihapus dari simpanan.';
+            message.textContent = saved
+                ? 'Lowongan berhasil disimpan ke daftar Tersimpan.'
+                : 'Lowongan dihapus dari daftar simpanan.';
         }
+
+        showSaveToast(saved
+            ? {
+                variant: 'saved',
+                title: 'Lowongan disimpan!',
+                description: 'Lowongan berhasil ditambahkan ke daftar Tersimpan Anda.',
+                actionHref: '/app/tersimpan',
+                actionLabel: 'Lihat Lowongan Tersimpan',
+            }
+            : {
+                variant: 'removed',
+                title: 'Dihapus dari simpanan',
+                description: 'Lowongan telah dikeluarkan dari daftar Tersimpan Anda.',
+            });
     } catch (error) {
         if (error.status === 401) {
             window.location.assign('/login');
-        } else if (message) {
-            message.textContent = error.message;
+        } else {
+            if (message) {
+                message.textContent = error.message;
+            }
+            showSaveToast({
+                variant: 'error',
+                title: 'Gagal memperbarui simpanan',
+                description: error.message || 'Terjadi kesalahan. Silakan coba lagi.',
+            });
         }
     } finally {
         button.disabled = false;

@@ -83,8 +83,13 @@
                             @if (! $hasApplied)
                                 <form method="POST" action="{{ route('seeker.jobs.save', $listing) }}" data-save-form>
                                     @csrf
-                                    <button type="submit" class="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-brand-blue px-5 font-bold text-brand-blue hover:bg-blue-50" data-save-job data-save-url="{{ route('v1.jobs.save', $listing->slug) }}" data-saved="{{ $isSaved ? 'true' : 'false' }}" aria-pressed="{{ $isSaved ? 'true' : 'false' }}">
-                                        <span class="material-symbols-outlined" aria-hidden="true">{{ $isSaved ? 'bookmark' : 'bookmark_border' }}</span>
+                                    <button type="submit"
+                                            class="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border px-5 font-bold transition {{ $isSaved ? 'border-brand-blue bg-brand-blue text-white shadow-sm hover:bg-primary' : 'border-brand-blue bg-white text-brand-blue hover:bg-blue-50' }}"
+                                            data-save-job
+                                            data-save-url="{{ route('v1.jobs.save', $listing->slug) }}"
+                                            data-saved="{{ $isSaved ? 'true' : 'false' }}"
+                                            aria-pressed="{{ $isSaved ? 'true' : 'false' }}">
+                                        <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: 'FILL' {{ $isSaved ? '1' : '0' }}">{{ $isSaved ? 'bookmark_added' : 'bookmark' }}</span>
                                         <span data-save-label>{{ $isSaved ? 'Tersimpan' : 'Simpan lowongan' }}</span>
                                     </button>
                                 </form>
@@ -97,7 +102,7 @@
                         <a href="{{ route('register', ['role' => 'job_seeker']) }}" class="mt-2 inline-flex min-h-11 w-full items-center justify-center font-semibold text-brand-blue hover:underline">Buat akun pencari kerja</a>
                     @endauth
                     <p class="mt-4 text-xs text-brand-slate">CV PDF, DOC, atau DOCX, maksimal 2 MB. Dokumen pendukung maksimal 2 MB.</p>
-                    <p class="mt-1 text-xs text-brand-slate" role="status" aria-live="polite" data-save-message></p>
+                    <p class="sr-only" role="status" aria-live="polite" data-save-message></p>
                 </div>
 
                 <div class="rounded-xl bg-white p-5 shadow-card">

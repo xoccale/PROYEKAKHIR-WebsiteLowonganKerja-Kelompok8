@@ -206,6 +206,36 @@ class PublicPagesTest extends TestCase
             ->assertSee(route('logout'), false);
     }
 
+    public function test_job_save_buttons_render_distinct_icons_and_styles_for_saved_vs_unsaved(): void
+    {
+        $category = JobCategory::factory()->create();
+        $company = $this->company(CompanyVerificationStatus::Verified);
+        $unsavedJob = $this->job($company, $category, ['title' => 'Lowongan Belum Disimpan']);
+        $savedJob = $this->job($company, $category, ['title' => 'Lowongan Sudah Disimpan']);
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        $seeker->savedJobListings()->attach($savedJob->id);
+
+        $this->actingAs($seeker)
+            ->get(route('jobs.index'))
+            ->assertOk()
+            ->assertSee('bookmark_added')
+            ->assertSee("font-variation-settings: 'FILL' 1", false)
+            ->assertSee("font-variation-settings: 'FILL' 0", false)
+            ->assertSee('bg-brand-blue text-white', false);
+
+        $this->actingAs($seeker)
+            ->get(route('jobs.show', $savedJob->slug))
+            ->assertOk()
+            ->assertSee('bookmark_added')
+            ->assertSee('Tersimpan');
+
+        $this->actingAs($seeker)
+            ->get(route('jobs.show', $unsavedJob->slug))
+            ->assertOk()
+            ->assertSee('Simpan lowongan')
+            ->assertSee("font-variation-settings: 'FILL' 0", false);
+    }
+
     private function company(CompanyVerificationStatus $status): Company
     {
         $user = User::factory()->recruiter()->create();

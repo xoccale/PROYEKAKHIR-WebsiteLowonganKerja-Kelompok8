@@ -93,7 +93,7 @@
                 </div>
 
                 <p class="mb-3 min-h-6 text-sm text-red-700" role="status" aria-live="polite" data-search-error></p>
-                <p class="mb-3 text-sm text-brand-blue" role="status" aria-live="polite" data-save-message></p>
+                <p class="sr-only" role="status" aria-live="polite" data-save-message></p>
                 <div class="space-y-4" data-job-results>
                     @forelse ($jobs as $job)
                         <x-public-job-card :job="$job" :saved="in_array($job->id, $savedJobIds, true)" />
