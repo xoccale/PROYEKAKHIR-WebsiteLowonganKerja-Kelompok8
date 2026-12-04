@@ -157,8 +157,8 @@ function showDocument(label, url, previewable, isImage) {
                     </li>
                 </ol>
 
-                <div v-if="application.interview_at || application.recruiter_note" class="mt-5 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-                    <p v-if="application.interview_at" class="flex items-center gap-2 text-xs font-bold text-brand-blue">
+                <div v-if="(application.status === 'interview' && application.interview_at) || application.recruiter_note" class="mt-5 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+                    <p v-if="application.status === 'interview' && application.interview_at" class="flex items-center gap-2 text-xs font-bold text-brand-blue">
                         <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_month</span>
                         <span>Jadwal Wawancara: {{ formatDate(application.interview_at) }}</span>
                     </p>
@@ -224,8 +224,8 @@ function showDocument(label, url, previewable, isImage) {
                     </div>
                 </dl>
 
-                <section v-if="selectedApplication.interview_at || selectedApplication.recruiter_note" class="mt-4 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-                    <p v-if="selectedApplication.interview_at" class="flex items-center gap-2 text-sm font-bold text-brand-blue">
+                <section v-if="(selectedApplication.status === 'interview' && selectedApplication.interview_at) || selectedApplication.recruiter_note" class="mt-4 space-y-2 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
+                    <p v-if="selectedApplication.status === 'interview' && selectedApplication.interview_at" class="flex items-center gap-2 text-sm font-bold text-brand-blue">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
                         <span>Jadwal Wawancara: {{ formatDate(selectedApplication.interview_at) }}</span>
                     </p>

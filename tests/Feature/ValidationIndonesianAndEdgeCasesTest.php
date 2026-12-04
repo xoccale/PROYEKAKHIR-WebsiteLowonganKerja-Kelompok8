@@ -217,7 +217,7 @@ class ValidationIndonesianAndEdgeCasesTest extends TestCase
         $response = $this->actingAs($recruiter)->patch(route('recruiter.applicants.update', $application), [
             'status' => 'invalid-status',
             'recruiter_note' => '',
-            'interview_at' => now()->subHour()->format('Y-m-d\TH:i'),
+            'interview_at' => 'bukan-tanggal',
         ]);
 
         $response->assertSessionHasErrors(['status', 'recruiter_note', 'interview_at']);
@@ -225,6 +225,15 @@ class ValidationIndonesianAndEdgeCasesTest extends TestCase
         foreach (['status', 'recruiter_note', 'interview_at'] as $field) {
             $this->assertIndonesianError($errors->first($field));
         }
+
+        // When status is interview, interview_at is required and must not be in the past
+        $interviewPast = $this->actingAs($recruiter)->patch(route('recruiter.applicants.update', $application), [
+            'status' => ApplicationStatus::Interview->value,
+            'recruiter_note' => 'Jadwal wawancara.',
+            'interview_at' => now()->subHour()->format('Y-m-d\TH:i'),
+        ]);
+        $interviewPast->assertSessionHasErrors('interview_at');
+        $this->assertIndonesianError(session('errors')->getBag('default')->first('interview_at'));
     }
 
     public function test_seeker_profile_enforces_db_lengths_valid_url_and_indonesian_messages(): void

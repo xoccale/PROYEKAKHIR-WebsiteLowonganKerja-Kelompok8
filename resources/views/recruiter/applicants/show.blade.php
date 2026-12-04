@@ -148,13 +148,18 @@
                 <h2 class="text-base font-bold text-brand-ink">Keputusan &amp; Jadwal Wawancara</h2>
                 <p class="mt-1 text-xs text-brand-slate">Perbarui status lamaran dan berikan catatan untuk pelamar.</p>
 
-                <form method="POST" action="{{ route('recruiter.applicants.update', $application) }}" class="mt-4 space-y-4">
+                <form
+                    method="POST"
+                    action="{{ route('recruiter.applicants.update', $application) }}"
+                    x-data="{ status: @js(old('status', $application->status->value)) }"
+                    class="mt-4 space-y-4"
+                >
                     @csrf
                     @method('PATCH')
 
                     <div>
                         <label for="status" class="mb-1.5 block text-xs font-bold text-brand-ink">Status Lamaran</label>
-                        <select id="status" name="status" class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm font-bold text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
+                        <select id="status" name="status" x-model="status" class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm font-bold text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             @foreach ($statuses as $statusOption)
                                 <option value="{{ $statusOption->value }}" @selected(old('status', $application->status->value) === $statusOption->value)>
                                     {{ $statusOption->label() }}
@@ -164,7 +169,7 @@
                         <x-input-error :messages="$errors->get('status')" class="mt-1" />
                     </div>
 
-                    <div>
+                    <div x-show="status === 'interview'" x-cloak>
                         <label for="interview_at" class="mb-1.5 block text-xs font-bold text-brand-ink">Jadwal Wawancara <span class="text-rose-500">*</span></label>
                         <input
                             id="interview_at"
@@ -172,7 +177,8 @@
                             type="datetime-local"
                             value="{{ old('interview_at', $application->interview_at?->format('Y-m-d\TH:i')) }}"
                             min="{{ now()->addMinute()->startOfMinute()->format('Y-m-d\TH:i') }}"
-                            required
+                            :required="status === 'interview'"
+                            :disabled="status !== 'interview'"
                             class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                         >
                         <x-input-error :messages="$errors->get('interview_at')" class="mt-1" />

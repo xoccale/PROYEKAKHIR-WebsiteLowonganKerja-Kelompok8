@@ -204,15 +204,17 @@
                     <form
                         method="POST"
                         action="{{ route('recruiter.applicants.update', $application) }}"
+                        x-data="{ status: @js($application->status->value) }"
                         class="grid grid-cols-1 gap-2 sm:grid-cols-12 xl:col-span-5"
                     >
                         @csrf
                         @method('PATCH')
 
-                        <div class="sm:col-span-5">
+                        <div :class="status === 'interview' ? 'sm:col-span-5' : 'sm:col-span-12'">
                             <label class="mb-1 block text-[10px] font-bold uppercase text-brand-slate xl:hidden">Status</label>
                             <select
                                 name="status"
+                                x-model="status"
                                 aria-label="Status lamaran {{ $application->user->name }}"
                                 class="h-10 w-full rounded-xl border-slate-200 bg-surface-container-low px-3 text-xs font-bold text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                             >
@@ -224,14 +226,15 @@
                             </select>
                         </div>
 
-                        <div class="sm:col-span-7">
+                        <div x-show="status === 'interview'" x-cloak class="sm:col-span-7">
                             <label class="mb-1 block text-[10px] font-bold uppercase text-brand-slate xl:hidden">Jadwal Wawancara <span class="text-rose-500">*</span></label>
                             <input
                                 type="datetime-local"
                                 name="interview_at"
                                 value="{{ $application->interview_at?->format('Y-m-d\TH:i') }}"
                                 min="{{ now()->addMinute()->startOfMinute()->format('Y-m-d\TH:i') }}"
-                                required
+                                :required="status === 'interview'"
+                                :disabled="status !== 'interview'"
                                 aria-label="Jadwal wawancara {{ $application->user->name }}"
                                 class="h-10 w-full rounded-xl border-slate-200 bg-surface-container-low px-3 text-xs text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                             >

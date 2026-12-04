@@ -77,7 +77,9 @@ class RecruiterApplicantController extends Controller
 
             $application->fill([
                 'recruiter_note' => $validated['recruiter_note'] ?? null,
-                'interview_at' => $validated['interview_at'] ?? null,
+                'interview_at' => $newStatus === ApplicationStatus::Interview
+                    ? ($validated['interview_at'] ?? null)
+                    : null,
             ]);
             $application->status = $newStatus;
             $application->save();

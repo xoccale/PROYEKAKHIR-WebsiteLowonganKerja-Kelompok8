@@ -22,10 +22,17 @@ class UpdateApplicationStatusRequest extends FormRequest
      */
     public function rules(): array
     {
+        $isInterview = $this->input('status') === ApplicationStatus::Interview->value;
+
         return [
             'status' => ['required', Rule::enum(ApplicationStatus::class)],
             'recruiter_note' => ['required', 'string', 'max:2000'],
-            'interview_at' => ['required', 'date', 'after_or_equal:now'],
+            'interview_at' => [
+                Rule::requiredIf($isInterview),
+                'nullable',
+                'date',
+                ...($isInterview ? ['after_or_equal:now'] : []),
+            ],
         ];
     }
 
@@ -40,7 +47,7 @@ class UpdateApplicationStatusRequest extends FormRequest
             'recruiter_note.required' => 'Catatan recruiter wajib diisi agar pelamar memahami tindak lanjut lamaran.',
             'recruiter_note.string' => 'Catatan recruiter harus berupa teks yang valid.',
             'recruiter_note.max' => 'Catatan recruiter maksimal 2000 karakter.',
-            'interview_at.required' => 'Jadwal wawancara wajib diisi.',
+            'interview_at.required' => 'Jadwal wawancara wajib diisi ketika status lamaran adalah Wawancara.',
             'interview_at.date' => 'Format tanggal dan waktu jadwal wawancara tidak valid.',
             'interview_at.after_or_equal' => 'Jadwal wawancara tidak boleh menggunakan waktu yang sudah lewat.',
         ];

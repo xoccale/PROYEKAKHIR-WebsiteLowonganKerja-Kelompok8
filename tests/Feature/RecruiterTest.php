@@ -449,6 +449,19 @@ class RecruiterTest extends TestCase
             'changed_by' => $recruiter->id,
         ]);
 
+        // Updating status to accepted does not require interview_at and clears any previous interview_at
+        $this->actingAs($recruiter)
+            ->patch(route('recruiter.applicants.update', $application), [
+                'status' => ApplicationStatus::Accepted->value,
+                'recruiter_note' => 'Selamat Anda diterima.',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $application->refresh();
+        $this->assertSame(ApplicationStatus::Accepted, $application->status);
+        $this->assertNull($application->interview_at);
+
         // Authorized CV download
         $download = $this->actingAs($recruiter)->get(route('recruiter.applicants.cv', $application));
         $download->assertOk();
