@@ -127,6 +127,8 @@
 
             @yield('seeker-content')
         </main>
+
+        @include('layouts.partials.footer')
     </div>
     </div>
 @endsection

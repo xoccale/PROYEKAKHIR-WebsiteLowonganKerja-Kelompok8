@@ -316,6 +316,24 @@ class SeekerApplicationTest extends TestCase
             ->assertSee('value="081234567890"', false);
     }
 
+    public function test_application_create_page_renders_footer_inside_sidebar_offset_container(): void
+    {
+        [, $jobListing] = $this->createJobListing();
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+
+        $response = $this->actingAs($seeker)
+            ->get(route('seeker.applications.create', $jobListing))
+            ->assertOk();
+
+        $html = $response->getContent();
+        $this->assertSame(1, substr_count($html, '<footer'));
+        $plPos = strpos($html, 'lg:pl-64');
+        $footerPos = strpos($html, '<footer');
+        $this->assertNotFalse($plPos);
+        $this->assertNotFalse($footerPos);
+        $this->assertGreaterThan($plPos, $footerPos);
+    }
+
     private function createJobListing(): array
     {
         $recruiter = User::factory()->recruiter()->create();

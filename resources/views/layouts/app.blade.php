@@ -41,7 +41,9 @@
                     {{ $slot }}
                 @endisset
             </main>
-            @include('layouts.partials.footer')
+            @unless (request()->routeIs('seeker.*'))
+                @include('layouts.partials.footer')
+            @endunless
         </div>
         @stack('scripts')
     </body>
