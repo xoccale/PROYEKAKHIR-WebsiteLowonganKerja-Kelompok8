@@ -4,6 +4,7 @@
 
 @section('recruiter-content')
     @include('recruiter.partials.verification-banner', ['company' => $company])
+    @include('recruiter.partials.quota-banner', ['quotaSummary' => $quotaSummary])
 
     <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>

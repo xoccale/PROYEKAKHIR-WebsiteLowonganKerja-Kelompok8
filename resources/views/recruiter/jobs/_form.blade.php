@@ -169,6 +169,12 @@
                     <p class="mt-0.5 text-xs font-semibold text-amber-800">
                         Perusahaan belum diverifikasi admin: status <strong>Aktif (Publik)</strong> terkunci sampai verifikasi disetujui.
                     </p>
+                @elseif (! ($canPublishByQuota ?? true))
+                    <p class="mt-0.5 text-xs font-semibold text-rose-800">
+                        Kuota gratis 5 lowongan telah habis: simpan sebagai <strong>Draft</strong> atau
+                        <a href="{{ route('recruiter.billing.index') }}" class="underline hover:text-rose-950">upgrade paket Bulanan / Tahunan</a>
+                        untuk mempublikasikan lowongan.
+                    </p>
                 @endif
             </div>
         </div>
@@ -177,7 +183,7 @@
             @foreach ($statuses as $statusOption)
                 @php
                     $isActiveOption = $statusOption === \App\Enums\JobListingStatus::Active;
-                    $isLocked = $isActiveOption && ! $company->isVerified();
+                    $isLocked = $isActiveOption && (! $company->isVerified() || ! ($canPublishByQuota ?? true));
                 @endphp
                 <label class="relative flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition {{ $isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-50 opacity-70' : 'border-slate-200 bg-surface-container-low hover:border-brand-blue' }}">
                     <input
@@ -194,7 +200,13 @@
                             @if ($statusOption->value === 'draft')
                                 Simpan pribadi, belum tampil ke pencari kerja.
                             @elseif ($statusOption->value === 'active')
-                                {{ $isLocked ? 'Butuh verifikasi admin terlebih dahulu.' : 'Publikasikan dan terima lamaran.' }}
+                                @if (! $company->isVerified())
+                                    Butuh verifikasi admin terlebih dahulu.
+                                @elseif (! ($canPublishByQuota ?? true))
+                                    Kuota gratis habis. Upgrade paket untuk publikasi.
+                                @else
+                                    Publikasikan dan terima lamaran.
+                                @endif
                             @else
                                 Hentikan penerimaan lamaran baru.
                             @endif

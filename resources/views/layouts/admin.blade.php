@@ -102,6 +102,19 @@
                                 <span class="material-symbols-outlined text-[20px]">description</span>
                                 Lamaran
                             </a>
+                            <a
+                                href="{{ route('admin.subscriptions.index') }}"
+                                class="flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm transition {{ request()->routeIs('admin.subscriptions.*') ? 'bg-primary font-bold text-white shadow-sm' : 'font-semibold text-on-primary-container hover:bg-primary hover:text-white' }}"
+                            >
+                                <span class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                                    Pembayaran Paket
+                                </span>
+                                @php $pendingSubsSidebar = \App\Models\CompanySubscription::where('status', \App\Enums\SubscriptionStatus::Pending->value)->count(); @endphp
+                                @if ($pendingSubsSidebar > 0)
+                                    <span class="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">{{ $pendingSubsSidebar }}</span>
+                                @endif
+                            </a>
                         </div>
                     </div>
 

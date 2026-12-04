@@ -8,12 +8,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Company;
 use App\Models\JobListing;
+use App\Services\RecruiterQuotaService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class RecruiterDashboardController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request, RecruiterQuotaService $quotaService): View
     {
         $company = $this->resolveCompany($request);
 
@@ -77,6 +78,7 @@ class RecruiterDashboardController extends Controller
 
         return view('recruiter.dashboard', [
             'company' => $company,
+            'quotaSummary' => $quotaService->summary($company),
             'stats' => [
                 'active_jobs' => $activeJobsCount,
                 'draft_jobs' => $draftJobsCount,

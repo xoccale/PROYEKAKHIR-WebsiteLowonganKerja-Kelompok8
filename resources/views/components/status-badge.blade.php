@@ -14,6 +14,7 @@
         'active' => ['Aktif', 'border-emerald-200 bg-emerald-50 text-emerald-700'],
         'draft' => ['Draft', 'border-slate-200 bg-slate-50 text-brand-slate'],
         'closed' => ['Ditutup', 'border-slate-200 bg-slate-50 text-brand-slate'],
+        'expired' => ['Berakhir', 'border-slate-200 bg-slate-50 text-brand-slate'],
     ];
     [$label, $classes] = $statuses[$statusValue] ?? [str($statusValue)->headline(), 'border-slate-200 bg-slate-50 text-brand-slate'];
 @endphp

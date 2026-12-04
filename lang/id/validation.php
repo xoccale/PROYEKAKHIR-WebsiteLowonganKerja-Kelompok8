@@ -96,5 +96,10 @@ return [
         'cover_letter' => 'surat lamaran',
         'contact_email' => 'email kontak',
         'contact_phone' => 'nomor telepon kontak',
+        'subscription_plan_id' => 'paket langganan',
+        'sender_name' => 'nama pengirim',
+        'payment_note' => 'catatan pembayaran',
+        'payment_proof' => 'bukti pembayaran',
+        'admin_note' => 'alasan penolakan',
     ],
 ];

@@ -9,15 +9,26 @@
             <h1 class="text-2xl font-bold text-brand-ink">Selamat datang, {{ auth()->user()->name }}! 👋</h1>
             <p class="text-sm text-brand-slate">{{ now()->translatedFormat('l, d F Y') }} — Panel Administrasi PloyeeHub</p>
         </div>
-        @if ($pendingCompanies > 0)
-            <a
-                href="{{ route('admin.companies.index', ['status' => 'pending']) }}"
-                class="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100"
-            >
-                <span class="material-symbols-outlined text-[18px]">pending_actions</span>
-                {{ $pendingCompanies }} perusahaan menunggu verifikasi
-            </a>
-        @endif
+        <div class="flex flex-wrap items-center gap-2">
+            @if ($pendingCompanies > 0)
+                <a
+                    href="{{ route('admin.companies.index', ['status' => 'pending']) }}"
+                    class="inline-flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-700 ring-1 ring-amber-200 hover:bg-amber-100"
+                >
+                    <span class="material-symbols-outlined text-[18px]">pending_actions</span>
+                    {{ $pendingCompanies }} perusahaan menunggu verifikasi
+                </a>
+            @endif
+            @if ($pendingSubscriptions > 0)
+                <a
+                    href="{{ route('admin.subscriptions.index', ['status' => 'pending']) }}"
+                    class="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2.5 text-sm font-bold text-primary ring-1 ring-blue-200 hover:bg-blue-100"
+                >
+                    <span class="material-symbols-outlined text-[18px]">payments</span>
+                    {{ $pendingSubscriptions }} pembayaran paket menunggu verifikasi
+                </a>
+            @endif
+        </div>
     </div>
 
     {{-- Stat Cards --}}

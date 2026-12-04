@@ -6,6 +6,7 @@ use App\Enums\EmploymentType;
 use App\Enums\JobListingStatus;
 use App\Enums\WorkSystem;
 use App\Models\JobListing;
+use App\Services\RecruiterQuotaService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -65,6 +66,21 @@ class StoreJobListingRequest extends FormRequest
                     && (int) $maximum < (int) $minimum
                 ) {
                     $validator->errors()->add('salary_max', 'Gaji maksimum harus lebih besar atau sama dengan gaji minimum.');
+                }
+
+                $user = $this->user();
+                $company = $user?->company;
+                $targetStatus = $this->input('status', $listing instanceof JobListing ? $listing->status->value : JobListingStatus::Draft->value);
+                $quotaService = app(RecruiterQuotaService::class);
+
+                if (
+                    $user?->isRecruiter() === true
+                    && $company !== null
+                    && $company->isVerified()
+                    && $targetStatus === JobListingStatus::Active->value
+                    && ! $quotaService->canPublishJob($company, $listing instanceof JobListing ? $listing : null)
+                ) {
+                    $validator->errors()->add('status', $quotaService->quotaExceededMessage());
                 }
             },
         ];

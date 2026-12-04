@@ -20,7 +20,7 @@
                 <article class="rounded-xl bg-white p-6 shadow-card">
                     <span class="material-symbols-outlined text-3xl text-brand-blue" aria-hidden="true">business_center</span>
                     <h2 class="mt-4 text-lg font-bold text-brand-ink">Untuk perusahaan</h2>
-                    <p class="mt-2 leading-7 text-brand-slate">Buat profil perusahaan, ajukan verifikasi, publikasikan lowongan, dan kelola kandidat melalui dashboard recruiter.</p>
+                    <p class="mt-2 leading-7 text-brand-slate">Buat profil perusahaan, ajukan verifikasi, publikasikan lowongan, dan kelola kandidat melalui dashboard recruiter. Gratis selama masa promo launching hingga 4 Maret 2027, lalu dilanjutkan gratis 5 lowongan pertama serta pilihan paket Bulanan atau Tahunan.</p>
                     <a href="{{ route('register', ['role' => 'recruiter']) }}" class="mt-4 inline-flex min-h-11 items-center font-bold text-brand-blue hover:underline">Daftar sebagai perusahaan</a>
                 </article>
             </div>

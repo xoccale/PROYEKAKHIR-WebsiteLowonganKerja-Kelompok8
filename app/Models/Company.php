@@ -49,6 +49,11 @@ class Company extends Model
         return $this->hasMany(JobListing::class);
     }
 
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(CompanySubscription::class);
+    }
+
     public function isVerified(): bool
     {
         return $this->verification_status === CompanyVerificationStatus::Verified;

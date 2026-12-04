@@ -4,6 +4,7 @@ namespace App\Http\Requests\Recruiter;
 
 use App\Enums\JobListingStatus;
 use App\Models\JobListing;
+use App\Services\RecruiterQuotaService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -56,6 +57,16 @@ class UpdateJobListingStatusRequest extends FormRequest
                         'status',
                         'Lowongan tidak dapat diaktifkan karena batas akhir lamaran sudah lewat. Silakan perbarui batas akhir lamaran terlebih dahulu.'
                     );
+                }
+
+                $quotaService = app(RecruiterQuotaService::class);
+                if (
+                    $this->input('status') === JobListingStatus::Active->value
+                    && $company !== null
+                    && $company->isVerified()
+                    && ! $quotaService->canPublishJob($company, $jobListing instanceof JobListing ? $jobListing : null)
+                ) {
+                    $validator->errors()->add('status', $quotaService->quotaExceededMessage());
                 }
             },
         ];

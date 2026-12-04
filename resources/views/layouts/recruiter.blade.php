@@ -80,6 +80,13 @@
                                     <span class="h-2 w-2 rounded-full {{ $recruiterCompany->isVerified() ? 'bg-emerald-400' : ($recruiterCompany->isRejected() ? 'bg-rose-400' : 'bg-amber-300') }}" title="{{ $recruiterCompany->verification_status->label() }}"></span>
                                 @endif
                             </a>
+                            <a
+                                href="{{ route('recruiter.billing.index') }}"
+                                class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition {{ request()->routeIs('recruiter.billing.*') ? 'bg-primary font-bold text-white shadow-sm' : 'font-semibold text-on-primary-container hover:bg-primary hover:text-white' }}"
+                            >
+                                <span class="material-symbols-outlined text-[20px]">payments</span>
+                                Paket &amp; Tagihan
+                            </a>
                         </div>
                     </div>
 
@@ -184,6 +191,9 @@
                         </a>
                         <a href="{{ route('recruiter.statistics') }}" class="rounded-lg px-3 py-1.5 text-xs font-bold {{ request()->routeIs('recruiter.statistics') ? 'bg-primary-fixed text-primary' : 'text-brand-slate hover:bg-surface-container-low hover:text-brand-ink' }}">
                             Statistik
+                        </a>
+                        <a href="{{ route('recruiter.billing.index') }}" class="rounded-lg px-3 py-1.5 text-xs font-bold {{ request()->routeIs('recruiter.billing.*') ? 'bg-primary-fixed text-primary' : 'text-brand-slate hover:bg-surface-container-low hover:text-brand-ink' }}">
+                            Paket &amp; Tagihan
                         </a>
                     </nav>
                 </div>

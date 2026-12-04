@@ -4,6 +4,7 @@
 
 @section('recruiter-content')
     @include('recruiter.partials.verification-banner', ['company' => $company])
+    @include('recruiter.partials.quota-banner', ['quotaSummary' => $quotaSummary])
 
     <section>
         <nav aria-label="Breadcrumb" class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-brand-slate">

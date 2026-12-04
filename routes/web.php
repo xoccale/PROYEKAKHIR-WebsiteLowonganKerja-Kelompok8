@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminCompanyController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminJobListingController;
+use App\Http\Controllers\Admin\AdminSubscriptionController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\PublicImageController;
 use App\Http\Controllers\PublicCompanyController;
 use App\Http\Controllers\PublicJobController;
 use App\Http\Controllers\Recruiter\RecruiterApplicantController;
+use App\Http\Controllers\Recruiter\RecruiterBillingController;
 use App\Http\Controllers\Recruiter\RecruiterCompanyController;
 use App\Http\Controllers\Recruiter\RecruiterDashboardController;
 use App\Http\Controllers\Recruiter\RecruiterJobListingController;
@@ -91,6 +93,10 @@ Route::middleware(['auth', 'role:recruiter'])
         Route::delete('/company/logo', [RecruiterCompanyController::class, 'destroyLogo'])->name('company.logo.destroy');
         Route::get('/company/nib', [RecruiterCompanyController::class, 'downloadNib'])->name('company.nib');
 
+        Route::get('/billing', [RecruiterBillingController::class, 'index'])->name('billing.index');
+        Route::post('/billing', [RecruiterBillingController::class, 'store'])->name('billing.store');
+        Route::get('/billing/{subscription}/proof', [RecruiterBillingController::class, 'downloadProof'])->name('billing.proof');
+
         Route::get('/jobs', [RecruiterJobListingController::class, 'index'])->name('jobs.index');
         Route::get('/jobs/create', [RecruiterJobListingController::class, 'create'])->name('jobs.create');
         Route::post('/jobs', [RecruiterJobListingController::class, 'store'])->name('jobs.store');
@@ -143,6 +149,12 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/applications', [AdminApplicationController::class, 'index'])->name('applications.index');
         Route::get('/applications/{application}', [AdminApplicationController::class, 'show'])->name('applications.show');
         Route::get('/applications/{application}/cv', [AdminApplicationController::class, 'downloadCv'])->name('applications.cv');
+
+        // Langganan & Pembayaran Paket Recruiter
+        Route::get('/subscriptions', [AdminSubscriptionController::class, 'index'])->name('subscriptions.index');
+        Route::patch('/subscriptions/{subscription}/approve', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
+        Route::patch('/subscriptions/{subscription}/reject', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
+        Route::get('/subscriptions/{subscription}/proof', [AdminSubscriptionController::class, 'downloadProof'])->name('subscriptions.proof');
 
         // Log Aktivitas
         Route::get('/logs', AdminActivityLogController::class)->name('logs.index');

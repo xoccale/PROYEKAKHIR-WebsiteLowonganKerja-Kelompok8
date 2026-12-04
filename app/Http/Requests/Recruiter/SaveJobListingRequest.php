@@ -5,6 +5,8 @@ namespace App\Http\Requests\Recruiter;
 use App\Enums\EmploymentType;
 use App\Enums\JobListingStatus;
 use App\Enums\WorkSystem;
+use App\Models\JobListing;
+use App\Services\RecruiterQuotaService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -58,6 +60,17 @@ class SaveJobListingRequest extends FormRequest
                         'status',
                         'Perusahaan Anda harus diverifikasi admin terlebih dahulu sebelum mempublikasikan lowongan. Simpan sebagai Draft terlebih dahulu.'
                     );
+                }
+
+                $existingJob = $this->route('jobListing');
+                $quotaService = app(RecruiterQuotaService::class);
+                if (
+                    $this->input('status') === JobListingStatus::Active->value
+                    && $company !== null
+                    && $company->isVerified()
+                    && ! $quotaService->canPublishJob($company, $existingJob instanceof JobListing ? $existingJob : null)
+                ) {
+                    $validator->errors()->add('status', $quotaService->quotaExceededMessage());
                 }
 
                 $min = $this->input('salary_min');

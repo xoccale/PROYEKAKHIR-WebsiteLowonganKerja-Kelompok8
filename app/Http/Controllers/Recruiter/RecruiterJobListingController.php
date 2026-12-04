@@ -12,6 +12,7 @@ use App\Models\ActivityLog;
 use App\Models\Company;
 use App\Models\JobCategory;
 use App\Models\JobListing;
+use App\Services\RecruiterQuotaService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +21,7 @@ use Illuminate\Support\Str;
 
 class RecruiterJobListingController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request, RecruiterQuotaService $quotaService): View
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('viewAny', JobListing::class);
@@ -63,6 +64,7 @@ class RecruiterJobListingController extends Controller
 
         return view('recruiter.jobs.index', [
             'company' => $company,
+            'quotaSummary' => $quotaService->summary($company),
             'jobs' => $jobs,
             'categories' => $categories,
             'search' => $search,
@@ -77,13 +79,16 @@ class RecruiterJobListingController extends Controller
         ]);
     }
 
-    public function create(Request $request): View
+    public function create(Request $request, RecruiterQuotaService $quotaService): View
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('create', JobListing::class);
+        $quotaSummary = $quotaService->summary($company);
 
         return view('recruiter.jobs.create', [
             'company' => $company,
+            'quotaSummary' => $quotaSummary,
+            'canPublishByQuota' => $quotaService->canPublishJob($company),
             'job' => new JobListing([
                 'quota' => 1,
                 'show_salary' => true,
@@ -120,15 +125,18 @@ class RecruiterJobListingController extends Controller
             ->with('status', 'Lowongan "'.$job->title.'" berhasil dibuat dengan status '.$status->label().'.');
     }
 
-    public function edit(Request $request, JobListing $jobListing): View
+    public function edit(Request $request, JobListing $jobListing, RecruiterQuotaService $quotaService): View
     {
         $company = $this->resolveCompany($request);
         Gate::authorize('update', $jobListing);
 
         $jobListing->load(['category'])->loadCount('applications');
+        $quotaSummary = $quotaService->summary($company);
 
         return view('recruiter.jobs.edit', [
             'company' => $company,
+            'quotaSummary' => $quotaSummary,
+            'canPublishByQuota' => $quotaService->canPublishJob($company, $jobListing),
             'job' => $jobListing,
             'categories' => JobCategory::query()->orderBy('name')->get(),
             'workSystems' => WorkSystem::cases(),
@@ -195,6 +203,9 @@ class RecruiterJobListingController extends Controller
      */
     private function fillJobListing(JobListing $job, array $validated, bool $showSalary, Company $company): void
     {
+        $salaryMin = $validated['salary_min'] ?? null;
+        $salaryMax = $validated['salary_max'] ?? null;
+
         $job->fill([
             'job_category_id' => (int) $validated['job_category_id'],
             'title' => trim((string) $validated['title']),
@@ -202,8 +213,8 @@ class RecruiterJobListingController extends Controller
             'work_system' => $validated['work_system'],
             'employment_type' => $validated['employment_type'],
             'quota' => (int) $validated['quota'],
-            'salary_min' => $validated['salary_min'] !== null && $validated['salary_min'] !== '' ? (int) $validated['salary_min'] : null,
-            'salary_max' => $validated['salary_max'] !== null && $validated['salary_max'] !== '' ? (int) $validated['salary_max'] : null,
+            'salary_min' => $salaryMin !== null && $salaryMin !== '' ? (int) $salaryMin : null,
+            'salary_max' => $salaryMax !== null && $salaryMax !== '' ? (int) $salaryMax : null,
             'show_salary' => $showSalary,
             'description' => $validated['description'],
             'responsibilities' => $validated['responsibilities'] ?? null,
