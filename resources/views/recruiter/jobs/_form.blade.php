@@ -10,7 +10,7 @@
             <label for="title" class="mb-1.5 block text-xs font-bold text-brand-ink">
                 Judul Posisi / Lowongan <span class="text-brand-orange">*</span>
             </label>
-            <input id="title" name="title" type="text" value="{{ old('title', $job->title) }}" required
+            <input id="title" name="title" type="text" value="{{ old('title', $job->title) }}" required maxlength="255"
                 placeholder="cth. Senior Product Designer"
                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
             <x-input-error :messages="$errors->get('title')" class="mt-1" />
@@ -36,7 +36,7 @@
             <label for="location" class="mb-1.5 block text-xs font-bold text-brand-ink">
                 Lokasi Penempatan <span class="text-brand-orange">*</span>
             </label>
-            <input id="location" name="location" type="text" value="{{ old('location', $job->location) }}" required
+            <input id="location" name="location" type="text" value="{{ old('location', $job->location) }}" required maxlength="120"
                 placeholder="cth. Jakarta Selatan"
                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
             <x-input-error :messages="$errors->get('location')" class="mt-1" />
@@ -108,14 +108,14 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
                 <label for="salary_min" class="mb-1.5 block text-xs font-bold text-brand-ink">Gaji Minimum (Rp)</label>
-                <input id="salary_min" name="salary_min" type="number" min="0" step="100000" value="{{ old('salary_min', $job->salary_min) }}"
+                <input id="salary_min" name="salary_min" type="number" min="0" max="1000000000" step="1" value="{{ old('salary_min', $job->salary_min) }}"
                     placeholder="cth. 8000000"
                     class="h-11 w-full rounded-xl border-slate-300 bg-white px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:ring-brand-support">
                 <x-input-error :messages="$errors->get('salary_min')" class="mt-1" />
             </div>
             <div>
                 <label for="salary_max" class="mb-1.5 block text-xs font-bold text-brand-ink">Gaji Maksimum (Rp)</label>
-                <input id="salary_max" name="salary_max" type="number" min="0" step="100000" value="{{ old('salary_max', $job->salary_max) }}"
+                <input id="salary_max" name="salary_max" type="number" min="0" max="1000000000" step="1" value="{{ old('salary_max', $job->salary_max) }}"
                     placeholder="cth. 15000000"
                     class="h-11 w-full rounded-xl border-slate-300 bg-white px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:ring-brand-support">
                 <x-input-error :messages="$errors->get('salary_max')" class="mt-1" />
@@ -129,7 +129,7 @@
             <label for="description" class="mb-1.5 block text-xs font-bold text-brand-ink">
                 Deskripsi Pekerjaan <span class="text-brand-orange">*</span>
             </label>
-            <textarea id="description" name="description" rows="4" required
+            <textarea id="description" name="description" rows="4" required maxlength="10000"
                 placeholder="Jelaskan ringkasan peran, tujuan posisi, dan tim yang akan bekerja bersama kandidat..."
                 class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">{{ old('description', $job->description) }}</textarea>
             <x-input-error :messages="$errors->get('description')" class="mt-1" />
@@ -137,7 +137,7 @@
 
         <div>
             <label for="responsibilities" class="mb-1.5 block text-xs font-bold text-brand-ink">Tanggung Jawab</label>
-            <textarea id="responsibilities" name="responsibilities" rows="3"
+            <textarea id="responsibilities" name="responsibilities" rows="3" maxlength="10000"
                 placeholder="Daftar tanggung jawab utama pekerjaan..."
                 class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">{{ old('responsibilities', $job->responsibilities) }}</textarea>
             <x-input-error :messages="$errors->get('responsibilities')" class="mt-1" />
@@ -145,7 +145,7 @@
 
         <div>
             <label for="qualifications" class="mb-1.5 block text-xs font-bold text-brand-ink">Kualifikasi</label>
-            <textarea id="qualifications" name="qualifications" rows="3"
+            <textarea id="qualifications" name="qualifications" rows="3" maxlength="10000"
                 placeholder="Pengalaman, keahlian teknis, atau pendidikan yang dibutuhkan..."
                 class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">{{ old('qualifications', $job->qualifications) }}</textarea>
             <x-input-error :messages="$errors->get('qualifications')" class="mt-1" />
@@ -153,7 +153,7 @@
 
         <div>
             <label for="benefits" class="mb-1.5 block text-xs font-bold text-brand-ink">Benefit &amp; Fasilitas</label>
-            <textarea id="benefits" name="benefits" rows="2"
+            <textarea id="benefits" name="benefits" rows="2" maxlength="5000"
                 placeholder="Asuransi kesehatan, tunjangan belajar, fleksibilitas kerja..."
                 class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">{{ old('benefits', $job->benefits) }}</textarea>
             <x-input-error :messages="$errors->get('benefits')" class="mt-1" />

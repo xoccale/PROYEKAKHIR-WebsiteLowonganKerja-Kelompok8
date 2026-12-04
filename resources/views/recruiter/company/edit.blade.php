@@ -69,7 +69,7 @@
                         <label for="name" class="mb-1.5 block text-xs font-bold text-brand-ink">
                             Nama Perusahaan <span class="text-brand-orange">*</span>
                         </label>
-                        <input id="name" name="name" type="text" value="{{ old('name', $company->name) }}" required
+                        <input id="name" name="name" type="text" value="{{ old('name', $company->name) }}" required maxlength="255"
                             class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                         <x-input-error :messages="$errors->get('name')" class="mt-1" />
                     </div>
@@ -77,7 +77,7 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="industry" class="mb-1.5 block text-xs font-bold text-brand-ink">Industri</label>
-                            <input id="industry" name="industry" type="text" value="{{ old('industry', $company->industry) }}"
+                            <input id="industry" name="industry" type="text" value="{{ old('industry', $company->industry) }}" maxlength="100"
                                 placeholder="cth. Teknologi Finansial"
                                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             <x-input-error :messages="$errors->get('industry')" class="mt-1" />
@@ -85,7 +85,7 @@
 
                         <div>
                             <label for="location" class="mb-1.5 block text-xs font-bold text-brand-ink">Kota / Wilayah</label>
-                            <input id="location" name="location" type="text" value="{{ old('location', $company->location) }}"
+                            <input id="location" name="location" type="text" value="{{ old('location', $company->location) }}" maxlength="100"
                                 placeholder="cth. Jakarta Selatan"
                                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             <x-input-error :messages="$errors->get('location')" class="mt-1" />
@@ -94,7 +94,7 @@
 
                     <div>
                         <label for="address" class="mb-1.5 block text-xs font-bold text-brand-ink">Alamat Lengkap Kantor</label>
-                        <input id="address" name="address" type="text" value="{{ old('address', $company->address) }}"
+                        <input id="address" name="address" type="text" value="{{ old('address', $company->address) }}" maxlength="255"
                             placeholder="cth. Jl. Jenderal Sudirman Kav. 52-53, SCBD"
                             class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                         <x-input-error :messages="$errors->get('address')" class="mt-1" />
@@ -103,7 +103,7 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <div>
                             <label for="website" class="mb-1.5 block text-xs font-bold text-brand-ink">Website Resmi</label>
-                            <input id="website" name="website" type="url" value="{{ old('website', $company->website) }}"
+                            <input id="website" name="website" type="url" value="{{ old('website', $company->website) }}" maxlength="255"
                                 placeholder="https://perusahaan.id"
                                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             <x-input-error :messages="$errors->get('website')" class="mt-1" />
@@ -131,7 +131,7 @@
 
                     <div>
                         <label for="description" class="mb-1.5 block text-xs font-bold text-brand-ink">Tentang Perusahaan</label>
-                        <textarea id="description" name="description" rows="4"
+                        <textarea id="description" name="description" rows="4" maxlength="3000"
                             placeholder="Ceritakan visi, misi, produk, dan budaya kerja perusahaan Anda..."
                             class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">{{ old('description', $company->description) }}</textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-1" />
@@ -148,7 +148,7 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="nib_number" class="mb-1.5 block text-xs font-bold text-brand-ink">Nomor Induk Berusaha (NIB)</label>
-                            <input id="nib_number" name="nib_number" type="text" value="{{ old('nib_number', $company->nib_number) }}"
+                            <input id="nib_number" name="nib_number" type="text" inputmode="numeric" maxlength="13" pattern="[0-9]{13}" title="Nomor NIB harus terdiri dari tepat 13 digit angka" value="{{ old('nib_number', $company->nib_number) }}"
                                 placeholder="cth. 1234567890123"
                                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             <x-input-error :messages="$errors->get('nib_number')" class="mt-1" />
@@ -156,8 +156,8 @@
 
                         <div>
                             <label for="npwp_number" class="mb-1.5 block text-xs font-bold text-brand-ink">NPWP Perusahaan</label>
-                            <input id="npwp_number" name="npwp_number" type="text" value="{{ old('npwp_number', $company->npwp_number) }}"
-                                placeholder="cth. 01.234.567.8-901.000"
+                            <input id="npwp_number" name="npwp_number" type="text" inputmode="numeric" maxlength="25" value="{{ old('npwp_number', $company->npwp_number) }}"
+                                placeholder="cth. 0123456789012345 (16 digit)"
                                 class="h-11 w-full rounded-xl border-slate-300 bg-surface-container-low px-3.5 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support">
                             <x-input-error :messages="$errors->get('npwp_number')" class="mt-1" />
                         </div>

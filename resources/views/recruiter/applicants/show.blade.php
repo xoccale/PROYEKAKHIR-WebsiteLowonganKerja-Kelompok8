@@ -185,6 +185,7 @@
                             name="recruiter_note"
                             rows="4"
                             required
+                            maxlength="2000"
                             placeholder="cth. Wawancara user via Google Meet pada Kamis pukul 14:00 WIB. Siapkan portofolio."
                             class="w-full rounded-xl border-slate-300 bg-surface-container-low p-3 text-sm text-brand-ink focus:border-brand-blue focus:bg-white focus:ring-brand-support"
                         >{{ old('recruiter_note', $application->recruiter_note) }}</textarea>

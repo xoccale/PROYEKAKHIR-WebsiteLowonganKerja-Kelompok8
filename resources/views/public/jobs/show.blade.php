@@ -151,14 +151,14 @@
                     </div>
                     <label class="block text-sm font-semibold text-brand-ink">CV (PDF, DOC, DOCX; maksimal 2 MB)
                         <input type="file" name="cv_file" required accept=".pdf,.doc,.docx" class="mt-1 block min-h-12 w-full rounded-lg border border-slate-300 p-2 text-sm">
-                        <span class="text-xs font-normal text-red-700" data-error-for="cv"></span>
+                        <span class="text-xs font-normal text-red-700" data-error-for="cv_file"></span>
                     </label>
                     <label class="block text-sm font-semibold text-brand-ink">Dokumen pendukung (opsional, maksimal 2 MB)
                         <input type="file" name="document_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="mt-1 block min-h-12 w-full rounded-lg border border-slate-300 p-2 text-sm">
-                        <span class="text-xs font-normal text-red-700" data-error-for="document"></span>
+                        <span class="text-xs font-normal text-red-700" data-error-for="document_file"></span>
                     </label>
                     <label class="block text-sm font-semibold text-brand-ink">URL portofolio (opsional)
-                        <input type="url" name="portfolio_url" maxlength="500" placeholder="https://" class="mt-1 min-h-12 w-full rounded-lg border-slate-300">
+                        <input type="url" name="portfolio_url" maxlength="255" placeholder="https://" class="mt-1 min-h-12 w-full rounded-lg border-slate-300">
                         <span class="text-xs font-normal text-red-700" data-error-for="portfolio_url"></span>
                     </label>
                     <label class="block text-sm font-semibold text-brand-ink">Pesan pengantar (maksimal 500 karakter)

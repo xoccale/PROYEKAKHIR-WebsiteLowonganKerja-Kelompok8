@@ -36,11 +36,13 @@ class UpdateApplicationStatusRequest extends FormRequest
     {
         return [
             'status.required' => 'Status lamaran wajib dipilih.',
-            'recruiter_note.required' => 'Catatan recruiter wajib diisi.',
+            'status.*' => 'Pilihan status lamaran tidak valid.',
+            'recruiter_note.required' => 'Catatan recruiter wajib diisi agar pelamar memahami tindak lanjut lamaran.',
+            'recruiter_note.string' => 'Catatan recruiter harus berupa teks yang valid.',
             'recruiter_note.max' => 'Catatan recruiter maksimal 2000 karakter.',
             'interview_at.required' => 'Jadwal wawancara wajib diisi.',
-            'interview_at.date' => 'Format jadwal wawancara tidak valid.',
-            'interview_at.after_or_equal' => 'Jadwal wawancara tidak boleh di waktu yang sudah lewat.',
+            'interview_at.date' => 'Format tanggal dan waktu jadwal wawancara tidak valid.',
+            'interview_at.after_or_equal' => 'Jadwal wawancara tidak boleh menggunakan waktu yang sudah lewat.',
         ];
     }
 }

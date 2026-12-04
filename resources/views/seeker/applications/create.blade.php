@@ -72,7 +72,7 @@
                 <span class="material-symbols-outlined text-brand-blue text-[18px]">description</span>
                 Cover Letter <span class="text-red-500">*</span>
             </h2>
-            <textarea name="cover_letter" rows="8"
+            <textarea name="cover_letter" rows="8" maxlength="500"
                       class="w-full px-4 py-3 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-800 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue outline-none resize-none"
                       placeholder="Ceritakan mengapa Anda tertarik dengan posisi ini dan apa yang membuat Anda menjadi kandidat ideal..."
                       required>{{ old('cover_letter') }}</textarea>
@@ -132,7 +132,7 @@
                 @endif
                 <div class="relative">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">language</span>
-                    <input type="url" name="portfolio_url" value="{{ old('portfolio_url', $profile?->portfolio_url) }}"
+                    <input type="url" name="portfolio_url" maxlength="255" value="{{ old('portfolio_url', $profile?->portfolio_url) }}"
                            class="w-full h-11 pl-10 pr-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-800 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue outline-none"
                            placeholder="https://portfolio.com/username">
                 </div>

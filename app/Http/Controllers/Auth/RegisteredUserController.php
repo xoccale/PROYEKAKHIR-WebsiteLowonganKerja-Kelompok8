@@ -44,31 +44,55 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $rawPhone = preg_replace('/\D+/', '', (string) $request->input('phone'));
+        $trimmedPhone = trim((string) $request->input('phone'));
         $request->merge([
             'email' => Str::lower(trim((string) $request->input('email'))),
-            'phone' => $rawPhone !== '' ? $rawPhone : null,
+            'phone' => $trimmedPhone !== '' ? $trimmedPhone : null,
         ]);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', app()->environment('testing') ? 'email:rfc' : 'email:rfc,dns', 'max:255', 'unique:'.User::class],
+            'email' => [
+                'required',
+                'string',
+                'lowercase',
+                app()->environment('testing') ? 'email:rfc' : 'email:rfc,dns',
+                'regex:/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/',
+                'max:255',
+                'unique:'.User::class,
+            ],
             'phone' => ['required', 'string', 'regex:/^08[0-9]{8,11}$/'],
             'role' => ['nullable', 'string', Rule::in([UserRole::Seeker->value, UserRole::Recruiter->value])],
             'company_name' => ['required_if:role,recruiter', 'nullable', 'string', 'max:255'],
             'company_industry' => ['nullable', 'string', 'max:100'],
             'company_location' => ['nullable', 'string', 'max:100'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
         ], [
-            'email.email' => 'Format alamat email tidak valid atau domain tidak ditemukan.',
-            'email.unique' => 'Alamat email ini sudah terdaftar.',
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'name.string' => 'Nama lengkap harus berupa teks yang valid.',
+            'name.max' => 'Nama lengkap maksimal 255 karakter.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.string' => 'Alamat email harus berupa teks yang valid.',
+            'email.lowercase' => 'Alamat email harus menggunakan huruf kecil.',
+            'email.email' => 'Format alamat email tidak valid atau domain email tidak ditemukan.',
+            'email.regex' => 'Alamat email harus menyertakan domain yang lengkap (contoh: nama@domain.com).',
+            'email.max' => 'Alamat email maksimal 255 karakter.',
+            'email.unique' => 'Alamat email ini sudah terdaftar. Silakan masuk atau gunakan email lain.',
             'phone.required' => 'Nomor telepon wajib diisi.',
-            'phone.regex' => 'Nomor telepon harus diawali 08 dan terdiri dari 10 hingga 13 digit angka.',
-            'password.required' => 'Kata sandi wajib diisi.',
-            'password.min' => 'Kata sandi harus terdiri dari minimal 8 karakter.',
-            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'phone.string' => 'Nomor telepon harus berupa teks angka yang valid.',
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka (tanpa spasi, tanda hubung, atau huruf), harus diawali 08, dan terdiri dari 10 hingga 13 digit (contoh: 081234567890).',
+            'role.in' => 'Peran akun yang dipilih tidak valid. Pilih Pencari Kerja atau Recruiter.',
             'company_name.required_if' => 'Nama perusahaan wajib diisi untuk akun recruiter.',
-            'role.in' => 'Peran akun yang dipilih tidak valid.',
+            'company_name.string' => 'Nama perusahaan harus berupa teks yang valid.',
+            'company_name.max' => 'Nama perusahaan maksimal 255 karakter.',
+            'company_industry.string' => 'Bidang industri perusahaan harus berupa teks yang valid.',
+            'company_industry.max' => 'Bidang industri perusahaan maksimal 100 karakter.',
+            'company_location.string' => 'Lokasi perusahaan harus berupa teks yang valid.',
+            'company_location.max' => 'Lokasi perusahaan maksimal 100 karakter.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.string' => 'Kata sandi harus berupa teks yang valid.',
+            'password.min' => 'Kata sandi harus terdiri dari minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok dengan kata sandi yang diisi.',
         ]);
 
         $role = UserRole::from($validated['role'] ?? UserRole::Seeker->value);

@@ -86,6 +86,11 @@ class SeekerWorkspaceController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'string', Rule::in($statuses)],
             'sort' => ['nullable', 'string', Rule::in(['newest', 'oldest'])],
+        ], [
+            'q.string' => 'Kata kunci pencarian harus berupa teks yang valid.',
+            'q.max' => 'Kata kunci pencarian maksimal 100 karakter.',
+            'status.in' => 'Filter status lamaran tidak valid.',
+            'sort.in' => 'Pilihan urutan lamaran tidak valid.',
         ]);
 
         $user = $request->user();

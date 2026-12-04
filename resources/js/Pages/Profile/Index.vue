@@ -85,7 +85,8 @@ function deletePhoto() {
                     </label>
                     <label class="block">
                         <span class="mb-1.5 block font-semibold">Nomor telepon</span>
-                        <input v-model="form.phone" type="tel" inputmode="numeric" maxlength="13"
+                        <input v-model="form.phone" type="tel" inputmode="numeric" minlength="10" maxlength="13" pattern="[0-9]{10,13}"
+                               title="Masukkan 10 hingga 13 digit angka (contoh: 081234567890)."
                                class="min-h-11 w-full rounded-xl border-slate-200">
                         <span v-if="form.errors.phone" class="mt-1 block text-sm text-red-700">{{ form.errors.phone }}</span>
                     </label>
@@ -121,7 +122,7 @@ function deletePhoto() {
                     </label>
                     <label class="block">
                         <span class="mb-1.5 block font-semibold">Pendidikan</span>
-                        <textarea v-model="form.education" rows="3" maxlength="1000"
+                        <textarea v-model="form.education" rows="3" maxlength="255"
                                   class="w-full rounded-xl border-slate-200"></textarea>
                         <span v-if="form.errors.education" class="mt-1 block text-sm text-red-700">{{ form.errors.education }}</span>
                     </label>
@@ -133,7 +134,7 @@ function deletePhoto() {
                     </label>
                     <label class="block md:col-span-2">
                         <span class="mb-1.5 block font-semibold">URL portofolio</span>
-                        <input v-model="form.portfolio_url" type="url" maxlength="500" placeholder="https://"
+                        <input v-model="form.portfolio_url" type="url" maxlength="255" placeholder="https://"
                                class="min-h-11 w-full rounded-xl border-slate-200">
                         <span v-if="form.errors.portfolio_url" class="mt-1 block text-sm text-red-700">{{ form.errors.portfolio_url }}</span>
                     </label>
