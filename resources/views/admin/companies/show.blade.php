@@ -175,9 +175,6 @@
                     <p class="text-sm font-bold text-brand-ink">{{ $company->user->name }}</p>
                     <p class="text-xs text-brand-slate">{{ $company->user->email }}</p>
                     <p class="mt-1 text-xs text-brand-slate">{{ $company->user->phone ?: 'Telepon belum diisi' }}</p>
-                    <a href="{{ route('admin.users.edit', $company->user) }}" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
-                        Kelola Akun Pengguna →
-                    </a>
                 @else
                     <p class="text-xs text-brand-slate">Data recruiter tidak tersedia.</p>
                 @endif

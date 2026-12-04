@@ -138,6 +138,7 @@
                                 <td class="px-5 py-4 align-top text-xs">
                                     <p class="font-semibold text-brand-ink">{{ $company->user?->name ?? '—' }}</p>
                                     <p class="text-brand-slate">{{ $company->user?->email ?? '—' }}</p>
+                                    <p class="text-brand-slate">{{ $company->user?->phone ?: '—' }}</p>
                                 </td>
                                 <td class="px-5 py-4 align-top text-right">
                                     <div class="flex flex-wrap items-center justify-end gap-1.5">

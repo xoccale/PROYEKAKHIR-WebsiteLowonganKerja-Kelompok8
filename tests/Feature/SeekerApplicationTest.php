@@ -281,6 +281,41 @@ class SeekerApplicationTest extends TestCase
         Storage::disk('local')->assertExists($application->cv_path);
     }
 
+    public function test_registered_seeker_phone_autofills_profile_and_application_form(): void
+    {
+        [, $jobListing] = $this->createJobListing();
+        $password = \Illuminate\Support\Str::random(32);
+
+        $this->post('/register', [
+            'name' => 'Pelamar Otomatis',
+            'email' => 'otomatis@example.test',
+            'phone' => '081234567890',
+            'role' => 'seeker',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ])->assertRedirect(route('app.dashboard', absolute: false));
+
+        $this->get(route('app.profile'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Profile/Index')
+                ->where('profile.phone', '081234567890')
+                ->where('auth.user.phone', '081234567890')
+                ->etc());
+
+        $this->get(route('seeker.applications.create', $jobListing))
+            ->assertOk()
+            ->assertSee('value="081234567890"', false);
+
+        // Even if applicantProfile.phone is empty string, user.phone still autofills the application form
+        $user = User::query()->where('email', 'otomatis@example.test')->firstOrFail();
+        $user->applicantProfile()->update(['phone' => '']);
+
+        $this->get(route('seeker.applications.create', $jobListing))
+            ->assertOk()
+            ->assertSee('value="081234567890"', false);
+    }
+
     private function createJobListing(): array
     {
         $recruiter = User::factory()->recruiter()->create();

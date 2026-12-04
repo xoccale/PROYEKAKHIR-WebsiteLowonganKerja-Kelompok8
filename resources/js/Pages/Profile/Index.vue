@@ -11,7 +11,7 @@ const props = defineProps({
 const page = usePage();
 const form = useForm({
     name: page.props.auth.user.name,
-    phone: props.profile.phone,
+    phone: props.profile.phone || page.props.auth.user.phone || '',
     location: props.profile.location,
     headline: props.profile.headline,
     bio: props.profile.bio,

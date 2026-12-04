@@ -145,7 +145,7 @@
                             <span class="text-xs font-normal text-red-700" data-error-for="contact_email"></span>
                         </label>
                         <label class="block text-sm font-semibold text-brand-ink">Nomor telepon
-                            <input type="tel" name="contact_phone" required minlength="10" maxlength="13" pattern="[0-9]{10,13}" value="{{ old('contact_phone', auth()->user()->phone) }}" class="mt-1 min-h-12 w-full rounded-lg border-slate-300">
+                            <input type="tel" name="contact_phone" required minlength="10" maxlength="13" pattern="[0-9]{10,13}" value="{{ old('contact_phone', auth()->user()->applicantProfile?->phone ?: auth()->user()->phone) }}" class="mt-1 min-h-12 w-full rounded-lg border-slate-300">
                             <span class="text-xs font-normal text-red-700" data-error-for="contact_phone"></span>
                         </label>
                     </div>

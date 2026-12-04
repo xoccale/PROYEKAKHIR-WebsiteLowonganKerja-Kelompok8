@@ -84,7 +84,7 @@
                         <label for="phone" class="mb-1.5 block text-xs font-semibold text-slate-700">Nomor Telepon</label>
                         <input id="phone" name="phone" type="tel" inputmode="numeric" minlength="10" maxlength="13" pattern="[0-9]{10,13}"
                                title="Masukkan 10 sampai 13 digit angka."
-                               value="{{ old('phone', $profile->phone ?? $user->phone) }}"
+                               value="{{ old('phone', $profile->phone ?: $user->phone) }}"
                                class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm">
                         @error('phone') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>

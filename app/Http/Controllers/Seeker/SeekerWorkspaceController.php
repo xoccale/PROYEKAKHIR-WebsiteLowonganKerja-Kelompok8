@@ -163,7 +163,7 @@ class SeekerWorkspaceController extends Controller
 
         return Inertia::render('Profile/Index', [
             'profile' => [
-                'phone' => $profile?->phone ?: $user->phone,
+                'phone' => filled($profile?->phone) ? $profile->phone : ($user->phone ?? ''),
                 'location' => $profile?->location ?? '',
                 'headline' => $profile?->headline ?? '',
                 'bio' => $profile?->bio ?? '',

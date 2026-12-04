@@ -183,7 +183,11 @@ class AdminTest extends TestCase
         Storage::disk('local')->put('private/companies/nib/sample.pdf', 'pdf-content');
 
         $admin = $this->createAdmin();
-        $company = Company::factory()->create([
+        $recruiter = User::factory()->recruiter()->create([
+            'email' => 'pic@sinarharapan.test',
+            'phone' => '081298765432',
+        ]);
+        $company = Company::factory()->for($recruiter)->create([
             'name' => 'PT Sinar Harapan',
             'website' => 'javascript:alert(1)',
             'verification_status' => CompanyVerificationStatus::Pending,
@@ -193,12 +197,18 @@ class AdminTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.companies.index', ['status' => 'pending']))
             ->assertOk()
-            ->assertSee('PT Sinar Harapan');
+            ->assertSee('PT Sinar Harapan')
+            ->assertSee('pic@sinarharapan.test')
+            ->assertSee('081298765432');
 
         $this->actingAs($admin)
             ->get(route('admin.companies.show', $company))
             ->assertOk()
             ->assertSee('PT Sinar Harapan')
+            ->assertSee('pic@sinarharapan.test')
+            ->assertSee('081298765432')
+            ->assertDontSee('Kelola Akun Pengguna')
+            ->assertDontSee(route('admin.users.edit', $recruiter), false)
             ->assertDontSee('href="javascript:alert(1)"', false);
 
         $this->actingAs($admin)

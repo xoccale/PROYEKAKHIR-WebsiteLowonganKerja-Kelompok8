@@ -57,7 +57,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor Telepon <span class="text-red-500">*</span></label>
-                    <input type="tel" name="contact_phone" value="{{ old('contact_phone', $profile?->phone ?? auth()->user()->phone) }}"
+                    <input type="tel" name="contact_phone" value="{{ old('contact_phone', $profile?->phone ?: auth()->user()->phone) }}"
                            inputmode="numeric" minlength="10" maxlength="13" pattern="[0-9]{10,13}"
                            class="w-full h-11 px-4 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-800 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue outline-none"
                            placeholder="081234567890" title="Masukkan 10 sampai 13 digit angka." required>

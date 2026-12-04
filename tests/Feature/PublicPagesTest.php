@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\CompanyVerificationStatus;
 use App\Enums\EmploymentType;
+use App\Enums\UserRole;
 use App\Enums\WorkSystem;
 use App\Models\Application;
 use App\Models\Company;
@@ -185,6 +186,24 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Anda sudah melamar pada lowongan ini.')
             ->assertSee('role="alert"', false);
+    }
+
+    public function test_public_navbar_hides_logout_button_for_authenticated_seekers_only(): void
+    {
+        $seeker = User::factory()->create(['role' => UserRole::Seeker]);
+        $recruiter = User::factory()->recruiter()->create();
+
+        $this->actingAs($seeker)
+            ->get(route('jobs.index'))
+            ->assertOk()
+            ->assertSee('Kembali ke Halaman Utama')
+            ->assertDontSee(route('logout'), false);
+
+        $this->actingAs($recruiter)
+            ->get(route('jobs.index'))
+            ->assertOk()
+            ->assertSee('Dashboard Recruiter')
+            ->assertSee(route('logout'), false);
     }
 
     private function company(CompanyVerificationStatus $status): Company

@@ -76,7 +76,7 @@ class SeekerProfileController extends Controller
         $newCvPath = null;
         $phone = filled($validated['phone'] ?? null)
             ? $validated['phone']
-            : $user->phone;
+            : ($user->phone ?: $profile->phone);
 
         $profileData = [
             'phone' => $phone,

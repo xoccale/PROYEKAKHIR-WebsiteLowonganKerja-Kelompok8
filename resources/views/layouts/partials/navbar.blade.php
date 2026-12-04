@@ -52,10 +52,12 @@
                 @else
                     <a href="{{ route('app.dashboard') }}" class="hidden min-h-11 items-center rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50 lg:inline-flex">Kembali ke Halaman Utama</a>
                 @endif
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="min-h-11 rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50">Keluar</button>
-                </form>
+                @unless (auth()->user()->isSeeker())
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="min-h-11 rounded-lg px-3 font-semibold text-brand-blue hover:bg-blue-50">Keluar</button>
+                    </form>
+                @endunless
             @else
                 <a href="{{ route('login') }}" class="hidden min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-brand-blue hover:bg-blue-50 sm:inline-flex">Masuk</a>
                 <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center rounded-lg bg-brand-orange px-3 font-bold text-brand-ink hover:bg-orange-500 sm:px-4">Daftar</a>

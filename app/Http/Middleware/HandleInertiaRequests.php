@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
         if ($userData !== null) {
             $profile = $user->applicantProfile;
             $fileStorage = app(FileStorageService::class);
-            $userData['phone'] = $profile?->phone ?: $user->phone;
+            $userData['phone'] = filled($profile?->phone) ? $profile->phone : $user->phone;
             $userData['photo_url'] = $fileStorage->publicUrl($profile?->photo_path);
             $userData['headline'] = $profile?->headline;
         }
