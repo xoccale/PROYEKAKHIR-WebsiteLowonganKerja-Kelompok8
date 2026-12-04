@@ -2,90 +2,136 @@
 
 **Your Next Career Chapter Starts Here.**
 
-PloyeeHub adalah aplikasi pencarian kerja dengan halaman publik, workspace Job Seeker, panel Recruiter, panel Admin, serta API v1. Aplikasi menggunakan Laravel dan mempertahankan halaman Blade bersama workspace Inertia/Vue.
+PloyeeHub adalah aplikasi portal lowongan kerja dan rekrutmen berbasis **Laravel 13**, **Blade**, dan **Inertia.js (Vue 3)** dengan API v1 (`/api/v1`). Aplikasi ini menghubungkan **Pencari Kerja (Job Seeker)**, **Recruiter / Perusahaan**, dan **Admin** dalam satu platform.
 
-## Teknologi dan versi yang diverifikasi
+---
 
-- Laravel Framework 13.44.1; PHP lokal 8.3.24; kebutuhan PHP proyek `^8.3`.
-- Breeze 2.4.2 (Blade), Spatie Laravel Permission 8.5.2, Sanctum 4.5.0.
-- Tailwind CSS 3.4.19, Alpine.js 3.17.5, Vue 3.5.46, Inertia Laravel 3.8.0, Inertia Vue 3.11.0.
-- Vite 8.3.8, Node.js lokal 24.21.0, npm 12.2.2.
-- Plus Jakarta Sans 5.3.0 dan Material Symbols 0.49.0, keduanya dibundel dari npm.
-- MySQL/MariaDB is the configured local application database; feature tests use in-memory SQLite. Production target is Supabase PostgreSQL.
-- Vercel config targets `vercel-php@0.8.0` in `sin1`. Its PHP compatibility is listed by the runtime project, but this application has not been deployed or verified on Vercel.
+## Link Hosting / Deploy
 
-## Fitur
+- **Production URL (Vercel):** https://proyekakhir-website-lowongan-kerja.vercel.app
 
-- Halaman publik: beranda, pencarian lowongan dengan filter/paginasi, detail lowongan, direktori dan profil perusahaan terverifikasi, serta Tentang Kami.
-- API `/api/v1`: login/token, kategori, pencarian/detail lowongan, perusahaan terverifikasi, autentikasi pengguna, simpan lowongan, dan lamaran.
-- Job Seeker: dashboard, tracker Lamaran Saya, lowongan tersimpan, serta edit profil dan dokumen.
-- Recruiter: profil perusahaan, pengelolaan lowongan, dashboard/statistik, pelamar, status lamaran, dan unduhan berkas terotorisasi.
-- Admin: dashboard, pengguna, kategori, lowongan, lamaran, verifikasi perusahaan, dan log aktivitas.
-- Penyimpanan publik dan privat dapat dipilih terpisah. CV dan dokumen privat diakses melalui controller yang memeriksa otorisasi.
+---
 
-## Menjalankan secara lokal
+## Teknologi Utama
 
-Prasyarat: PHP 8.3+, Composer, Node.js 20+ (versi 24 direkomendasikan), dan MySQL/MariaDB.
+- **Backend:** PHP `^8.3`, Laravel Framework `13.x`, Laravel Breeze, Laravel Sanctum, Spatie Laravel Permission
+- **Frontend:** Tailwind CSS, Alpine.js, Vue 3, Inertia.js, Vite
+- **Database:** PostgreSQL (Supabase) / MySQL / MariaDB (SQLite in-memory untuk pengujian)
+- **Storage:** Local disk (`local` / `public`) untuk pengembangan lokal dan S3-compatible (Supabase Storage) untuk production
+- **Hosting:** Vercel (`vercel-php@0.8.0`, region `sin1`)
 
-1. Buat database lokal, misalnya `ployeehub`.
-2. Salin `.env.example` ke `.env`, atur koneksi database, lalu isi `DEMO_PASSWORD` dan `ADMIN_PASSWORD` untuk lingkungan lokal. Jangan commit `.env` atau memakai akun demo di production.
-3. Pasang dependency, siapkan skema, dan buat aset:
+---
 
+## Deskripsi Alur Aplikasi
+
+### 1. Pengunjung Publik (Guest)
+- Mengakses halaman **Beranda** (`/`), **Daftar Lowongan** (`/lowongan`) dengan filter kata kunci, kategori, lokasi, tipe pekerjaan, dan sistem kerja, serta **Detail Lowongan** (`/lowongan/{slug}`).
+- Mengakses direktori **Perusahaan Terverifikasi** (`/perusahaan` dan `/perusahaan/{slug}`) serta halaman **Tentang Kami** (`/tentang-kami`).
+- Mendaftar akun baru (`/register`) sebagai **Pencari Kerja** (`job_seeker`) atau **Recruiter** (`recruiter`), masuk ke akun (`/login`), atau mengatur ulang kata sandi (`/forgot-password`) menggunakan verifikasi email dan nomor telepon terdaftar.
+
+### 2. Pencari Kerja (Job Seeker)
+Setelah login, pencari kerja diarahkan ke ruang kerja `/app` (Inertia + Vue):
+- **Ringkasan (`/app`):** Melihat statistik lamaran (Total, Menunggu, Diproses, Diterima), kelengkapan profil, lamaran terbaru, rekomendasi lowongan aktif, dan lowongan tersimpan.
+- **Melamar Lowongan (`/lowongan/{slug}` & `/seeker/jobs/{id}/apply`):** Mengirim lamaran lengkap dengan CV (PDF/DOC/DOCX maks. 2 MB), dokumen pendukung opsional, email/telepon kontak, portofolio, dan pesan pengantar.
+- **Lamaran Saya (`/app/lamaran`):** Memantau progres setiap lamaran (`Menunggu` → `Ditinjau` → `Wawancara` → `Diterima`/`Ditolak`), jadwal wawancara, catatan recruiter, pratinjau dokumen, serta pemberitahuan apabila lowongan sudah ditutup.
+- **Lowongan Tersimpan (`/app/tersimpan`):** Menyimpan dan mengelola daftar lowongan favorit (termasuk penanda jika lowongan sudah ditutup).
+- **Profil Saya (`/app/profil`):** Memperbarui data diri, keahlian, pendidikan, pengalaman, URL portofolio, foto profil, dan CV.
+- **Akun Saya (`/app/akun`):** Melihat informasi akun utama dan mengubah kata sandi.
+
+### 3. Recruiter / Perusahaan
+Setelah login, recruiter diarahkan ke `/recruiter/dashboard`:
+- **Profil & Verifikasi Perusahaan (`/recruiter/company`):** Melengkapi data perusahaan, logo, dan dokumen NIB untuk diverifikasi oleh Admin sebelum dapat mempublikasikan lowongan.
+- **Langganan Paket (`/recruiter/billing`):** Memilih paket langganan, mengunggah bukti pembayaran, dan menunggu persetujuan Admin.
+- **Kelola Lowongan (`/recruiter/jobs`):** Membuat, mengedit, menutup/mengaktifkan kembali, atau menghapus lowongan pekerjaan.
+- **Kelola Pelamar (`/recruiter/applicants`):** Melihat daftar pelamar per lowongan atau keseluruhan, mengunduh CV/dokumen pelamar, memperbarui status lamaran, menetapkan jadwal wawancara, serta memberi catatan untuk pelamar.
+- **Statistik (`/recruiter/statistics`):** Memantau performa lowongan dan jumlah pelamar.
+
+### 4. Admin
+Setelah login, admin diarahkan ke `/admin/dashboard`:
+- **Manajemen Pengguna (`/admin/users`):** Mengelola data pengguna dan mengaktifkan/menonaktifkan akun.
+- **Manajemen Kategori (`/admin/categories`):** Mengelola kategori pekerjaan.
+- **Verifikasi Perusahaan (`/admin/companies`):** Meninjau dokumen NIB serta memverifikasi, menolak, atau membuka kembali status perusahaan.
+- **Moderasi Lowongan & Lamaran (`/admin/jobs`, `/admin/applications`):** Mengatur status lowongan, menandai lowongan unggulan, dan memantau lamaran.
+- **Persetujuan Langganan (`/admin/subscriptions`):** Menyetujui atau menolak pembayaran paket recruiter.
+- **Log Aktivitas (`/admin/logs`):** Memantau riwayat aktivitas penting sistem.
+
+---
+
+## Petunjuk Instalasi (Lokal)
+
+### Prasyarat
+- **PHP 8.3+** (dengan ekstensi `pdo_mysql` / `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `gd`)
+- **Composer**
+- **Node.js 20+** (disarankan Node.js 24) & **npm**
+- **MySQL / MariaDB** (mis. Laragon) atau **PostgreSQL**
+
+### Langkah-langkah Instalasi
+
+1. **Clone repository**
+   ```powershell
+   git clone <url-repository-anda>
+   cd PROYEKAKHIR-LowonganKerja-8-git
+   ```
+
+2. **Install dependency PHP dan JavaScript**
    ```powershell
    composer install
-   php artisan key:generate
    npm ci
+   ```
+
+3. **Konfigurasi Environment**
+   Salin file `.env.example` menjadi `.env`:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Lalu buat application key:
+   ```powershell
+   php artisan key:generate
+   ```
+   Sesuaikan pengaturan database di `.env` (contoh untuk MySQL lokal atau PostgreSQL Supabase):
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=ployeehub
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   Atur juga `DEMO_PASSWORD` (dan opsional `ADMIN_PASSWORD`) di `.env` jika ingin menjalankan seeder akun demo lokal.
+
+4. **Migrasi Database, Seeder, dan Storage Link**
+   ```powershell
    php artisan migrate --seed
    php artisan storage:link
+   ```
+
+5. **Build Aset Frontend**
+   ```powershell
    npm run build
    ```
 
-4. Jalankan aplikasi dan Vite dalam dua terminal:
+6. **Jalankan Server Lokal**
+   Buka dua terminal terpisah:
+   - Terminal 1 (Backend Laravel):
+     ```powershell
+     php artisan serve
+     ```
+   - Terminal 2 (Vite dev server untuk hot-reload):
+     ```powershell
+     npm run dev
+     ```
+   Akses aplikasi di `http://localhost:8000`.
 
-   ```powershell
-   php artisan serve
-   npm run dev
-   ```
+### Akun Demo Seeder (Lokal)
+Seeder membuat beberapa akun contoh (kata sandi mengikuti `DEMO_PASSWORD` / `ADMIN_PASSWORD` di `.env`):
+- **Admin:** `admin@ployeehub.test`
+- **Recruiter Terverifikasi:** `demo.recruiter.verified@ployeehub.test`
+- **Recruiter Pending:** `demo.recruiter.pending@ployeehub.test`
+- **Job Seeker:** `demo.seeker.01@ployeehub.test`, `demo.seeker.02@ployeehub.test`, `demo.seeker.03@ployeehub.test`
 
-   Buka `http://localhost:8000`.
+---
 
-Seeder membuat akun demo berikut; kata sandi tidak dicantumkan di repository:
-
-- `admin@ployeehub.test`
-- `demo.recruiter.verified@ployeehub.test`
-- `demo.recruiter.pending@ployeehub.test`
-- `demo.seeker.01@ployeehub.test`, `demo.seeker.02@ployeehub.test`, `demo.seeker.03@ployeehub.test`
-
-Kata sandi Recruiter/Job Seeker berasal dari `DEMO_PASSWORD`. Admin menggunakan `ADMIN_PASSWORD`, lalu fallback ke `DEMO_PASSWORD`; jika keduanya kosong, seeder membuat password acak yang tidak ditampilkan. Seeder demo bukan cara membuat akun admin production.
-
-### Environment penting
-
-| Variable | Penggunaan |
-|---|---|
-| `APP_ENV`, `APP_DEBUG`, `APP_URL`, `APP_KEY` | Runtime Laravel; production wajib `APP_ENV=production` dan `APP_DEBUG=false`. |
-| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Koneksi MySQL/MariaDB lokal atau PostgreSQL. |
-| `DB_SSLMODE`, `DB_EMULATE_PREPARES` | SSL PostgreSQL dan opsi prepared statements untuk pooler bila diperlukan. |
-| `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_ENCRYPT`, `SESSION_PATH`, `SESSION_DOMAIN`, `SESSION_SECURE_COOKIE`, `SESSION_SAME_SITE` | Penyimpanan dan kebijakan cookie sesi; gunakan driver persisten dan secure cookie di production HTTPS. |
-| `CACHE_STORE` | Cache persisten untuk limiter dan serverless (production memakai `database`). |
-| `LOG_CHANNEL` | Gunakan `stderr` di Vercel; konfigurasi lokal memakai channel Laravel standar. |
-| `SANCTUM_STATEFUL_DOMAINS` | Domain frontend first-party yang diizinkan Sanctum; tambahkan domain production bila memakai login berbasis cookie. |
-| `FILESYSTEM_PRIVATE_DISK`, `FILESYSTEM_PUBLIC_DISK` | Memilih disk berkas privat dan publik secara terpisah. |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_PRIVATE_BUCKET`, `AWS_PUBLIC_BUCKET`, `AWS_URL`, `AWS_PUBLIC_URL`, `AWS_ENDPOINT`, `AWS_USE_PATH_STYLE_ENDPOINT` | Konfigurasi adapter S3-compatible; bucket privat dan publik dipisahkan. |
-| `DEMO_PASSWORD`, `ADMIN_PASSWORD` | Seeder akun demo lokal saja. |
-
-Nilai contoh non-rahasia berada di [.env.example](./.env.example). Jangan mengirim atau menyimpan credential production di repository/chat.
-
-## Penyimpanan berkas
-
-Lokal: gunakan `FILESYSTEM_PRIVATE_DISK=local` untuk CV/dokumen dan `FILESYSTEM_PUBLIC_DISK=public` untuk foto/logo. Production target: Supabase Storage melalui adapter S3 Flysystem yang sudah terpasang, dengan bucket private untuk CV/NIB/dokumen dan bucket public terpisah untuk foto/logo. Atur kredensial S3 melalui Environment Variables pada layanan hosting. Jangan mengubah bucket private menjadi public atau membagikan URL file CV/NIB secara langsung.
-
-Batas upload aplikasi: CV/dokumen maksimal 2 MB; foto/logo maksimal 1 MB.
-
-## API dan pengujian
-
-Koleksi Postman ada di [`docs/postman/PloyeeHub-API-v1.postman_collection.json`](./docs/postman/PloyeeHub-API-v1.postman_collection.json). Prefix API adalah `/api/v1`; browser first-party memakai sesi/cookie Sanctum, sedangkan Postman dapat meminta Bearer token melalui endpoint login. Jangan simpan token browser di `localStorage`.
-
-Jalankan validasi lokal:
+## Pengujian & Validasi
 
 ```powershell
 php artisan test
@@ -93,24 +139,76 @@ npm test
 npm run build
 ```
 
-Tes Laravel memakai SQLite in-memory dan tidak mengubah database development. Workflow CI GitHub dikonfigurasi untuk menjalankan Composer validation/install, `npm ci`, unit test frontend, build Vite, dan tes Laravel; workflow belum dijalankan di GitHub Actions. Pemeriksaan saat ini belum menggantikan validasi migrasi pada MySQL/PostgreSQL.
+Koleksi Postman untuk endpoint `/api/v1` tersedia di [`docs/postman/PloyeeHub-API-v1.postman_collection.json`](./docs/postman/PloyeeHub-API-v1.postman_collection.json).
 
-## Deployment target: Supabase dan Vercel
+---
 
-**Belum ada deployment production yang berhasil diverifikasi.** Tidak ada URL hosting yang dicantumkan.
+## Panduan Deploy (Vercel + Supabase)
 
-1. Buat project Supabase dan dua bucket Storage terpisah: private untuk CV/NIB/dokumen dan public untuk foto/logo. Gunakan S3 credentials, endpoint, region dan nama bucket dari dashboard Supabase. Konfigurasikan bucket privat tanpa akses publik; simpan seluruh credential hanya sebagai Environment Variables.
-2. Untuk migrasi dari mesin lokal, gunakan Supabase **Session pooler** port `5432`. Set `DB_CONNECTION=pgsql`, host/database/user/password dari dashboard, dan `DB_SSLMODE=require`.
-3. Hubungkan repository ke Vercel dan gunakan Supabase **Transaction pooler** port `6543` untuk function Vercel. Jika pooler menolak prepared statement, set `DB_EMULATE_PREPARES=true`.
-4. Atur Environment Variables Vercel: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` ke domain yang benar, `APP_KEY` yang dibuat sendiri, `LOG_CHANNEL=stderr`, `CACHE_STORE=database`, `SESSION_DRIVER=database`, `SESSION_SECURE_COOKIE=true`, seluruh variable koneksi PostgreSQL dan S3, serta `FILESYSTEM_PRIVATE_DISK=s3_private` dan `FILESYSTEM_PUBLIC_DISK=s3_public`. Tambahkan domain Vercel ke `SANCTUM_STATEFUL_DOMAINS` jika menggunakan autentikasi cookie.
-5. Setelah mengatur koneksi migration pada environment terkontrol, jalankan `php artisan migrate --force` sekali terhadap database Supabase sebelum melayani traffic. Jangan jalankan demo seeder pada production. Konfigurasikan build command project Vercel agar menjalankan `npm ci` dan `npm run build`, lalu periksa log deploy sebelum membuka aplikasi.
-6. Setelah deployment, uji login/session, rate limit, upload dan unduh berkas privat, alur lowongan, serta akses setiap role. Jangan mengklaim siap production sebelum pemeriksaan itu lulus.
+Konfigurasi Vercel sudah tersedia pada [`vercel.json`](./vercel.json) dan entry point [`api/index.php`](./api/index.php).
 
-Entry point Vercel disiapkan di [`api/index.php`](./api/index.php) dan konfigurasinya di [`vercel.json`](./vercel.json). Rencana, bukti audit awal, dan hasil akhir tersedia di [`docs/PLAN.md`](./docs/PLAN.md), [`docs/AUDIT.md`](./docs/AUDIT.md), dan [`docs/REPORT.md`](./docs/REPORT.md).
+1. **Siapkan Supabase:**
+   - Gunakan database PostgreSQL Supabase (Session pooler port `5432` untuk migrasi, Transaction pooler port `6543` untuk runtime serverless Vercel).
+   - Buat 2 bucket Supabase Storage: bucket **private** (untuk CV, NIB, bukti bayar, dokumen pendukung) dan bucket **public** (untuk foto profil dan logo perusahaan).
+2. **Atur Environment Variables di Vercel:**
+   - `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL=https://proyekakhir-website-lowongan-kerja.vercel.app`
+   - `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT=6543`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`, `DB_EMULATE_PREPARES=true`
+   - `SESSION_DRIVER=database`, `CACHE_STORE=database`, `LOG_CHANNEL=stderr`, `SESSION_SECURE_COOKIE=true`, `SANCTUM_STATEFUL_DOMAINS=proyekakhir-website-lowongan-kerja.vercel.app`
+   - `FILESYSTEM_PRIVATE_DISK=s3_private`, `FILESYSTEM_PUBLIC_DISK=s3_public`, beserta kredensial `AWS_*` dari S3 Storage Supabase.
+3. **Jalankan migrasi produksi** sekali dari mesin lokal ke database Supabase:
+   ```powershell
+   php artisan migrate --force
+   ```
+4. **Deploy ke Vercel** melalui Git integration atau `vercel --prod`.
 
-## Status dan batas verifikasi
+---
 
-- Perintah `php artisan test`, `npm test`, `npm run build` lulus lokal; workflow CI diparse tetapi belum dijalankan di GitHub Actions.
-- Koneksi dan migration MySQL/MariaDB maupun PostgreSQL/Supabase, Supabase Storage sesungguhnya, runtime Vercel, serta proses deploy belum diuji.
-- Material Symbols Outlined masih membundel font sekitar 4 MB. Subsetting belum diterapkan karena ikon kategori di Admin saat ini menerima nama ikon dinamis; membatasi glyph tanpa membatasi/memigrasikan pilihan ikon dapat merusak ikon yang sudah disimpan.
-- Berkas PDF dalam `modul/` tidak dapat dibaca sebagai PDF pada audit awal; kesesuaian teknis modul hanya dievaluasi terhadap checklist proyek.
+## Daftar Akun Demo
+
+### JOBSEEKER
+
+| Nama User | Email | PW |
+|---|---|---|
+| Cale | `rrmantio@gmail.com` | `PLOYEEHUB2026!` |
+| Taylor Swift | `bbb@gmail.com` | `PLOYEEHUB2026!` |
+
+### ADMIN
+
+| Nama User | Email | PW |
+|---|---|---|
+| Administrator | `admin@ployeehub.test` | `GantiDenganPasswordKuat123!` |
+
+### RECRUITER
+
+| Nama PT | Email | PW |
+|---|---|---|
+| PT Bank Central Asia Tbk (BCA) | `recruitment.bca@gmail.com` | `PLOYEEHUB2026!` |
+| PT Telekomunikasi Indonesia (Persero) Tbk (Telkom Indonesia) | `hr.telkomindonesia@gmail.com` | `PLOYEEHUB2026!` |
+| PT GoTo Gojek Tokopedia Tbk | `talent.gotogroup@gmail.com` | `PLOYEEHUB2026!` |
+| PT Astra International Tbk | `hrd.astrainternational@gmail.com` | `PLOYEEHUB2026!` |
+| PT Unilever Indonesia Tbk | `careers.unileverid@gmail.com` | `PLOYEEHUB2026!` |
+| PT Indofood Sukses Makmur Tbk | `rekrutmen.indofood@gmail.com` | `PLOYEEHUB2026!` |
+| PT Bank Mandiri (Persero) Tbk | `hc.bankmandiri@gmail.com` | `PLOYEEHUB2026!` |
+| PT Pertamina (Persero) | `recruitment.pertamina@gmail.com` | `PLOYEEHUB2026!` |
+| PT Perusahaan Listrik Negara (Persero) / PLN | `rekrutmen.plnpusat@gmail.com` | `PLOYEEHUB2026!` |
+| PT Traveloka Indonesia | `talent.travelokaid@gmail.com` | `PLOYEEHUB2026!` |
+| PT Bukalapak.com Tbk | `hr.bukalapak@gmail.com` | `PLOYEEHUB2026!` |
+| PT Shopee International Indonesia | `careers.shopeeid@gmail.com` | `PLOYEEHUB2026!` |
+| PT Ruang Raya Indonesia (Ruangguru) | `people.ruangguru@gmail.com` | `PLOYEEHUB2026!` |
+| PT Media Dokter Investama (Halodoc) | `talent.halodoc@gmail.com` | `PLOYEEHUB2026!` |
+| PT Kalbe Farma Tbk | `hrd.kalbefarma@gmail.com` | `PLOYEEHUB2026!` |
+| PT Santos Jaya Abadi (Kapal Api) | `hrd.santosjayaabadi@gmail.com` | `PLOYEEHUB2026!` |
+| PT Pakuwon Jati Tbk | `recruitment.pakuwon@gmail.com` | `PLOYEEHUB2026!` |
+| PT Maspion | `hr.maspiongroup@gmail.com` | `PLOYEEHUB2026!` |
+| PT Wings Surya (Wings Group) | `careers.wingssurya@gmail.com` | `PLOYEEHUB2026!` |
+| PT Semen Indonesia (Persero) Tbk (SIG) | `rekrutmen.sig@gmail.com` | `PLOYEEHUB2026!` |
+| PT Petrokimia Gresik | `sdm.petrokimiagresik@gmail.com` | `PLOYEEHUB2026!` |
+| PT Garudafood Putra Putri Jaya Tbk | `talent.garudafood@gmail.com` | `PLOYEEHUB2026!` |
+| PT Mayora Indah Tbk | `hrd.mayoraindah@gmail.com` | `PLOYEEHUB2026!` |
+| PT Bank Rakyat Indonesia (Persero) Tbk (BRI) | `hc.bankbri@gmail.com` | `PLOYEEHUB2026!` |
+| PT Bank Negara Indonesia (Persero) Tbk (BNI) | `recruitment.bankbni@gmail.com` | `PLOYEEHUB2026!` |
+| PT Kereta Api Indonesia (Persero) / KAI | `rekrutmen.kai@gmail.com` | `PLOYEEHUB2026!` |
+| PT Garuda Indonesia (Persero) Tbk | `career.garudaindonesia@gmail.com` | `PLOYEEHUB2026!` |
+| PT Paragon Technology and Innovation (Wardah) | `people.paragoncorp@gmail.com` | `PLOYEEHUB2026!` |
+| PT XL Axiata Tbk | `talent.xlaxiata@gmail.com` | `PLOYEEHUB2026!` |
+| PT Blue Bird Tbk | `hrd.bluebirdgroup@gmail.com` | `PLOYEEHUB2026!` |
